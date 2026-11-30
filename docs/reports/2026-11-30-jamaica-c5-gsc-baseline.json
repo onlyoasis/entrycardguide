@@ -1,0 +1,249 @@
+{
+  "captured_on": "2026-11-30",
+  "site": "entrycardguide",
+  "note": "上线前只读 GSC 基线；API 返回头部行，不是完整查询导出。未返回不等于零。",
+  "keyword_queries": [
+    "jamaica c5 form online free",
+    "jamaica c5 form online application",
+    "jamaica c5 form official website",
+    "jamaica c5 form online",
+    "jamaica c5 form cost",
+    "jamaica c5 form pdf",
+    "c5 form jamaica",
+    "jamaica c5",
+    "jamaica immigration c5 form"
+  ],
+  "query_landing_pages": {
+    "request": {
+      "siteId": "entrycardguide",
+      "startDate": "2026-10-31",
+      "endDate": "2026-11-27",
+      "type": "web",
+      "dataState": "final",
+      "scope": "site",
+      "rowLimit": 25000,
+      "startRow": 0,
+      "dimensions": [
+        "query",
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "query",
+          "operator": "includingRegex",
+          "expression": "^(jamaica c5 form online free|jamaica c5 form online application|jamaica c5 form official website|jamaica c5 form online|jamaica c5 form cost|jamaica c5 form pdf|c5 form jamaica|jamaica c5|jamaica immigration c5 form)$"
+        }
+      ]
+    },
+    "response": {
+      "rows": [
+        {
+          "keys": [
+            "jamaica c5",
+            "https://entrycardguide.com/jamaica/"
+          ],
+          "clicks": 0,
+          "impressions": 51,
+          "ctr": 0,
+          "position": 20.03921568627451
+        },
+        {
+          "keys": [
+            "jamaica c5",
+            "https://entrycardguide.com/jamaica/c5/"
+          ],
+          "clicks": 0,
+          "impressions": 11,
+          "ctr": 0,
+          "position": 17.636363636363637
+        },
+        {
+          "keys": [
+            "jamaica c5 form online free",
+            "https://entrycardguide.com/jamaica/"
+          ],
+          "clicks": 0,
+          "impressions": 1,
+          "ctr": 0,
+          "position": 37
+        }
+      ],
+      "responseAggregationType": "byPage",
+      "siteId": "entrycardguide",
+      "property": "sc-domain:entrycardguide.com",
+      "scope": "site",
+      "scopeTarget": "https://entrycardguide.com/",
+      "query": {
+        "startDate": "2026-10-31",
+        "endDate": "2026-11-27",
+        "dimensions": [
+          "query",
+          "page"
+        ],
+        "type": "web",
+        "dataState": "final",
+        "rowLimit": 25000,
+        "startRow": 0,
+        "dimensionFilterGroups": [
+          {
+            "groupType": "and",
+            "filters": [
+              {
+                "dimension": "query",
+                "operator": "includingRegex",
+                "expression": "^(jamaica c5 form online free|jamaica c5 form online application|jamaica c5 form official website|jamaica c5 form online|jamaica c5 form cost|jamaica c5 form pdf|c5 form jamaica|jamaica c5|jamaica immigration c5 form)$"
+              },
+              {
+                "dimension": "page",
+                "operator": "includingRegex",
+                "expression": "^https://entrycardguide\\.com/"
+              }
+            ]
+          }
+        ]
+      },
+      "noData": false,
+      "dateTimezone": "America/Los_Angeles",
+      "pagination": {
+        "kind": "api_offset",
+        "startRow": 0,
+        "rowLimit": 25000,
+        "nextStartRow": null
+      },
+      "completeExport": false,
+      "limitations": "Google returns top rows subject to internal limits; days without data are omitted. Fresh data may be incomplete as indicated by metadata."
+    }
+  },
+  "page_totals": {
+    "request": {
+      "siteId": "entrycardguide",
+      "startDate": "2026-10-31",
+      "endDate": "2026-11-27",
+      "type": "web",
+      "dataState": "final",
+      "scope": "site",
+      "rowLimit": 25000,
+      "startRow": 0,
+      "dimensions": [
+        "page"
+      ],
+      "filters": [
+        {
+          "dimension": "page",
+          "operator": "includingRegex",
+          "expression": "^https://entrycardguide\\.com/jamaica/(c5/)?$"
+        }
+      ]
+    },
+    "response": {
+      "rows": [
+        {
+          "keys": [
+            "https://entrycardguide.com/jamaica/"
+          ],
+          "clicks": 1,
+          "impressions": 77,
+          "ctr": 0.012987012987012988,
+          "position": 19.07792207792208
+        },
+        {
+          "keys": [
+            "https://entrycardguide.com/jamaica/c5/"
+          ],
+          "clicks": 0,
+          "impressions": 24,
+          "ctr": 0,
+          "position": 20.75
+        }
+      ],
+      "responseAggregationType": "byPage",
+      "siteId": "entrycardguide",
+      "property": "sc-domain:entrycardguide.com",
+      "scope": "site",
+      "scopeTarget": "https://entrycardguide.com/",
+      "query": {
+        "startDate": "2026-10-31",
+        "endDate": "2026-11-27",
+        "dimensions": [
+          "page"
+        ],
+        "type": "web",
+        "dataState": "final",
+        "rowLimit": 25000,
+        "startRow": 0,
+        "dimensionFilterGroups": [
+          {
+            "groupType": "and",
+            "filters": [
+              {
+                "dimension": "page",
+                "operator": "includingRegex",
+                "expression": "^https://entrycardguide\\.com/jamaica/(c5/)?$"
+              },
+              {
+                "dimension": "page",
+                "operator": "includingRegex",
+                "expression": "^https://entrycardguide\\.com/"
+              }
+            ]
+          }
+        ]
+      },
+      "noData": false,
+      "dateTimezone": "America/Los_Angeles",
+      "pagination": {
+        "kind": "api_offset",
+        "startRow": 0,
+        "rowLimit": 25000,
+        "nextStartRow": null
+      },
+      "completeExport": false,
+      "limitations": "Google returns top rows subject to internal limits; days without data are omitted. Fresh data may be incomplete as indicated by metadata."
+    }
+  },
+  "indexed_version_inspection": {
+    "siteId": "entrycardguide",
+    "property": "sc-domain:entrycardguide.com",
+    "url": "https://entrycardguide.com/jamaica/c5/",
+    "version": "indexed",
+    "result": {
+      "inspectionResult": {
+        "inspectionResultLink": "https://search.google.com/search-console/inspect?resource_id=sc-domain:entrycardguide.com&id=vi6QD50JGdsFZYffrFLR_A&utm_medium=link&utm_source=api",
+        "indexStatusResult": {
+          "verdict": "PASS",
+          "coverageState": "Submitted and indexed",
+          "robotsTxtState": "ALLOWED",
+          "indexingState": "INDEXING_ALLOWED",
+          "lastCrawlTime": "2026-11-04T18:10:31Z",
+          "pageFetchState": "SUCCESSFUL",
+          "googleCanonical": "https://entrycardguide.com/jamaica/c5/",
+          "userCanonical": "https://entrycardguide.com/jamaica/c5/",
+          "sitemap": [
+            "https://entrycardguide.com/en/sitemap.xml",
+            "https://entrycardguide.com/sitemap.xml"
+          ],
+          "referringUrls": [
+            "https://entrycardguide.com/en/sitemap.xml"
+          ],
+          "crawledAs": "MOBILE"
+        },
+        "mobileUsabilityResult": {
+          "verdict": "VERDICT_UNSPECIFIED"
+        },
+        "richResultsResult": {
+          "verdict": "PASS",
+          "detectedItems": [
+            {
+              "richResultType": "Breadcrumbs",
+              "items": [
+                {
+                  "name": "Unnamed item"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

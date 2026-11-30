@@ -3,7 +3,7 @@ title: "Jamaica"
 kicker: "The Electronic Passenger Declaration (C5) is free. Use the current .gov.jm portal."
 description: "Independent Jamaica C5 guide: current government portal, PICA and JCA ownership, free filing, submission timing and live form fields."
 date: 2026-08-30
-lastmod: 2026-11-23
+lastmod: 2026-11-30
 ---
 
 Jamaica requires arriving passengers to submit the Electronic Passenger Declaration (C5) for immigration and customs clearance at its international airports.
@@ -14,9 +14,9 @@ The current portal is `enterjamaica.gov.jm`. It displays PICA and Jamaica Custom
 
 ## Start here
 
-### 1. Confirm the official C5 route
-See why the current `.gov.jm` address replaces paid lookalikes and why C5 is separate from any visa or Tourist Card question.
-→ [Read the Jamaica C5 overview](/jamaica/c5/)
+### 1. Apply for the C5 online free
+Find the official `.gov.jm` portal, free filing guidance, the submission window, a preparation checklist and what to do with the confirmation. Check why a blank PDF does not replace online submission.
+→ [Jamaica C5 form online: free application, official website and PDF guidance](/jamaica/c5/)
 
 ### 2. Prepare the live form
 Twenty checks from the public government HTML, including email verification, a 4-character flight-number box and the `mm/dd/yyyy` arrival date.
