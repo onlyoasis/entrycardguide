@@ -29933,32 +29933,48 @@ export default {
           "name": "Electronic Immigration and Customs Declaration Card (C5)",
           "url": "https://enterjamaica.gov.jm/?language=en-US",
           "agency": "Passport, Immigration and Citizenship Agency (PICA) and Jamaica Customs Agency (JCA)",
-          "lastVerified": "2026-11-23",
-          "notes": "Read 2026-08-30. The live .gov.jm page identifies itself as the official Electronic C5 and displays the PICA and JCA names and logos. Its public HTML exposes required attributes, a 6-character email minimum, a 4-character flight-number maximum and the mm/dd/yyyy travel-date prompt."
+          "lastVerified": "2026-11-30",
+          "notes": "Public form rechecked 2026-11-30: email verification prompt, PICA/JCA footer, passport, address, flight, date, stay, luggage and customs fields. No email verification or real declaration submitted. Numeric HTML constraints recorded on 2026-08-30 were not revalidated in this content review."
         },
         {
           "key": "customs_passenger",
           "name": "Jamaica Customs Passenger Declaration (C5) Notice",
           "url": "https://jca.gov.jm/individual/passenger/",
           "agency": "Jamaica Customs Agency",
-          "lastVerified": "2026-11-23",
-          "notes": "Read 2026-08-30. JCA mandates the Electronic Passenger Declaration for arriving passengers, links enterjamaica.gov.jm and states that the service is free for visitors and residents."
+          "lastVerified": "2026-11-30",
+          "notes": "Rechecked 2026-11-30. JCA requires electronic C5 for arriving passengers at international airports and says filing is free for visitors and residents. Its text links enterjamaica.gov.jm; a separate button still targets the older .com address."
         },
         {
           "key": "government_facts",
           "name": "Government of Jamaica Online Immigration Form Facts",
           "url": "https://jis.gov.jm/information/get-the-facts/the-goj-online-immigration-form-travel-with-ease/",
           "agency": "Jamaica Information Service",
-          "lastVerified": "2026-11-23",
-          "notes": "Read 2026-08-30. JIS identifies the PICA/JCA collaboration, says the form is free, permits submission up to 30 days before travel and says a confirmation email follows submission."
+          "lastVerified": "2026-11-30",
+          "notes": "Official indexed article text checked 2026-11-30; direct fetch returned 403. JIS guidance dated 2023-10-12 says filing is free, permits submission up to 30 days before travel and says a confirmation email follows submission. Article uses the older .com URL; current JCA text links .gov.jm."
         },
         {
           "key": "government_warning",
           "name": "PICA Warning: No Third Party Contracted for the Passenger Declaration",
           "url": "https://jis.gov.jm/no-third-party-contracted-to-provide-online-immigration-passenger-declaration-form/",
           "agency": "Jamaica Information Service and Passport, Immigration and Citizenship Agency",
-          "lastVerified": "2026-11-23",
-          "notes": "Read 2026-08-30. The 2023 government warning says no third party was contracted, the facility is free and sites charging for it are not the government service. It named the older enterjamaica.com address; current JCA and Tourism pages use enterjamaica.gov.jm."
+          "lastVerified": "2026-11-30",
+          "notes": "Official indexed article text checked 2026-11-30 after direct-fetch timeout. PICA's 2023-09-07 warning says no third party was contracted and the free online form replaced paper filing. It names the older .com address; current JCA text uses .gov.jm."
+        },
+        {
+          "key": "arrival_guidance",
+          "name": "PICA Guidance: C5 Timing, Arrival Assistance and Kiosk Receipt",
+          "url": "https://jis.gov.jm/travellers-urged-to-complete-c5-form-before-arrival/",
+          "agency": "Jamaica Information Service reporting PICA guidance",
+          "lastVerified": "2026-11-30",
+          "notes": "Read 2026-11-30. Article dated 2024-05-31 permits completion up to 30 days before arrival, describes Wi-Fi/tablets/staff help on arrival and says passengers show confirmation, scan a passport at the kiosk and receive a receipt. Published process guidance, not a test of current airport operations."
+        },
+        {
+          "key": "legacy_pdf",
+          "name": "Older Blank Paper C5 Form (Reference Only, Not Online Filing)",
+          "url": "https://jca.gov.jm/wp-content/uploads/2020/07/C5new.pdf",
+          "agency": "Jamaica Customs Agency",
+          "lastVerified": "2026-11-30",
+          "notes": "Two-page blank PDF read 2026-11-30. Its continued availability is not evidence of acceptance instead of electronic filing. Current JCA passenger notice requires electronic C5 at international airports; PICA's 2023 announcement says online filing replaced the paper document."
         },
         {
           "key": "tourism_notice",
@@ -29969,7 +29985,7 @@ export default {
           "notes": "Read 2026-08-30. The Ministry directs travellers to enterjamaica.gov.jm and describes it as free, safe and convenient."
         }
       ],
-      "lastVerified": "2026-11-23"
+      "lastVerified": "2026-11-30"
     },
     {
       "slug": "bahamas",
