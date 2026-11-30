@@ -3,7 +3,7 @@ title: "China Arrival Card Online: Free Form & Receipt Guide"
 kicker: "File free with China's National Immigration Administration, save your receipt and show it at immigration. This is an independent guide."
 description: "Find China's free NIA arrival card form. Learn what the Entry Declaration Receipt for Foreigner means, how to save it and how to use it at immigration."
 date: 2026-09-05
-lastmod: 2026-11-23
+lastmod: 2026-11-30
 country: "china"
 weight: 10
 keywords: ["china arrival card", "china arrival card online", "china arrival card official site", "s.nia.gov.cn", "foreigner arrival card china"]
