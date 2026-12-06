@@ -205,6 +205,11 @@ defaultContentLanguageInSubdir = false
   # A card renders only on languages with a url. `countries` limits a card to
   # those country sections. At most two partners per language area (Task 04);
   # layouts/partials/affiliate-cards.html stops the build when a language has more.
+  # Set `enabled = false` to pause all inline/rail/footer affiliate cards site-wide
+  # (disclosure text on /about/ remains unchanged); flip back to `true` to resume.
+  [params.affiliate]
+    enabled = false
+
   [[params.affiliate.cards]]
     partner = "safetywing"
     product = "insurance"

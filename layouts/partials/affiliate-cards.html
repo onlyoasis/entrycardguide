@@ -19,4 +19,7 @@
 {{- if gt (len (uniq $partners)) 2 -}}
   {{- errorf "affiliate: %d partners have a %s url; Task 04 allows two per language area" (len (uniq $partners)) $lang -}}
 {{- end -}}
+{{- if not (default true site.Params.affiliate.enabled) -}}
+  {{- $cards = slice -}}
+{{- end -}}
 {{- return $cards -}}

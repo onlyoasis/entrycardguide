@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-06",
+  "baseline_commit": "990d76aa",
+  "notes": "Hard protection list: 155 Bing-click URLs (142 from 2026-11-23 baseline + 13 newly observed through 2026-11-27; 154 active + 1 retired) plus 1 post-2026-11-12 Google survivor (/zh-hant/singapore/how-to-fill/). Any active URL here must stay HTTP 200, indexable (no noindex), present in sitemap.xml, and keep its exact baseline <title>.",
+  "bing_library_protected_isos": [
+    "BN",
+    "CM",
+    "EG",
+    "SR",
+    "TW"
+  ],
+  "retired_urls": [
+    {
+      "path": "/new-zealand/is-ivisa-official/",
+      "source": "bing_baseline_2026-11-23"
+    }
+  ],
+  "protected_urls": [
+    {
+      "path": "/australia/eta/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Australia ETA Official Site: immi.homeaffairs.gov.au, App Only, AUD $20"
+    },
+    {
+      "path": "/australia/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Australian ETA App Steps and eVisitor 651 Field Guide (2026)"
+    },
+    {
+      "path": "/barbados/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Barbados ED Form Guide: Free Official Arrival Form"
+    },
+    {
+      "path": "/barbados/ed-form/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Barbados ED Form Official Website: travelform.gov.bb, Free"
+    },
+    {
+      "path": "/barbados/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Barbados ED Form (2026) · entrycardguide"
+    },
+    {
+      "path": "/cambodia/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Cambodia e-Arrival Card: Field Guide (2026)"
+    },
+    {
+      "path": "/canada/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Canada eTA Form: All 11 Fields Explained (2026)"
+    },
+    {
+      "path": "/china/arrival-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "China Arrival Card Official Website: s.nia.gov.cn, Free Online Filing"
+    },
+    {
+      "path": "/china/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the China Arrival Card (2026): Upload, Dates and Entity Contact"
+    },
+    {
+      "path": "/colombia/check-mig/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Colombia Check-Mig Official Site: apps.migracioncolombia.gov.co, Free"
+    },
+    {
+      "path": "/dominican/",
+      "source": "bing_added_2026-11-27",
+      "title": "Dominican Republic E-Ticket Guide: When to File, What You Need"
+    },
+    {
+      "path": "/dominican/eticket/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Dominican Republic E-Ticket Official Site: eticket.migracion.gob.do, Free"
+    },
+    {
+      "path": "/dominican/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Dominican Republic E-Ticket (2026)"
+    },
+    {
+      "path": "/egypt/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Egypt e-Visa Guide: Documents, 7-Day Lead Time, Entry Checklist"
+    },
+    {
+      "path": "/egypt/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Egypt e-Visa Official Website: visa2egypt.gov.eg, USD $30 / $65 Fees"
+    },
+    {
+      "path": "/india/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "India e-Arrival Card Guide: 72-Hour Rule, e-Visa and Fees"
+    },
+    {
+      "path": "/india/air-suvidha/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Air Suvidha 2.0 Form: Official Site, 72-Hour Rule and Who Must File (2026)"
+    },
+    {
+      "path": "/india/e-arrival-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "India e-Arrival Card Official Website: indianvisaonline.gov.in, Free"
+    },
+    {
+      "path": "/india/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "India e-Arrival Card: All 15 Fields, Phone Code, India Address"
+    },
+    {
+      "path": "/indonesia/e-cd/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Indonesia e-CD Official Site: Free e-Declaration Form at allindonesia.imigrasi.go.id"
+    },
+    {
+      "path": "/indonesia/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Indonesia e-CD Customs Declaration: How to Fill Every Field"
+    },
+    {
+      "path": "/israel/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Israel ETA-IL Guide: Who Needs It, Fee and Validity"
+    },
+    {
+      "path": "/jamaica/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Jamaica C5 Guide: Free Official Passenger Declaration"
+    },
+    {
+      "path": "/jamaica/c5/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Jamaica C5 Form Online Official Site: enterjamaica.gov.jm, Free"
+    },
+    {
+      "path": "/japan/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill Visit Japan Web: Field-by-Field Guide (2026)"
+    },
+    {
+      "path": "/japan/landing/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Landing in Japan: Immigration, Customs, Cash, Tax-Free Changes and Getting into Tokyo (2026)"
+    },
+    {
+      "path": "/japan/visit-japan-web/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Visit Japan Web Official Site: services.digital.go.jp, Free Arrival QR"
+    },
+    {
+      "path": "/korea/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "South Korea e-Arrival Card Guide: Free, and Not the K-ETA"
+    },
+    {
+      "path": "/korea/e-arrival-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Korea e-Arrival Card Official Website: e-arrivalcard.go.kr, Free"
+    },
+    {
+      "path": "/korea/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Korea e-Arrival Card: Passport Scan, Address, Edits (2026)"
+    },
+    {
+      "path": "/laos/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Laos eVisa Official Website: laoevisa.gov.la, Fees and 9 Entry Ports"
+    },
+    {
+      "path": "/library/cm/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Cameroon customs declaration: official links and rules"
+    },
+    {
+      "path": "/library/eg/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Egypt customs declaration: official links and rules"
+    },
+    {
+      "path": "/library/sr/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Suriname customs declaration: official links and rules"
+    },
+    {
+      "path": "/malaysia/",
+      "source": "bing_added_2026-11-27",
+      "title": "Malaysia Arrival Card (MDAC) Guide: When to File, What You Need"
+    },
+    {
+      "path": "/malaysia/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Malaysia Arrival Card (MDAC): Field Guide (2026)"
+    },
+    {
+      "path": "/malaysia/mdac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Malaysia Arrival Card (MDAC) Official Website: imigresen-online.imi.gov.my, Free"
+    },
+    {
+      "path": "/maldives/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Maldives Traveller Declaration (2026)"
+    },
+    {
+      "path": "/mexico/",
+      "source": "bing_added_2026-11-27",
+      "title": "Mexico FMM Guide: When You File the FMM-E and What You Need"
+    },
+    {
+      "path": "/mexico/fmm/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Mexico FMM Form Online (FMM-E): Official Site inm.gob.mx, Free (2026)"
+    },
+    {
+      "path": "/mexico/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Mexico FMM Form Online (FMM-E): Every Field"
+    },
+    {
+      "path": "/nepal/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Nepal Visa-on-Arrival Form: 10 Checks (2026)"
+    },
+    {
+      "path": "/nepal/visa-on-arrival/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Nepal Visa on Arrival Official Form: nepaliport.immigration.gov.np"
+    },
+    {
+      "path": "/new-zealand/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "New Zealand Arrival Card Guide: NZTD Timing, NZeTA Separate"
+    },
+    {
+      "path": "/new-zealand/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the New Zealand Traveller Declaration: All 18 Fields (2026)"
+    },
+    {
+      "path": "/nigeria/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Nigeria Landing and Exit Card Guide: Who Files, Free"
+    },
+    {
+      "path": "/nigeria/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Prepare Nigeria's Landing & Exit Card · entrycardguide"
+    },
+    {
+      "path": "/panama/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Panama Traveler Declaration Guide: Free Official Form"
+    },
+    {
+      "path": "/panama/traveler-declaration/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Panama Traveler Declaration Official Site: declaraciondeviajero.ana.gob.pa"
+    },
+    {
+      "path": "/peru/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Peru TAM Virtual Guide: Free Official Lookup · entrycardguide"
+    },
+    {
+      "path": "/philippines/etravel/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Philippines eTravel Official Website: etravel.gov.ph, Free Arrival QR"
+    },
+    {
+      "path": "/philippines/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Philippines eTravel Arrival Card: Field Guide (2026)"
+    },
+    {
+      "path": "/qatar/hayya-evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Qatar Hayya e-Visa Official Website: hayya.qa, Check Free Entry First"
+    },
+    {
+      "path": "/singapore/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Singapore Arrival Card (SGAC): Name, Dates, Last Port"
+    },
+    {
+      "path": "/singapore/sgac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "SG Arrival Card (SGAC) Official Website: Free on eservices.ica.gov.sg"
+    },
+    {
+      "path": "/south-africa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "South Africa Traveller Declaration Guide: Who Files and When"
+    },
+    {
+      "path": "/taiwan/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Taiwan Arrival Card: All 13 Items (2026)"
+    },
+    {
+      "path": "/taiwan/twac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Taiwan Arrival Card (TWAC) Official Website: twac.immigration.gov.tw, Free"
+    },
+    {
+      "path": "/thailand/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Thailand Arrival Card (TDAC): Every Field (2026)"
+    },
+    {
+      "path": "/thailand/tdac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Thailand Arrival Card (TDAC) Official Website: tdac.immigration.go.th, Free"
+    },
+    {
+      "path": "/turkey/how-to-fill/",
+      "source": "bing_added_2026-11-27",
+      "title": "How to Fill the Turkey e-Visa: All 18 Fields (2026)"
+    },
+    {
+      "path": "/uk/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "UK ETA Home Address: Address Line 1 Examples and Errors"
+    },
+    {
+      "path": "/usa/esta/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "US ESTA Official Website: esta.cbp.dhs.gov, USD $40.27 Fee (2026)"
+    },
+    {
+      "path": "/usa/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the ESTA Form: All 9 Fields Explained (2026)"
+    },
+    {
+      "path": "/vietnam/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "How to Fill the Vietnam E-Visa Application Form (2026)"
+    },
+    {
+      "path": "/vietnam/pre-arrival/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "Vietnam Pre-Arrival Form: Official Site, Airports and Filing Window (2026)"
+    },
+    {
+      "path": "/zh-hant/cambodia/e-arrival/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "柬埔寨入境卡官網：e-Arrival 電子入境卡 arrival.gov.kh"
+    },
+    {
+      "path": "/zh-hant/china/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "中國入境卡指南：誰要填、誰免填、什麼時候填 · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/georgia/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "格魯吉亞電子簽與免簽資格指南 · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/india/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "印度入境卡指南：72 小時規則、誰要填、e-Visa 另算 · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/india/air-suvidha/",
+      "source": "bing_added_2026-11-27",
+      "title": "Air Suvidha 2.0 印度健康申報官網：72 小時規則與誰要填（2026）"
+    },
+    {
+      "path": "/zh-hant/indonesia/e-cd/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "印尼入境卡官網：All Indonesia 免費入境申報 allindonesia.imigrasi.go.id"
+    },
+    {
+      "path": "/zh-hant/japan/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "日本入境卡怎麼填：Visit Japan Web 欄位填寫指南（2026）"
+    },
+    {
+      "path": "/zh-hant/japan/visit-japan-web/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "日本入境卡官網：Visit Japan Web 免費入境 QR Code services.digital.go.jp"
+    },
+    {
+      "path": "/zh-hant/korea/e-arrival-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "韓國入境卡官網：電子入境卡 www.e-arrivalcard.go.kr 免費"
+    },
+    {
+      "path": "/zh-hant/korea/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "韓國入境卡怎麼填：護照掃描、住宿地址、提前 3 天與修改"
+    },
+    {
+      "path": "/zh-hant/malaysia/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "馬來西亞入境卡 MDAC 指南：什麼時候填、要準備什麼 · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/malaysia/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "馬來西亞入境卡怎麼填：MDAC 護照、行程和住宿地址欄位 · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/malaysia/mdac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "馬來西亞入境卡官網：MDAC 免費填寫入口 imigresen-online.imi.gov.my"
+    },
+    {
+      "path": "/zh-hant/myanmar/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "緬甸電子簽證怎麼申請：旅遊電子簽 11 個檢查項（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/oman/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "阿曼電子簽與 14 天免簽資格指南 · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/singapore/how-to-fill/",
+      "source": "google_survivor_2026-11-12",
+      "title": "新加坡入境卡怎麼填：姓名順序、三天窗口與 SGAC 確認資訊"
+    },
+    {
+      "path": "/zh-hant/singapore/sgac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "新加坡入境卡官網：SGAC 免費填寫入口 eservices.ica.gov.sg"
+    },
+    {
+      "path": "/zh-hant/thailand/tdac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "泰國入境卡官網：TDAC 免費填寫入口 tdac.immigration.go.th"
+    },
+    {
+      "path": "/zh-hant/uk/eta/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "英國 ETA 官網：gov.uk/eta，申請費 20 英鎊（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh-hant/usa/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "ESTA 怎麼填：9 組欄位逐項中文說明（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh/australia/eta/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "澳大利亚 ETA 官网：immi.homeaffairs.gov.au，仅限 App，20 澳元"
+    },
+    {
+      "path": "/zh/brazil/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "巴西电子签：先查资格，再从 gov.br 核对 VFS · 入境卡指南"
+    },
+    {
+      "path": "/zh/brazil/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "巴西电子签证官网：VFS 官方指定 brazil.vfsevisa.com，80.90 美元"
+    },
+    {
+      "path": "/zh/cambodia/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "柬埔寨入境卡 e-Arrival 指南：要准备什么，签证费另算 · 入境卡指南"
+    },
+    {
+      "path": "/zh/cambodia/e-arrival/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "柬埔寨入境卡官网：e-Arrival 电子入境卡 arrival.gov.kh"
+    },
+    {
+      "path": "/zh/cambodia/how-to-fill/",
+      "source": "bing_added_2026-11-27",
+      "title": "柬埔寨入境卡怎么填：e-Arrival 电子入境卡逐项说明 · 入境卡指南"
+    },
+    {
+      "path": "/zh/canada/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "加拿大 eTA 怎么填：11 组字段逐项中文说明（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh/china/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "中国入境卡指南：谁要填、谁免填、什么时候填 · 入境卡指南"
+    },
+    {
+      "path": "/zh/china/arrival-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "中国入境卡官网：s.nia.gov.cn 外国人入境卡网上填报，免费"
+    },
+    {
+      "path": "/zh/china/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "中国入境卡怎么填 2026：护照上传、日期、境内单位联系方式"
+    },
+    {
+      "path": "/zh/colombia/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "哥伦比亚入境卡 Check-Mig 指南：免费官方预登记 · 入境卡指南"
+    },
+    {
+      "path": "/zh/egypt/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "埃及电子签证指南：所需材料、提前 7 天与入境清单 · 入境卡指南"
+    },
+    {
+      "path": "/zh/egypt/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "埃及电子签证官网：visa2egypt.gov.eg 入口与 30/65 美元费用"
+    },
+    {
+      "path": "/zh/egypt/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "埃及电子签证怎么申请：10 项材料（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh/entry-requirements/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "各国入境护照要求：有效期、电子护照、返程票和资金证明 · 入境卡指南"
+    },
+    {
+      "path": "/zh/ethiopia/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "埃塞俄比亚电子签证官网：evisa.gov.et，30 天 62 美元、90 天 152 美元"
+    },
+    {
+      "path": "/zh/india/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "印度入境卡指南：72 小时规则、谁要填、e-Visa 另算 · 入境卡指南"
+    },
+    {
+      "path": "/zh/india/air-suvidha/",
+      "source": "bing_added_2026-11-27",
+      "title": "Air Suvidha 2.0 印度健康申报官网：72 小时规则与谁要填（2026）"
+    },
+    {
+      "path": "/zh/india/e-arrival-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "印度入境卡官网：e-Arrival Card 免费 indianvisaonline.gov.in"
+    },
+    {
+      "path": "/zh/india/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "印度入境卡怎么填：e-Arrival Card 15 个字段（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh/indonesia/",
+      "source": "bing_added_2026-11-27",
+      "title": "印尼入境卡指南：谁要填、落地前 2 天内提交、e-VOA 另算"
+    },
+    {
+      "path": "/zh/indonesia/e-cd/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "印尼入境卡官网：All Indonesia 免费入境申报 allindonesia.imigrasi.go.id"
+    },
+    {
+      "path": "/zh/indonesia/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "印尼入境卡怎么填：All Indonesia / e-CD 海关申报逐项说明"
+    },
+    {
+      "path": "/zh/japan/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "日本入境卡指南：Visit Japan Web 免费入境二维码流程 · 入境卡指南"
+    },
+    {
+      "path": "/zh/japan/how-to-fill/",
+      "source": "bing_added_2026-11-27",
+      "title": "日本入境卡怎么填：Visit Japan Web 字段填写指南（2026）"
+    },
+    {
+      "path": "/zh/japan/visit-japan-web/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "日本入境卡官网：Visit Japan Web 免费入境二维码 services.digital.go.jp"
+    },
+    {
+      "path": "/zh/jordan/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "约旦入境指南：Jordan Pass、签证费与口岸 · 入境卡指南"
+    },
+    {
+      "path": "/zh/kenya/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "肯尼亚 eTA 指南：豁免国籍与申请材料 · 入境卡指南"
+    },
+    {
+      "path": "/zh/korea/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "韩国入境卡指南：e-Arrival Card 与 K-ETA、Q-Code 的区别"
+    },
+    {
+      "path": "/zh/korea/e-arrival-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "韩国入境卡官网：电子入境卡 www.e-arrivalcard.go.kr 免费"
+    },
+    {
+      "path": "/zh/korea/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "韩国入境卡怎么填：护照扫描、住宿地址、提前 3 天与修改"
+    },
+    {
+      "path": "/zh/laos/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "老挝签证指南：电子签、落地签与 9 个适用口岸 · 入境卡指南"
+    },
+    {
+      "path": "/zh/laos/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "老挝电子签证官网：laoevisa.gov.la、费用与 9 个口岸 · 入境卡指南"
+    },
+    {
+      "path": "/zh/library/bn/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "文莱达鲁萨兰国入境卡与海关申报：官方网址与规则 · 入境卡指南"
+    },
+    {
+      "path": "/zh/library/sr/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "苏里南海关申报：官方网址与规则 · 入境卡指南"
+    },
+    {
+      "path": "/zh/library/tw/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "台湾海关申报：官方网址与规则 · 入境卡指南"
+    },
+    {
+      "path": "/zh/malaysia/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "马来西亚入境卡 MDAC 指南：什么时候填、要准备什么 · 入境卡指南"
+    },
+    {
+      "path": "/zh/malaysia/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "马来西亚入境卡怎么填：MDAC 护照、行程和住宿地址字段 · 入境卡指南"
+    },
+    {
+      "path": "/zh/malaysia/mdac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "马来西亚入境卡官网：MDAC 免费填写入口 imigresen-online.imi.gov.my"
+    },
+    {
+      "path": "/zh/maldives/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "马尔代夫入境卡指南：IMUGA 入境申报与 96 小时规则 · 入境卡指南"
+    },
+    {
+      "path": "/zh/maldives/traveller-declaration/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "马尔代夫入境卡官网：IMUGA 免费 imuga.immigration.gov.mv，只填入境"
+    },
+    {
+      "path": "/zh/mexico/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "墨西哥入境卡 FMM 指南：什么时候填、要准备什么 · 入境卡指南"
+    },
+    {
+      "path": "/zh/mexico/fmm/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "墨西哥入境卡官网：FMM-E 电子入境表免费填写 inm.gob.mx"
+    },
+    {
+      "path": "/zh/mexico/how-to-fill/",
+      "source": "bing_added_2026-11-27",
+      "title": "墨西哥入境卡怎么填：FMM-E 每个字段和常见错误 · 入境卡指南"
+    },
+    {
+      "path": "/zh/myanmar/tourist-evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "缅甸电子签证官网：evisa.moip.gov.mm，50 美元参考费用与 4 个口岸"
+    },
+    {
+      "path": "/zh/nepal/visa-on-arrival/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "尼泊尔落地签官网：nepaliport.immigration.gov.np 在线预填与费用"
+    },
+    {
+      "path": "/zh/new-zealand/",
+      "source": "bing_added_2026-11-27",
+      "title": "新西兰入境卡指南：NZTD 什么时候填，NZeTA 另算 · 入境卡指南"
+    },
+    {
+      "path": "/zh/new-zealand/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "新西兰入境卡怎么填：NZTD 18 个字段逐项说明（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh/new-zealand/nztd/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "新西兰入境卡官网：NZTD 免费 travellerdeclaration.govt.nz"
+    },
+    {
+      "path": "/zh/nigeria/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "尼日利亚入境卡指南：谁要办、免费、登机前完成 · 入境卡指南"
+    },
+    {
+      "path": "/zh/nigeria/landing-exit-card/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "尼日利亚入境卡官网：Landing & Exit Card 免费 lecard.immigration.gov.ng"
+    },
+    {
+      "path": "/zh/pakistan/visa-prior-to-arrival/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "巴基斯坦电子签证官网：visa.nadra.gov.pk，免费入境前签证 VPA"
+    },
+    {
+      "path": "/zh/peru/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "秘鲁入境卡 TAM Virtual：边检自动生成，免费查询下载 · 入境卡指南"
+    },
+    {
+      "path": "/zh/philippines/",
+      "source": "bing_added_2026-11-27",
+      "title": "菲律宾 eTravel 入境指南：适用对象与办理时间 · 入境卡指南"
+    },
+    {
+      "path": "/zh/philippines/etravel/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "菲律宾入境卡官网：eTravel 免费电子入境申报 etravel.gov.ph"
+    },
+    {
+      "path": "/zh/philippines/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "菲律宾入境卡怎么填：eTravel 填写步骤与二维码 · 入境卡指南"
+    },
+    {
+      "path": "/zh/russia/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "俄罗斯电子签证官网：evisa.kdmid.ru，64 国名单与 30 天停留"
+    },
+    {
+      "path": "/zh/singapore/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "新加坡入境卡怎么填：姓名顺序、三天窗口与 SGAC 确认信息"
+    },
+    {
+      "path": "/zh/singapore/sgac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "新加坡入境卡官网：SGAC 免费填写入口 eservices.ica.gov.sg"
+    },
+    {
+      "path": "/zh/taiwan/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "台湾入境卡指南：入境登记表 TWAC 7 天窗口，不用打印 · 入境卡指南"
+    },
+    {
+      "path": "/zh/taiwan/twac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "台湾入境卡官网：TWAC 免费 twac.immigration.gov.tw，抵达前 7 天内"
+    },
+    {
+      "path": "/zh/thailand/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "泰国入境卡 TDAC 指南：什么时候填、要准备什么 · 入境卡指南"
+    },
+    {
+      "path": "/zh/thailand/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "泰国入境卡怎么填：TDAC 逐项填写范例与易错字段 · 入境卡指南"
+    },
+    {
+      "path": "/zh/thailand/tdac/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "泰国入境卡官网：TDAC 免费填写入口 tdac.immigration.go.th"
+    },
+    {
+      "path": "/zh/turkey/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "土耳其需要签证吗？免签、e-Visa 与费用（2026） · 入境卡指南"
+    },
+    {
+      "path": "/zh/usa/",
+      "source": "bing_added_2026-11-27",
+      "title": "美国 ESTA 指南：谁需要办、费用和中介核查 · 入境卡指南"
+    },
+    {
+      "path": "/zh/vietnam/evisa/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "越南电子签证官网：evisa.gov.vn 申请入口与 $25/$50 费用"
+    },
+    {
+      "path": "/zh/vietnam/how-to-fill/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "越南电子签证怎么填：E-Visa 申请表照片要求和易错字段 · 入境卡指南"
+    },
+    {
+      "path": "/zh/vietnam/pre-arrival/",
+      "source": "bing_baseline_2026-11-23",
+      "title": "越南入境前申报（Pre-Arrival）官网：适用机场与填写时间（2026）"
+    }
+  ]
+}

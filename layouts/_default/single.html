@@ -42,7 +42,7 @@
 
     {{- partial "share-source.html" . -}}
 
-    {{- if .Section }}
+    {{- if and .Section (partial "affiliate-cards.html" .) }}
     <div class="lg:hidden">
       {{- partial "affiliate-footer.html" (dict "page" . "slot" "bottom") -}}
     </div>

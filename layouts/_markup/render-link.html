@@ -1,0 +1,10 @@
+{{- /* Suppress /api/mcp/account links in static releases where MCP returns 503,
+       so crawlers are not sent to a 503 endpoint from /mcp/. In full mode
+       (wrangler.toml carries a real D1 UUID), mcp-open.html is true and the
+       link renders normally. */ -}}
+{{- $dest := .Destination -}}
+{{- if and (strings.HasPrefix $dest "/api/mcp/account") (not (partial "mcp-open.html" .Page)) -}}
+<span class="text-muted">{{ .Text | safeHTML }}</span>
+{{- else -}}
+<a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}
