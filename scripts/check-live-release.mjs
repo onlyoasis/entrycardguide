@@ -2,6 +2,7 @@
 // Post-deploy readback. It never exports credentials or sends verification mail.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { indexedLibraryIds } from './library-index-policy.mjs';
 const account = process.env.CLOUDFLARE_ACCOUNT_ID;
 const token = process.env.CLOUDFLARE_API_TOKEN;
 const expected = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
@@ -32,8 +33,11 @@ async function readBack() {
   requireCondition(deployment.deployment_trigger?.metadata?.commit_hash === expected, 'Pages production revision does not match the pushed commit');
   requireCondition(deployment.latest_stage?.name === 'deploy' && deployment.latest_stage.status === 'success', 'Pages production deployment is not successful');
   const library = JSON.parse(readFileSync('data/travel_library_public.json', 'utf8'));
-  // Destinations with nothing published are noindex and left out of the sitemap.
-  const published = new Set(library.records.filter(r => r.procedures.length).map(r => r.jurisdiction_id));
+  const protectionManifest = JSON.parse(readFileSync('data/seo/bing-protected-urls.json', 'utf8'));
+  // Only verified non-overlapping destinations and Bing-protected library ISOs
+  // enter the sitemaps; partial, overlapping, and blocked destinations stay
+  // reachable (HTTP 200) with meta robots=noindex,follow.
+  const indexed = indexedLibraryIds(library, protectionManifest);
   const seen = [];
   for (const [prefix, lang] of [['', 'en'], ['/zh', 'zh-Hans'], ['/zh-hant', 'zh-Hant']]) {
     const directory = await get(`${origin}${prefix}/library/`);
@@ -45,10 +49,24 @@ async function readBack() {
     requireCondition(sitemap.status === 200, `Missing ${lang} sitemap`);
     for (const destination of library.jurisdictions) {
       const listed = xml.includes(`${origin}${prefix}/library/${destination.id.toLowerCase()}/`);
-      requireCondition(listed === published.has(destination.id), `${lang} sitemap ${listed ? 'lists noindex' : 'is missing'} destination ${destination.id}`);
+      requireCondition(listed === indexed.has(destination.id), `${lang} sitemap ${listed ? 'lists noindex' : 'is missing'} destination ${destination.id}`);
     }
-    seen.push({ lang, destinationRows: 249, sitemapDestinations: published.size, sitemapUrls: (xml.match(/<loc>/g) || []).length });
+    seen.push({ lang, destinationRows: 249, sitemapDestinations: indexed.size, sitemapUrls: (xml.match(/<loc>/g) || []).length });
   }
+  // Sample live contract checks: non-indexed partial library page stays HTTP 200
+  // with noindex,follow, while a Bing-protected library page stays indexable.
+  const noindexSample = await get(`${origin}/library/dz/`);
+  const noindexHtml = await noindexSample.text();
+  requireCondition(
+    noindexSample.status === 200 && /<meta\s+name=["']?robots["']?\s+content=["']?noindex,follow["']?/i.test(noindexHtml),
+    'Non-indexed library sample /library/dz/ must return 200 with meta robots=noindex,follow',
+  );
+  const protectedSample = await get(`${origin}/library/cm/`);
+  const protectedHtml = await protectedSample.text();
+  requireCondition(
+    protectedSample.status === 200 && !/name=["']?robots["']?[^>]*content=["']?noindex/i.test(protectedHtml),
+    'Protected library sample /library/cm/ must return 200 and remain indexable',
+  );
   const negative = await get(`${origin}/api/mcp`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', 'MCP-Protocol-Version': '2025-06-18', Authorization: 'Bearer ecg_INVALID_NON_SECRET_PROBE_20261002' },
@@ -65,8 +83,8 @@ async function readBack() {
   const result = { commit: expected, release_mode: staticRelease ? 'static' : 'full', deployment_id: deployment.id, deployment_url: deployment.url, environment: deployment.environment, public_libraries: seen, mcp_invalid_key: negative.status, anonymous_authorization: authorize.status, live_email_verified: false };
   writeFileSync('release-live.json', JSON.stringify(result, null, 2) + '\n');
   console.log(staticRelease
-    ? `Production Pages revision ${expected} confirmed (static release); 249 destinations in all three live indexes, ${published.size} in each sitemap; MCP answers 503 mcp_not_configured until D1 is set up.`
-    : `Production Pages revision ${expected} confirmed; 249 destinations in all three live indexes, ${published.size} in each sitemap; MCP rejects invalid keys and anonymous authorization. Email sign-in still requires separate acceptance.`);
+    ? `Production Pages revision ${expected} confirmed (static release); 249 destinations in all three live indexes, ${indexed.size} in each sitemap; MCP answers 503 mcp_not_configured until D1 is set up.`
+    : `Production Pages revision ${expected} confirmed; 249 destinations in all three live indexes, ${indexed.size} in each sitemap; MCP rejects invalid keys and anonymous authorization. Email sign-in still requires separate acceptance.`);
 }
 const ATTEMPTS = 7;
 for (let attempt = 1; ; attempt++) {

@@ -4,6 +4,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } 
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { checkBingProtection } from "../scripts/check-bing-protection.mjs";
+import { indexedLibraryIds } from "../scripts/library-index-policy.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const PUBLIC_DIR = path.join(ROOT, "public-release");
@@ -27,6 +28,19 @@ test("manifest contains all 155 active protected URLs (154 Bing + 1 Google survi
     "/zh/library/tw/",
   ]) {
     assert.ok(paths.has(libUrl), `Bing-click library URL must be protected: ${libUrl}`);
+  }
+});
+
+test("shared library-index-policy matches D1 rule: 23 verified non-overlap + 5 Bing protected = 28", () => {
+  const library = JSON.parse(readFileSync(path.join(ROOT, "data/travel_library_public.json"), "utf8"));
+  const manifest = JSON.parse(readFileSync(path.join(ROOT, "data/seo/bing-protected-urls.json"), "utf8"));
+  const indexed = indexedLibraryIds(library, manifest);
+  assert.equal(indexed.size, 28);
+  for (const keep of ["FR", "DE", "CH", "BN", "CM", "EG", "SR", "TW"]) {
+    assert.ok(indexed.has(keep), `expected ${keep} to be indexed`);
+  }
+  for (const drop of ["DZ", "JP", "KR", "SG", "TH", "NZ", "AF"]) {
+    assert.ok(!indexed.has(drop), `expected ${drop} to be non-indexed`);
   }
 });
 

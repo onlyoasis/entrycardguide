@@ -4,6 +4,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import TOML from "@iarna/toml";
 import { D1_ID } from "./release-mode.mjs";
+import { indexedLibraryIds } from "./library-index-policy.mjs";
 
 const ORIGIN = "https://entrycardguide.com";
 
@@ -84,8 +85,7 @@ export function checkBingProtection({
   }
 
   // 2. D1 & D4: /library/ indexing and sitemap boundaries.
-  const protectedIsos = new Set(manifest.bing_library_protected_isos);
-  const byId = new Map(library.records.map((r) => [r.jurisdiction_id, r]));
+  const indexedIds = indexedLibraryIds(library, manifest);
   let libIndexed = 0;
   let libNoindex = 0;
   let libZhHantNoindex = 0;
@@ -96,7 +96,6 @@ export function checkBingProtection({
     ["zh-hant", "/zh-hant"],
   ]) {
     for (const j of library.jurisdictions) {
-      const rec = byId.get(j.id);
       const urlPath = `${prefix}/library/${j.id.toLowerCase()}/`;
       const file = htmlPathFor(publicDir, urlPath);
       if (!existsSync(file)) {
@@ -106,9 +105,7 @@ export function checkBingProtection({
       const html = readFileSync(file, "utf8");
       const hasNoindex = /<meta\s+name=["']?robots["']?\s+content=["']?noindex,follow["']?/i.test(html);
       const inSitemap = sitemaps[langDir].has(urlPath);
-      const shouldIndex =
-        rec.procedures.length > 0 &&
-        ((rec.review_status === "verified" && !j.existing_site_key) || protectedIsos.has(j.id));
+      const shouldIndex = indexedIds.has(j.id);
 
       if (shouldIndex) {
         libIndexed++;
