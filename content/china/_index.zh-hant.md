@@ -3,7 +3,7 @@ title: "中國"
 kicker: "外國人入境中國可以出發前網上填報免費入境卡，也可以到口岸現場辦理。官方網址、免填人群、填報時間和逐欄位講解。"
 description: "中國入境卡中文指南：國家移民管理局官方填報網址、全程免費、8 類免填人群、什麼時候填、常見欄位怎麼填。"
 date: 2026-09-05
-lastmod: 2026-12-07
+lastmod: 2026-12-09
 ---
 
 中國從 2025 年 11 月 20 日起實施外國人入境卡網上填報。主管單位是國家移民管理局，全程免費，網頁只是 6 個官方渠道之一：網頁填報、政務服務平臺、「移民局 12367」APP、微信小程序、支付寶小程序、口岸掃入境卡填報碼。
@@ -23,6 +23,8 @@ lastmod: 2026-12-07
 → [欄位逐項指南](/zh-hant/china/how-to-fill/)
 
 問得最多的兩欄：[“您是否有中方邀請單位或邀請人”](/zh-hant/china/how-to-fill/#entity-contact)和 [Entity Contact Information（邀請方聯繫電話）](/zh-hant/china/how-to-fill/#inviter-cases)。
+
+→ [中國入境卡護照頁壓縮](/zh-hant/china/photo/)
 
 ## 誰要填，誰不用填
 

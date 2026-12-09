@@ -9,7 +9,7 @@ faq:
   - q: "Do arrival cards like TDAC or MDAC need a photo?"
     a: "No. The official TDAC, MDAC and All Indonesia forms ask for no face photo and no passport image. If a site asks you to upload one for these cards, it is not the government form."
   - q: "Which forms need a photo upload?"
-    a: "Mostly e-visas and travel authorisations. This page lists file uploads for Vietnam, India, Laos, Russia, Uzbekistan, Tanzania, Morocco, Oman, Myanmar, Georgia, Ethiopia, Brazil, Nepal, Kenya, Cambodia, Korea's K-ETA, Saudi Arabia's KSA Visa, Qatar's Hayya, Israel's ETA-IL (passport page only), the UK ETA online form and the NZeTA. Two free arrival forms also ask for a face photo: Philippine eTravel and Cambodia e-Arrival. Australia's ETA and the ESTA app take the face photo live inside the app."
+    a: "Mostly e-visas and travel authorisations. This page lists file uploads for Vietnam, India, Laos, Russia, Uzbekistan, Tanzania, Morocco, Oman, Myanmar, Georgia, Ethiopia, Brazil, Nepal, Kenya, Cambodia, Korea's K-ETA, Saudi Arabia's KSA Visa, Qatar's Hayya, Israel's ETA-IL (passport page only), US DS-160, the UK ETA online form and the NZeTA. Two free arrival forms also ask for a face photo: Philippine eTravel and Cambodia e-Arrival. Australia's ETA and the ESTA app take the face photo live inside the app."
   - q: "What size is the Vietnam e-Visa photo?"
     a: "4 × 6 cm, JPG or JPEG, under 2 MB, white background, no hat and no glasses. That is the wording on evisa.gov.vn, checked on 15 October 2026."
   - q: "What size is the India e-Visa photo?"
@@ -23,6 +23,10 @@ faq:
 Most free arrival cards ask for no photo at all. Thailand's TDAC, Malaysia's MDAC and All Indonesia are typed forms with no upload step. Photos come in with e-visas and travel authorisations, and each government sets its own size, file limit and format.
 
 If a site asks for your face photo to file TDAC, MDAC or another card listed below as having no upload, you are not on the government form. Philippine eTravel and Cambodia e-Arrival are different: their official forms do ask for a face photo.
+
+**Popular photo tools**
+
+[India e-Visa photos and passport PDF](/india/photo/) · [Vietnam e-Visa photo and upload errors](/vietnam/photo/) · [US visa DS-160 photo checker](/usa/photo/) · [China Arrival Card passport image](/china/photo/)
 
 {{< photo-tool >}}
 
@@ -45,7 +49,7 @@ Forms not on this page have not been reviewed for photos yet. The official form 
 - It crops to the published shape, resizes into the published pixel range, and lowers JPEG quality until the file fits the size limit. For the India e-Visa passport page it saves a one-page PDF.
 - It writes a pixel density into the JPEG, so a 4 × 6 cm or 35 × 45 mm rule prints at that size.
 - It does not change colours, brightness, the background or your face. New Zealand and the UK refuse edited photos, and a cut-out background is one of the edits New Zealand names.
-- It cannot see whether your background is white or your eyes are open. Read the note for your form before you take the photo.
+- The checker estimates brightness and shadows around the edges. Check eye position and the other requirements yourself.
 - Chrome and Firefox cannot open iPhone HEIC files. Export a JPG first, or use Safari.
 
 ## Questions
@@ -56,7 +60,7 @@ No. The official TDAC, MDAC and All Indonesia forms ask for no face photo and no
 
 ### Which forms need a photo upload?
 
-Mostly e-visas and travel authorisations. This page lists file uploads for Vietnam, India, Laos, Russia, Uzbekistan, Tanzania, Morocco, Oman, Myanmar, Georgia, Ethiopia, Brazil, Nepal, Kenya, Cambodia, Korea's K-ETA, Saudi Arabia's KSA Visa, Qatar's Hayya, Israel's ETA-IL (passport page only), the UK ETA online form and the NZeTA. Two free arrival forms also ask for a face photo: Philippine eTravel and Cambodia e-Arrival. Australia's ETA and the ESTA app take the face photo live inside the app.
+Mostly e-visas and travel authorisations. This page lists file uploads for Vietnam, India, Laos, Russia, Uzbekistan, Tanzania, Morocco, Oman, Myanmar, Georgia, Ethiopia, Brazil, Nepal, Kenya, Cambodia, Korea's K-ETA, Saudi Arabia's KSA Visa, Qatar's Hayya, Israel's ETA-IL (passport page only), US DS-160, the UK ETA online form and the NZeTA. Two free arrival forms also ask for a face photo: Philippine eTravel and Cambodia e-Arrival. Australia's ETA and the ESTA app take the face photo live inside the app.
 
 ### What size is the Vietnam e-Visa photo?
 

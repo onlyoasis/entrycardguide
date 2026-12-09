@@ -24,6 +24,8 @@ Passport image uploads, date fields, the address in China and conditional invite
 
 Two fields people ask about most: [“Do you have any inviting entities or inviters in China?”](/china/how-to-fill/#entity-contact) and [Entity Contact Information](/china/how-to-fill/#inviter-cases).
 
+→ [China Arrival Card passport image](/china/photo/)
+
 ## Who has to file it
 
 - **Must file:** foreign nationals entering China, online before arrival or on paper at the port.

@@ -31,31 +31,12 @@ defaultContentLanguageInSubdir = false
     # renders one "Countries" dropdown from layouts/partials/country-roster.html,
     # so the nav never overflows as the roster grows (11 → 30+). Keep only the
     # cross-cutting destinations below.
-    [[languages.en.menu.main]]
-      identifier = "decide"
-      name = "Decide"
-      url = "/decide/"
-      weight = 5
-    [[languages.en.menu.main]]
-      identifier = "ask"
-      name = "Ask"
-      url = "/ask/"
-      weight = 6
+    # Photo Tool and Tools entries are rendered by layouts/partials/header.html.
     [[languages.en.menu.main]]
       identifier = "official-links"
       name = "Official Links"
       url = "/official-links/"
       weight = 75
-    [[languages.en.menu.main]]
-      identifier = "library"
-      name = "Global library"
-      url = "/library/"
-      weight = 74
-    [[languages.en.menu.main]]
-      identifier = "mcp"
-      name = "MCP"
-      url = "/mcp/"
-      weight = 76
     [[languages.en.menu.main]]
       identifier = "about"
       name = "About"
@@ -76,31 +57,12 @@ defaultContentLanguageInSubdir = false
       title_brand = "入境卡指南"
     # 国家页不放进主菜单：header 从 layouts/partials/country-roster.html 渲染
     # 一个「国家」下拉，roster 增长（11 → 30+）时导航永不折行。这里只保留跨页目的地。
-    [[languages.zh.menu.main]]
-      identifier = "decide"
-      name = "决策工具"
-      url = "/zh/decide/"
-      weight = 5
-    [[languages.zh.menu.main]]
-      identifier = "ask"
-      name = "快速问答"
-      url = "/zh/ask/"
-      weight = 6
+    # Photo Tool and Tools entries are rendered by layouts/partials/header.html.
     [[languages.zh.menu.main]]
       identifier = "official-links"
       name = "官方目录"
       url = "/zh/official-links/"
       weight = 75
-    [[languages.zh.menu.main]]
-      identifier = "library"
-      name = "全球资料库"
-      url = "/zh/library/"
-      weight = 74
-    [[languages.zh.menu.main]]
-      identifier = "mcp"
-      name = "MCP 接口"
-      url = "/zh/mcp/"
-      weight = 76
     [[languages.zh.menu.main]]
       identifier = "about"
       name = "关于"
@@ -124,31 +86,12 @@ defaultContentLanguageInSubdir = false
       og_locale = "zh_TW"
       # Per-page <title> suffix; the bilingual site title stays for schema/OG.
       title_brand = "入境卡指南"
-    [[languages.zh-hant.menu.main]]
-      identifier = "decide"
-      name = "決策工具"
-      url = "/zh-hant/decide/"
-      weight = 5
-    [[languages.zh-hant.menu.main]]
-      identifier = "ask"
-      name = "快速問答"
-      url = "/zh-hant/ask/"
-      weight = 6
+    # Photo Tool and Tools entries are rendered by layouts/partials/header.html.
     [[languages.zh-hant.menu.main]]
       identifier = "official-links"
       name = "官方目錄"
       url = "/zh-hant/official-links/"
       weight = 75
-    [[languages.zh-hant.menu.main]]
-      identifier = "library"
-      name = "全球資料庫"
-      url = "/zh-hant/library/"
-      weight = 74
-    [[languages.zh-hant.menu.main]]
-      identifier = "mcp"
-      name = "MCP 介面"
-      url = "/zh-hant/mcp/"
-      weight = 76
     [[languages.zh-hant.menu.main]]
       identifier = "about"
       name = "關於"

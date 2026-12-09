@@ -26,3 +26,35 @@ capture = "live"
 note_en = "The ESTA Mobile app takes a live photo of your face. A December 2025 CBP notice proposes a face photo for every applicant and an app-only process; check the live site before you apply."
 note_zh = "ESTA Mobile App 会现场拍脸。CBP 2025 年 12 月的公告提议所有申请人都要拍脸，并只能用 App 申请；申请前以官网现行要求为准。"
 note_zh_hant = "ESTA Mobile App 會現場拍臉。CBP 2025 年 12 月的公告提議所有申請人都要拍臉，並只能用 App 申請；申請前以官網現行要求為準。"
+
+[[forms]]
+form = "ds160"
+label_en = "Visa (DS-160 / DV)"
+label_zh = "美国签证（DS-160 / DV 抽签）"
+label_zh_hant = "美國簽證（DS-160 / DV 抽籤）"
+source = "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html"
+checked = "2026-12-09"
+
+[[forms.items]]
+kind = "face"
+capture = "upload"
+ratio_w = 1
+ratio_h = 1
+mm_w = 51
+mm_h = 51
+# The agency gives 51 mm as the rounded equivalent of exactly 2 inches.
+print_in_w = 2
+print_in_h = 2
+px_min_w = 600
+px_min_h = 600
+px_max_w = 1200
+px_max_h = 1200
+kb_max = 240
+face_min = 50
+face_max = 69
+formats = ["jpg"]
+out_w = 600
+out_h = 600
+note_en = "Square 2 × 2 in (51 × 51 mm) colour JPEG, 600 × 600 to 1200 × 1200 px, 240 KB or less, head 50–69% of height. Plain white or off-white background, no glasses, no shadows."
+note_zh = "正方形 2 × 2 英寸（51 × 51 mm）彩色 JPEG，600 × 600 至 1200 × 1200 像素，240 KB 以内，头部占画面高度 50–69%。纯白或浅白背景，不戴眼镜，无阴影。"
+note_zh_hant = "正方形 2 × 2 英寸（51 × 51 mm）彩色 JPEG，600 × 600 至 1200 × 1200 像素，240 KB 以內，頭部佔畫面高度 50–69%。純白或淺白背景，不戴眼鏡，無陰影。"

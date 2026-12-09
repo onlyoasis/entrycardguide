@@ -1,15 +1,20 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  analyzePixels,
   byteLimits,
+  checkExistingPhoto,
   checkOutput,
   cropRatio,
   densityFor,
   fitBytes,
+  inspectImageBytes,
   jpegToPdf,
   outputFormat,
+  planPrintSheet,
   planSize,
   setJpegDensity,
+  stripJpegMetadata,
 } from "../assets/js/lib/photo-fit.ts";
 
 // Stand-in for canvas.toBlob: bytes grow with pixels and quality.
@@ -131,4 +136,120 @@ test("jpegToPdf writes a one-page PDF whose xref offsets point at each object", 
 
   const start = text.indexOf("stream\n") + "stream\n".length;
   assert.deepEqual([...pdf.subarray(start, start + jpeg.length)], [...jpeg], "JPEG embedded unchanged");
+});
+
+test("inspectImageBytes uses magic bytes and recognizes filename aliases", () => {
+  const cases = [
+    ["jpg", [0xff, 0xd8, 0xff], "PHOTO.JPEG"],
+    ["png", [0x89, 0x50, 0x4e, 0x47], "photo.png"],
+    ["webp", Buffer.from("RIFF\0\0\0\0WEBP"), "photo.webp"],
+    ["pdf", Buffer.from("%PDF-"), "passport.pdf"],
+    ...["heic", "heix", "mif1"].map((brand) => ["heic", Buffer.from("\0\0\0\x18ftyp" + brand), "photo.heif"]),
+  ];
+  for (const [format, signature, name] of cases) {
+    assert.equal(inspectImageBytes(Uint8Array.from(signature), name).format, format);
+    assert.equal(inspectImageBytes(Uint8Array.from(signature), name).extensionMismatch, false);
+  }
+  const png = Uint8Array.of(0x89, 0x50, 0x4e, 0x47);
+  assert.equal(inspectImageBytes(png, "fake.jpg").extensionMismatch, true);
+  assert.equal(inspectImageBytes(png, "photo").extensionMismatch, false);
+  assert.equal(inspectImageBytes(Uint8Array.of(0xff, 0xd8), "broken.jpg").format, "unknown");
+  assert.equal(inspectImageBytes(Buffer.from("RIFFnoneWAVE")).format, "unknown");
+});
+
+const jpegSegment = (marker, text) => {
+  const body = Buffer.from(text);
+  const length = body.length + 2;
+  return [0xff, marker, length >> 8, length & 255, ...body];
+};
+
+test("inspectImageBytes separates actual JPEG metadata from text and handles truncation", () => {
+  const jpeg = Uint8Array.of(
+    0xff, 0xd8,
+    ...jpegSegment(0xe1, "Exif\0\0"),
+    ...jpegSegment(0xe1, "http://ns.adobe.com/xap/1.0/\0<XMP>"),
+    ...jpegSegment(0xe2, "ICC_PROFILE\0"),
+    ...jpegSegment(0xfe, "<ScRiPt>"),
+    0xff, 0xd9,
+  );
+  assert.deepEqual(inspectImageBytes(jpeg, "photo.jpg"), {
+    format: "jpg", extensionMismatch: false, exif: true, xmp: true, icc: true, suspicious: true,
+  });
+  const comment = Uint8Array.of(0xff, 0xd8, ...jpegSegment(0xfe, "Exif\0\0 <?PHP"), 0xff, 0xd9);
+  assert.equal(inspectImageBytes(comment).exif, false);
+  assert.equal(inspectImageBytes(comment).suspicious, true);
+  assert.equal(inspectImageBytes(Uint8Array.of(0xff, 0xd8, 0xff, 0xe1, 0xff, 0xff)).exif, false);
+});
+
+const pixels = (w, h, value) => Uint8ClampedArray.from(
+  { length: w * h * 4 },
+  (_, i) => i % 4 === 3 ? 255 : value(Math.floor(i / 4) % w, Math.floor(i / (w * 4))),
+);
+
+test("analyzePixels separates a neutral light background from dark or uneven borders", () => {
+  const w = 60;
+  const h = 80;
+  const inspect = (value) => analyzePixels(pixels(w, h, value), w, h);
+  const flat = inspect(() => 242);
+  assert.equal(flat.sharpness, 0);
+  assert.equal(flat.blurry, true);
+  assert.equal(flat.bgLightness, 242);
+  assert.equal(flat.bgStd, 0);
+  assert.equal(flat.bgOk, true);
+  assert.equal(inspect(() => 60).bgOk, false);
+  assert.equal(inspect((x) => x < w / 2 ? 160 : 255).bgOk, false);
+  const sharp = inspect((x, y) => x > 10 && x < 50 && y > 10 ? ((x + y) % 2 ? 40 : 190) : 242);
+  assert.equal(sharp.blurry, false);
+  assert.equal(sharp.bgOk, true);
+  assert.equal(analyzePixels(Uint8ClampedArray.of(255, 0, 0, 255), 1, 1).bgOk, false);
+});
+
+test("checkExistingPhoto distinguishes file-rule failures from advisory visual and metadata checks", () => {
+  const p = { ...vietnam, kind: "face", pxMinW: 600, pxMinH: 900 };
+  const png = inspectImageBytes(Uint8Array.of(0x89, 0x50, 0x4e, 0x47), "photo.jpg");
+  const visual = { sharpness: 0, blurry: true, bgLightness: 130, bgStd: 25, bgOk: false };
+  const input = { inspection: { ...png, suspicious: true }, w: 400, h: 400, bytes: 2_500_000, visual };
+  const statuses = (preset, state) => Object.fromEntries(checkExistingPhoto(preset, state).map(({ key, status }) => [key, status]));
+  assert.deepEqual(statuses(p, input), {
+    format: "fail", extension: "fail", pixels: "fail", ratio: "fail", bytes: "fail",
+    sharpness: "warn", background: "warn", metadata: "warn",
+  });
+  const jpg = { ...png, format: "jpg", extensionMismatch: false };
+  assert.deepEqual(statuses(p, { inspection: jpg, w: 600, h: 900, bytes: 80_000 }), {
+    format: "ok", pixels: "ok", ratio: "ok", bytes: "ok", metadata: "ok",
+  });
+  assert.deepEqual(statuses({ kind: "passport", formats: ["pdf"], kbMax: 300 }, {
+    inspection: inspectImageBytes(Buffer.from("%PDF-")), bytes: 25_000,
+  }), { format: "ok", bytes: "ok" });
+  assert.equal(statuses({ ...p, kind: "passport" }, input).background, undefined);
+  const square = { ...p, ratioW: 1, ratioH: 1 };
+  assert.equal(statuses(square, { inspection: jpg, w: 600, h: 601, bytes: 80_000 }).ratio, "fail");
+  assert.equal(statuses(p, { inspection: jpg, w: 667, h: 1000, bytes: 80_000 }).ratio, "ok");
+});
+
+test("planPrintSheet centers a 300 dpi grid inside the sheet and yields its cutting lines", () => {
+  const sheet = planPrintSheet(40, 60);
+  assert.deepEqual(
+    [sheet.w, sheet.h, sheet.photoW, sheet.photoH, sheet.cols, sheet.rows, sheet.x, sheet.y],
+    [1800, 1200, 472, 709, 3, 1, 192, 245],
+  );
+  assert.equal(sheet.lines.length, 6);
+  assert.deepEqual(sheet.lines[0], { x1: 192, y1: 245, x2: 192, y2: 954 });
+  assert.equal(planPrintSheet(50.8, 50.8).rows, 2);
+  assert.equal(planPrintSheet(50.8, 50.8).cols, 3);
+  assert.equal(planPrintSheet(1000, 60), null);
+  assert.equal(planPrintSheet(0, 60), null);
+  assert.equal(planPrintSheet(40, 60, 6, 4, Infinity), null);
+});
+
+test("stripJpegMetadata removes APP1 and comments while keeping the ICC profile and scan", () => {
+  const head = [0xff, 0xd8];
+  const icc = jpegSegment(0xe2, "ICC_PROFILE\0");
+  const scan = [0xff, 0xda, 0, 3, 0, 0x44, 0xff, 0, 0xe1, 0xff, 0xd9];
+  const jpeg = Uint8Array.of(...head, ...jpegSegment(0xe1, "Exif\0\0"), ...icc, ...jpegSegment(0xfe, "<script"), ...scan);
+  const expected = Uint8Array.of(...head, ...icc, ...scan);
+  assert.deepEqual(stripJpegMetadata(jpeg), expected);
+  assert.equal(stripJpegMetadata(expected), expected);
+  assert.equal(inspectImageBytes(expected).icc, true);
+  assert.equal(inspectImageBytes(expected).exif, false);
 });

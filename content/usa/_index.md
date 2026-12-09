@@ -19,6 +19,8 @@ No. An approved application costs **USD $40.27**. See the official fee split, va
 Passport, name, contact, employer, U.S. contact, and optional social media details.
 → [Field-by-field guide](/usa/how-to-fill/)
 
+→ [US visa DS-160 photo checker](/usa/photo/)
+
 ## Who applies, and who does not
 
 - **Who applies:** citizens of Visa Waiver Program countries travelling under the VWP, by air, sea or land. Children of any age need their own ESTA, and VWP citizens transiting the United States by air still apply.

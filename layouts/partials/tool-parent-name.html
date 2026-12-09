@@ -1,0 +1,6 @@
+{{- $name := .Title -}}
+{{- with index hugo.Data.official_urls .Section -}}
+  {{- $suffix := replace site.Language.Lang "-" "_" -}}
+  {{- $name = index .meta (printf "name_%s" $suffix) | default $name -}}
+{{- end -}}
+{{- return $name -}}

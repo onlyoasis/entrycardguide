@@ -1,11 +1,17 @@
 {{ define "main" }}
-{{- $isCn := in (slice "zh" "zh-hant") .Site.Language.Lang -}}
+{{- $parent := .Parent -}}
+{{- $hasParent := and $parent (not $parent.IsHome) -}}
+{{- $photoPage := and $hasParent (.HasShortcode "photo-tool") -}}
 
 {{- /* Breadcrumb ----------------------------------------------------- */ -}}
 <nav aria-label="{{ i18n "aria_breadcrumb" }}" class="-mx-md px-md py-3 border-b border-rule font-mono text-xs text-muted">
   <a href="{{ "/" | relLangURL }}" class="text-muted no-underline hover:text-ink">{{ i18n "crumb_home" }}</a>
   <span class="mx-1.5">›</span>
-  <span class="text-ink">{{ .Title }}</span>
+  {{- if $hasParent }}
+  <a href="{{ $parent.RelPermalink }}" class="text-muted no-underline hover:text-ink">{{ partial "tool-parent-name.html" $parent }}</a>
+  <span class="mx-1.5">›</span>
+  {{- end }}
+  <span class="text-ink" aria-current="page">{{ .Title }}</span>
 </nav>
 
 {{- /* Hero ----------------------------------------------------------- */ -}}
@@ -51,6 +57,17 @@
 {{- /* Body — markdown drives the tool UI via shortcodes ------------ */ -}}
 <article class="prose prose-lg max-w-none pb-xl">
   {{ .Content }}
+  {{- if $photoPage }}
+    {{- with partial "page-faq.html" . }}
+    <section aria-labelledby="photo-faq">
+      <h2 id="photo-faq">{{ i18n "photo_page_faq" }}</h2>
+      {{- range . }}
+      <h3>{{ .q }}</h3>
+      <p>{{ .a }}</p>
+      {{- end }}
+    </section>
+    {{- end }}
+  {{- end }}
 </article>
 
 {{- partial "share-source.html" . -}}

@@ -24,6 +24,8 @@ lastmod: 2026-12-07
 
 问得最多的两栏：[“您是否有中方邀请单位或邀请人”](/zh/china/how-to-fill/#entity-contact)和 [Entity Contact Information（邀请方联系电话）](/zh/china/how-to-fill/#inviter-cases)。
 
+→ [中国入境卡护照页压缩](/zh/china/photo/)
+
 ## 谁要填，谁不用填
 
 - **要填**：入境中国的外国人。可以出发前网上填，也可以在口岸填纸质外国人入境卡。

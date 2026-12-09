@@ -1,5 +1,5 @@
 /**
- * Photo tool on /photo-requirements/ ({{< photo-tool >}}).
+ * Photo tools for photo requirements and official form guides ({{< photo-tool >}}).
  *
  * - ZERO network requests and no analytics. The photo is decoded with
  *   createImageBitmap, drawn on canvases and encoded with canvas.toBlob in
@@ -13,23 +13,28 @@
  */
 
 import {
+  analyzePixels,
+  checkExistingPhoto,
   checkOutput,
   cropRatio,
   densityFor,
   fitBytes,
   formatBytes,
+  inspectImageBytes,
   jpegToPdf,
   outputFormat,
+  planPrintSheet,
   planSize,
   setJpegDensity,
+  stripJpegMetadata,
   type Check,
+  type ExistingPhoto,
+  type ExistingPhotoCheck,
   type PhotoPreset,
 } from './lib/photo-fit';
 
 interface Preset extends PhotoPreset {
   id: string;
-  group: string;
-  label: string;
   kind: 'face' | 'passport';
   size: string;
   file: string;
@@ -37,11 +42,17 @@ interface Preset extends PhotoPreset {
   note: string;
   faceMin?: number;
   faceMax?: number;
+  printInW?: number;
+  printInH?: number;
 }
+
+type Mode = 'maker' | 'checker';
 
 interface Payload {
   t: Record<string, string>;
   p: Preset[];
+  mode: Mode;
+  scoped: boolean;
 }
 
 const INK = '#1A1A1A';
@@ -99,7 +110,17 @@ function wire(root: HTMLElement) {
   const resultNote = root.querySelector<HTMLElement>('[data-photo-note]');
   const download = root.querySelector<HTMLAnchorElement>('[data-photo-download]');
   const status = root.querySelector<HTMLElement>('[data-photo-status]');
-  if (!section || !data?.textContent || !select || !specBox || !fileInput || !stage || !canvas || !zoomInput || !rotateBtn || !makeBtn || !result || !preview || !checksList || !resultNote || !download || !status) return;
+  const diagnosis = root.querySelector<HTMLElement>('[data-photo-diagnosis]');
+  const originalChecks = root.querySelector<HTMLElement>('[data-photo-original-checks]');
+  const fixBtn = root.querySelector<HTMLButtonElement>('[data-photo-fix]');
+  const pdfNotice = root.querySelector<HTMLElement>('[data-photo-check-pdf]');
+  const pdfInput = root.querySelector<HTMLElement>('[data-photo-pdf-input]');
+  const printBtn = root.querySelector<HTMLButtonElement>('[data-photo-print]');
+  const printNote = root.querySelector<HTMLElement>('[data-photo-print-note]');
+  const modeButtons = root.querySelectorAll<HTMLButtonElement>('[data-photo-mode]');
+  const presetButtons = root.querySelectorAll<HTMLButtonElement>('[data-photo-preset-choice]');
+  if (!section || !data?.textContent || !specBox || !fileInput || !stage || !canvas || !zoomInput || !rotateBtn || !makeBtn || !result || !preview || !checksList || !resultNote || !download || !status ||
+      !diagnosis || !originalChecks || !fixBtn || !pdfNotice || !pdfInput || !printBtn || !printNote) return;
 
   let payload: Payload;
   try {
@@ -111,9 +132,15 @@ function wire(root: HTMLElement) {
   const t = payload.t;
   const presets = new Map(payload.p.map((p) => [p.id, p]));
   const makeLabel = makeBtn.textContent ?? '';
+  const numbers = new Intl.NumberFormat(document.documentElement.lang);
 
   let preset: Preset | null = null;
   let bitmap: ImageBitmap | null = null;
+  let original: ExistingPhoto | null = null;
+  let mode = payload.mode;
+  let fileVersion = 0;
+  let cropVersion = 0;
+  let drag: { x: number; y: number } | null = null;
   let rot = 0;
   let zoom = 1;
   let cx = 0;
@@ -200,6 +227,16 @@ function wire(root: HTMLElement) {
         ctx.fillStyle = INK;
         ctx.fillText(text, 8, y - 3);
       };
+      const eyes = top + (chinA + chinB - 2 * top) * 0.20;
+      ctx.save();
+      ctx.globalAlpha = 0.65;
+      ctx.setLineDash([6, 3]);
+      ctx.beginPath();
+      ctx.moveTo(0, eyes);
+      ctx.lineTo(cssW, eyes);
+      ctx.stroke();
+      label(t.guide_eyes, eyes);
+      ctx.restore();
       label(t.guide_top, top);
       label(t.guide_chin, chinB);
     }
@@ -239,7 +276,9 @@ function wire(root: HTMLElement) {
   };
 
   const clearResult = () => {
+    cropVersion++;
     result.hidden = true;
+    printBtn.onclick = null;
     if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     downloadUrl = '';
     download.href = '#photo-tool';
@@ -270,36 +309,156 @@ function wire(root: HTMLElement) {
     specBox.hidden = false;
   };
 
+  const showDiagnosis = () => {
+    diagnosis.hidden = mode !== 'checker' || !preset || !original;
+    if (diagnosis.hidden || !preset || !original) return;
+    const { inspection, w, h, bytes } = original;
+    const format = inspection.format === 'unknown' ? t.check_unknown : inspection.format === 'jpg' ? 'JPEG' : inspection.format.toUpperCase();
+    const tags = [
+      inspection.exif && 'EXIF', inspection.xmp && 'XMP', inspection.icc && 'ICC',
+      inspection.suspicious && t.check_script,
+    ].filter(Boolean).join(', ');
+    const exactBytes = fill(t.exact_bytes, numbers.format(bytes));
+    const size = bytes < 1000 ? exactBytes : `${formatBytes(bytes)} (${exactBytes})`;
+    const labels: Record<ExistingPhotoCheck['key'], string> = {
+      format: fill(t.check_format, format),
+      extension: t.check_extension,
+      pixels: fill(t.check_pixels, `${w} × ${h} px`),
+      ratio: fill(t.check_ratio, `${Number(((w ?? 0) / (h ?? 1)).toFixed(3))}:1`),
+      bytes: fill(t.check_bytes, size),
+      sharpness: original.visual?.blurry ? t.check_sharpness_warn : t.check_sharpness_ok,
+      background: original.visual?.bgOk ? t.check_background_ok : t.check_background_warn,
+      metadata: tags ? fill(t.check_metadata_warn, tags) : t.check_metadata_ok,
+    };
+    originalChecks.replaceChildren(...checkExistingPhoto(preset, original).map(({ key, status }) => {
+      const icon = status === 'ok' ? '✓' : status === 'warn' ? '⚠' : '✗';
+      const li = el('li', undefined, status === 'ok' ? 'text-verified' : status === 'fail' ? 'text-scam' : undefined);
+      const mark = el('span', `${icon} `, 'font-mono');
+      mark.setAttribute('aria-hidden', 'true');
+      li.append(mark, document.createTextNode(status === 'fail' && key !== 'extension' ? `${labels[key]} · ${t.fail}` : labels[key]));
+      return li;
+    }));
+    pdfNotice.hidden = inspection.format !== 'pdf';
+    fixBtn.hidden = !bitmap;
+  };
+
+  const syncMode = () => {
+    const checker = mode === 'checker';
+    for (const button of modeButtons) button.setAttribute('aria-pressed', String(button.dataset.photoMode === mode));
+    const acceptsPDF = checker && preset?.formats?.includes('pdf');
+    pdfInput.hidden = !acceptsPDF;
+    fileInput.accept = 'image/jpeg,image/png,image/webp,image/heic,image/heif' + (acceptsPDF ? ',application/pdf,.pdf' : '');
+    stage.hidden = checker || !bitmap || !preset;
+    if (!stage.hidden) {
+      layout();
+      clampCenter();
+      draw();
+    }
+    showDiagnosis();
+  };
+
+  const switchMode = (next: Mode) => {
+    if (mode === next) return;
+    mode = next;
+    clearResult();
+    const isPDF = original?.inspection.format === 'pdf';
+    setStatus(isPDF && mode === 'maker' ? t.err_pdf_input : !bitmap && original && !isPDF ? t.err_read : '');
+    syncMode();
+  };
+
+  const clearOriginal = () => {
+    fileVersion++;
+    original = null;
+    bitmap?.close();
+    bitmap = null;
+    rot = 0;
+    zoom = 1;
+    zoomInput.value = '1';
+    drag = null;
+  };
+
   const choose = (id: string) => {
-    preset = presets.get(id) ?? null;
-    select.value = preset ? preset.id : '';
+    const next = presets.get(id) ?? null;
+    if (payload.scoped && preset !== next) {
+      clearOriginal();
+      fileInput.value = '';
+    }
+    preset = next;
+    if (select) select.value = preset?.id ?? '';
+    for (const button of presetButtons) button.setAttribute('aria-pressed', String(button.dataset.photoPresetChoice === preset?.id));
     fileInput.disabled = !preset;
     showSpec();
     clearResult();
     setStatus('');
+    syncMode();
     if (bitmap) resetView();
   };
 
-  select.addEventListener('change', () => choose(select.value));
+  select?.addEventListener('change', () => choose(select.value));
+  for (const button of presetButtons) {
+    button.addEventListener('click', () => choose(button.dataset.photoPresetChoice ?? ''));
+  }
+  for (const button of modeButtons) {
+    button.addEventListener('click', () => switchMode(button.dataset.photoMode === 'checker' ? 'checker' : 'maker'));
+  }
+  fixBtn.addEventListener('click', () => {
+    switchMode('maker');
+    canvas.focus();
+  });
 
   fileInput.addEventListener('change', async () => {
     const file = fileInput.files?.[0];
     if (!file) return;
+    clearOriginal();
+    const version = fileVersion;
     clearResult();
-    setStatus('');
+    syncMode();
+    setStatus(t.working);
     try {
+      const inspection = inspectImageBytes(new Uint8Array(await file.arrayBuffer()), file.name);
+      if (version !== fileVersion) return;
+      original = { inspection, bytes: file.size };
+      // A PDF is inspected as a file only. Other formats, including SVG, never
+      // reach the decoder unless they match a supported raster signature.
+      if (inspection.format === 'pdf') {
+        setStatus(mode === 'checker' ? '' : t.err_pdf_input);
+        showDiagnosis();
+        return;
+      }
+      if (inspection.format === 'unknown') throw new Error('unsupported format');
+
       const next = await createImageBitmap(file, { imageOrientation: 'from-image' });
-      bitmap?.close();
+      if (version !== fileVersion) {
+        next.close();
+        return;
+      }
       bitmap = next;
-      rot = 0;
-      stage.hidden = false;
+      original.w = bitmap.width;
+      original.h = bitmap.height;
+      const sample = document.createElement('canvas');
+      const factor = Math.min(1, 384 / Math.max(bitmap.width, bitmap.height));
+      sample.width = Math.max(1, Math.round(bitmap.width * factor));
+      sample.height = Math.max(1, Math.round(bitmap.height * factor));
+      const ctx = sample.getContext('2d', { colorSpace: 'srgb' });
+      if (ctx) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, sample.width, sample.height);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(bitmap, 0, 0, sample.width, sample.height);
+        const { data } = ctx.getImageData(0, 0, sample.width, sample.height);
+        original.visual = analyzePixels(data, sample.width, sample.height);
+      }
       resetView();
+      setStatus('');
     } catch {
+      if (version !== fileVersion) return;
       setStatus(t.err_read);
     }
+    syncMode();
   });
 
   zoomInput.addEventListener('input', () => {
+    clearResult();
     zoom = Number(zoomInput.value) || 1;
     clampCenter();
     draw();
@@ -312,7 +471,6 @@ function wire(root: HTMLElement) {
   });
 
   // Drag to move the photo inside the frame.
-  let drag: { x: number; y: number } | null = null;
   canvas.addEventListener('pointerdown', (event) => {
     if (!bitmap) return;
     drag = { x: event.clientX, y: event.clientY };
@@ -320,6 +478,7 @@ function wire(root: HTMLElement) {
   });
   canvas.addEventListener('pointermove', (event) => {
     if (!drag) return;
+    clearResult();
     const s = scale();
     cx -= (event.clientX - drag.x) / s;
     cy -= (event.clientY - drag.y) / s;
@@ -351,6 +510,7 @@ function wire(root: HTMLElement) {
       zoom = Math.max(1, zoom - 0.1);
     } else return;
     event.preventDefault();
+    clearResult();
     zoomInput.value = String(zoom);
     clampCenter();
     draw();
@@ -372,7 +532,7 @@ function wire(root: HTMLElement) {
     const out = document.createElement('canvas');
     out.width = w;
     out.height = h;
-    const ctx = out.getContext('2d');
+    const ctx = out.getContext('2d', { colorSpace: 'srgb' });
     if (!ctx || !bitmap) return out;
     const { fw, fh } = frame();
     ctx.fillStyle = '#FFFFFF';
@@ -386,7 +546,7 @@ function wire(root: HTMLElement) {
     return out;
   };
 
-  const checkLine = (text: string, checks: Check[]) => {
+  const checkLine = (text: string, checks: Pick<Check, 'ok'>[]) => {
     const li = el('li');
     if (checks.length) {
       const ok = checks.every((c) => c.ok);
@@ -400,9 +560,60 @@ function wire(root: HTMLElement) {
     return li;
   };
 
+  const setupPrint = (p: Preset, finished: HTMLCanvasElement) => {
+    const sheet = p.kind === 'face' && p.mmW && p.mmH
+      ? planPrintSheet(p.printInW ? p.printInW * 25.4 : p.mmW, p.printInH ? p.printInH * 25.4 : p.mmH)
+      : null;
+    printBtn.hidden = !sheet;
+    printNote.hidden = !sheet;
+    if (!sheet) return;
+    printBtn.onclick = async () => {
+      const version = cropVersion;
+      printBtn.disabled = true;
+      setStatus('');
+      try {
+        const paper = document.createElement('canvas');
+        paper.width = sheet.w;
+        paper.height = sheet.h;
+        const ctx = paper.getContext('2d', { colorSpace: 'srgb' });
+        if (!ctx) throw new Error('canvas unavailable');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, sheet.w, sheet.h);
+        ctx.imageSmoothingQuality = 'high';
+        for (let row = 0; row < sheet.rows; row++) {
+          for (let col = 0; col < sheet.cols; col++) {
+            ctx.drawImage(finished, sheet.x + col * sheet.photoW, sheet.y + row * sheet.photoH, sheet.photoW, sheet.photoH);
+          }
+        }
+        ctx.strokeStyle = INK;
+        ctx.beginPath();
+        for (const line of sheet.lines) {
+          ctx.moveTo(Math.min(line.x1, sheet.w - 1) + 0.5, Math.min(line.y1, sheet.h - 1) + 0.5);
+          ctx.lineTo(Math.min(line.x2, sheet.w - 1) + 0.5, Math.min(line.y2, sheet.h - 1) + 0.5);
+        }
+        ctx.stroke();
+        const jpeg = new Uint8Array(await (await toBlob(paper, 0.95)).arrayBuffer());
+        if (version !== cropVersion) return;
+        const dense = setJpegDensity(stripJpegMetadata(jpeg), sheet.dpi);
+        const url = URL.createObjectURL(new Blob([dense], { type: 'image/jpeg' }));
+        const link = el('a');
+        link.href = url;
+        link.download = `${p.id}-4x6-300dpi.jpg`;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      } catch {
+        if (version === cropVersion) setStatus(t.err_encode);
+      } finally {
+        printBtn.disabled = false;
+      }
+    };
+  };
+
   makeBtn.addEventListener('click', async () => {
     if (!bitmap || !preset) return;
     const p = preset;
+    clearResult();
+    const version = cropVersion;
     makeBtn.disabled = true;
     makeBtn.textContent = t.working;
     setStatus('');
@@ -421,13 +632,19 @@ function wire(root: HTMLElement) {
         return held.canvas;
       };
       const encode = async (w: number, h: number, q: number): Promise<Blob> => {
+        if (version !== cropVersion) throw new Error('crop changed');
         const jpeg = new Uint8Array(await (await toBlob(canvasAt(w, h), q)).arrayBuffer());
-        const dense = setJpegDensity(jpeg, densityFor(w, p.mmW));
+        const mmW = p.printInW ? p.printInW * 25.4 : p.mmW;
+        const dense = setJpegDensity(stripJpegMetadata(jpeg), densityFor(w, mmW));
         return format === 'pdf'
           ? new Blob([jpegToPdf(dense, w, h)], { type: 'application/pdf' })
           : new Blob([dense], { type: 'image/jpeg' });
       };
       const fit = await fitBytes(encode, p, start);
+      const outputInspection = format === 'jpg'
+        ? inspectImageBytes(new Uint8Array(await fit.out.arrayBuffer()))
+        : null;
+      if (version !== cropVersion) return;
       const { w, h } = fit.size;
 
       // Preview: the finished pixels, scaled to fit the column.
@@ -446,6 +663,12 @@ function wire(root: HTMLElement) {
         checkLine(fill(t.check_format, format.toUpperCase()), pick('format')),
       );
 
+      if (outputInspection) {
+        const clean = outputInspection.format === 'jpg' && !outputInspection.exif && !outputInspection.xmp && !outputInspection.suspicious;
+        checksList.append(checkLine(clean ? t.check_clean_jpeg : t.check_output_metadata, [{ ok: clean }]));
+      }
+      setupPrint(p, finished);
+
       const notes: string[] = [];
       if (format === 'pdf') notes.push(t.pdf_note);
       if (w > fw * 1.01) notes.push(t.upscaled);
@@ -461,8 +684,10 @@ function wire(root: HTMLElement) {
       result.hidden = false;
       if (!fit.ok) setStatus(fit.reason === 'too_small' ? t.err_small : t.err_big);
     } catch (e) {
-      console.warn('photo-tool: encode failed', e);
-      setStatus(t.err_read);
+      if (version === cropVersion) {
+        console.warn('photo-tool: encode failed', e);
+        setStatus(t.err_encode);
+      }
     } finally {
       makeBtn.disabled = false;
       makeBtn.textContent = makeLabel;
@@ -476,13 +701,12 @@ function wire(root: HTMLElement) {
     button.addEventListener('click', () => {
       choose(button.dataset.photoUse ?? '');
       section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      select.focus({ preventScroll: true });
+      select?.focus({ preventScroll: true });
     });
   });
-  const fromHash = decodeURIComponent(window.location.hash.replace(/^#photo-/, ''));
-  if (presets.has(fromHash)) choose(fromHash);
-
+  const fromHash = window.location.hash.replace(/^#photo-/, '');
   root.hidden = false;
+  choose(presets.has(fromHash) ? fromHash : payload.scoped ? payload.p[0]?.id ?? '' : '');
 }
 
 function init() {

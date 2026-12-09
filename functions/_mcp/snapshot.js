@@ -27986,9 +27986,25 @@ export default {
           "agency": "U.S. Customs and Border Protection",
           "lastVerified": "2026-12-07",
           "notes": "Read 2026-11-06 in a browser for the hub page's who-applies section. Travellers on valid visas are not required to apply for an ESTA."
+        },
+        {
+          "key": "ds160",
+          "name": "Official DS-160 Online Nonimmigrant Visa Application",
+          "url": "https://ceac.state.gov/genniv/",
+          "agency": "U.S. Department of State",
+          "lastVerified": "2026-12-09",
+          "notes": "Official U.S. Department of State CEAC portal for DS-160 nonimmigrant visa applications. Digital photo rules are published separately on travel.state.gov."
+        },
+        {
+          "key": "visa_photo_specs",
+          "name": "U.S. Visa Digital Image Requirements",
+          "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/photos/digital-image-requirements.html",
+          "agency": "U.S. Department of State",
+          "lastVerified": "2026-12-09",
+          "notes": "Official State Department digital photo requirements for DS-160 and DV Lottery: square 1:1 ratio, 600x600 minimum to 1200x1200 maximum pixels, JPEG, 240 KB or less, 2x2 inches (51x51 mm), head 50% to 69% of image height, plain white or off-white background."
         }
       ],
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-09"
     },
     {
       "slug": "uk",

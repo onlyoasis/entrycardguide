@@ -23,6 +23,8 @@ lastmod: 2026-12-07
 所有坐国际航班入境的人，包括印度公民，还要在落地前 72 小时内填这份健康申报。附和 e-Arrival Card 的对照表。
 → [查看 Air Suvidha 2.0 指南](/zh/india/air-suvidha/)
 
+→ [印度电子签人像照与护照 PDF](/zh/india/photo/)
+
 ## 谁要填，谁不用填
 
 - **要填**：外国人，以及 OCI、eOCI 卡持有人。

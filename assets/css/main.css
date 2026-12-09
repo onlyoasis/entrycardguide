@@ -276,9 +276,39 @@
     @apply mt-2;
   }
 
+  .header-dropdown-panel {
+    @apply absolute left-0 top-full mt-2 bg-paper border border-rule py-1 z-20 overflow-y-auto;
+    width: max-content;
+    min-width: min(240px, calc(100vw - 2rem));
+    max-width: min(300px, calc(100vw - 2rem));
+    max-height: 70vh;
+  }
+
   /* Photo rules and tool — photo-card.html, photo-specs / photo-tool shortcodes, photo.ts */
   .photo-tool {
     @apply border border-rule rounded-md p-4 sm:p-6 my-lg bg-white;
+  }
+  .photo-switch {
+    @apply flex flex-wrap gap-2 mb-3;
+  }
+  .photo-switch-pair {
+    @apply grid grid-cols-2;
+  }
+  .photo-switch button {
+    @apply border border-rule rounded-sm px-3 py-2 text-small text-ink min-w-0;
+  }
+  .photo-switch button[aria-pressed="true"] {
+    @apply bg-ink text-white border-ink;
+  }
+  .photo-switch button:focus-visible {
+    outline: 2px solid theme('colors.verified');
+    outline-offset: 2px;
+  }
+  .photo-downloads {
+    @apply flex flex-wrap gap-2 items-baseline mt-4;
+  }
+  .photo-downloads a {
+    overflow-wrap: anywhere;
   }
   .photo-step + .photo-step {
     @apply mt-lg pt-md border-t border-rule;

@@ -10,6 +10,7 @@
  */
 
 export interface PhotoPreset {
+  kind?: 'face' | 'passport';
   /** Crop ratio. Omitted for a free crop that keeps the photo's own shape. */
   ratioW?: number;
   ratioH?: number;
@@ -26,6 +27,7 @@ export interface PhotoPreset {
   kbMax?: number;
   /** Physical width in mm, used to write a matching JPEG density. */
   mmW?: number;
+  mmH?: number;
   /** Accepted formats as published, lower case: jpg, png, pdf. */
   formats?: string[];
 }
@@ -286,4 +288,194 @@ export function formatBytes(bytes: number): string {
   if (bytes >= 1_000_000) return `${(bytes / 1_000_000).toFixed(1)} MB`;
   if (bytes >= 1000) return `${Math.round(bytes / 1000)} KB`;
   return `${bytes} bytes`;
+}
+
+type ImageFormat = 'jpg' | 'png' | 'webp' | 'pdf' | 'heic' | 'unknown';
+
+export interface ImageInspection {
+  format: ImageFormat;
+  extensionMismatch: boolean;
+  exif: boolean;
+  xmp: boolean;
+  icc: boolean;
+  suspicious: boolean;
+}
+
+/** Header segments before the first scan, with bounds checked before use. */
+function* jpegHeaderSegments(bytes: Uint8Array) {
+  if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return;
+  let start = 2;
+  while (start + 1 < bytes.length && bytes[start] === 0xff) {
+    let at = start + 1;
+    while (bytes[at] === 0xff) at++;
+    const marker = bytes[at];
+    if (marker === 0xda || marker === 0xd9 || at + 3 > bytes.length) break;
+    const length = bytes[at + 1] * 256 + bytes[at + 2];
+    const end = at + 1 + length;
+    if (length < 2 || end > bytes.length) break;
+    yield { marker, start, payload: at + 3, end };
+    start = end;
+  }
+}
+
+/** Drop APP1 and comments from a new Canvas JPEG. Keep its colour profile. */
+export function stripJpegMetadata(bytes: Uint8Array): Uint8Array {
+  const removed = [...jpegHeaderSegments(bytes)].filter(({ marker }) => marker === 0xe1 || marker === 0xfe);
+  if (!removed.length) return bytes;
+  const size = bytes.length - removed.reduce((sum, { start, end }) => sum + end - start, 0);
+  const out = new Uint8Array(size);
+  let src = 0;
+  let dst = 0;
+  for (const { start, end } of removed) {
+    out.set(bytes.subarray(src, start), dst);
+    dst += start - src;
+    src = end;
+  }
+  out.set(bytes.subarray(src), dst);
+  return out;
+}
+
+export function inspectImageBytes(bytes: Uint8Array, fileName = ''): ImageInspection {
+  const asciiAt = (offset: number, signature: string) =>
+    Array.from(signature).every((c, i) => bytes[offset + i] === c.charCodeAt(0));
+  let format: ImageFormat = 'unknown';
+  if (bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) format = 'jpg';
+  else if (bytes[0] === 0x89 && asciiAt(1, 'PNG')) format = 'png';
+  else if (asciiAt(0, 'RIFF') && asciiAt(8, 'WEBP')) format = 'webp';
+  else if (asciiAt(0, '%PDF-')) format = 'pdf';
+  else if (asciiAt(4, 'ftyp') && ['heic', 'heix', 'mif1'].some((brand) => asciiAt(8, brand))) format = 'heic';
+
+  const suffix = fileName.match(/\.([^./]+)$/)?.[1].toLowerCase();
+  const extension = suffix === 'jpeg' || suffix === 'jfif' ? 'jpg' : suffix === 'heif' ? 'heic' : suffix;
+  const inspection = {
+    format,
+    extensionMismatch: !!extension && format !== 'unknown' && extension !== format,
+    exif: false,
+    xmp: false,
+    icc: false,
+    suspicious: /<script\b|<\?php\b/i.test(new TextDecoder('latin1').decode(bytes)),
+  };
+
+  // Read JPEG segment lengths so a tag in arbitrary image data is never
+  // mistaken for EXIF, XMP or an ICC profile.
+  for (const { marker, payload, end } of jpegHeaderSegments(bytes)) {
+    const hasHeader = (header: string) => end - payload >= header.length && asciiAt(payload, header);
+    if (marker === 0xe1) {
+      inspection.exif ||= hasHeader('Exif\0\0');
+      inspection.xmp ||= hasHeader('http://ns.adobe.com/xap/1.0/\0') || hasHeader('http://ns.adobe.com/xmp/extension/\0');
+    }
+    if (marker === 0xe2) inspection.icc ||= hasHeader('ICC_PROFILE\0');
+  }
+  return inspection;
+}
+
+export interface PixelAnalysis {
+  sharpness: number;
+  blurry: boolean;
+  bgLightness: number;
+  bgStd: number;
+  bgOk: boolean;
+}
+
+/** Estimate visible detail and sample the background away from the face. */
+export function analyzePixels(rgba: Uint8ClampedArray, w: number, h: number): PixelAnalysis {
+  const gray = new Float32Array(w * h);
+  for (let i = 0; i < gray.length; i++) {
+    const j = i * 4;
+    gray[i] = (299 * rgba[j] + 587 * rgba[j + 1] + 114 * rgba[j + 2]) / 1000;
+  }
+
+  let sum = 0;
+  let squares = 0;
+  let count = 0;
+  for (let y = 1; y < h - 1; y++) {
+    for (let x = 1; x < w - 1; x++) {
+      const i = y * w + x;
+      const laplacian = gray[i - w] + gray[i + w] + gray[i - 1] + gray[i + 1] - 4 * gray[i];
+      sum += laplacian;
+      squares += laplacian ** 2;
+      count++;
+    }
+  }
+  const sharpness = count ? Math.max(0, squares / count - (sum / count) ** 2) : 0;
+
+  const edge = Math.ceil(w * 0.1);
+  const top = Math.ceil(h * 0.1);
+  const upper = Math.ceil(h / 2);
+  let bgSum = 0;
+  let bgSquares = 0;
+  let bgCount = 0;
+  for (let y = 0; y < upper; y++) {
+    for (let x = 0; x < w; x++) {
+      if (y >= top && x >= edge && x < w - edge) continue;
+      const g = gray[y * w + x];
+      bgSum += g;
+      bgSquares += g ** 2;
+      bgCount++;
+    }
+  }
+  const bgLightness = bgCount ? bgSum / bgCount : 0;
+  const bgStd = bgCount ? Math.sqrt(Math.max(0, bgSquares / bgCount - bgLightness ** 2)) : 0;
+  // These cutoffs are advisory and do not come from an upload portal.
+  return { sharpness, blurry: sharpness < 20, bgLightness, bgStd, bgOk: bgLightness >= 210 && bgStd <= 24 };
+}
+
+export interface ExistingPhoto {
+  inspection: ImageInspection;
+  bytes: number;
+  w?: number;
+  h?: number;
+  visual?: PixelAnalysis;
+}
+
+export interface ExistingPhotoCheck {
+  key: Check['key'] | 'extension' | 'sharpness' | 'background' | 'metadata';
+  status: 'ok' | 'warn' | 'fail';
+}
+
+export function checkExistingPhoto(preset: PhotoPreset, input: ExistingPhoto): ExistingPhotoCheck[] {
+  const { inspection, w, h, bytes, visual } = input;
+  const rules = checkOutput(preset, { format: inspection.format, w: w ?? 0, h: h ?? 0, bytes });
+  const state = (key: Check['key'], fallback = true) => (rules.find((rule) => rule.key === key)?.ok ?? fallback) ? 'ok' : 'fail';
+  const checks: ExistingPhotoCheck[] = [{ key: 'format', status: state('format', inspection.format !== 'unknown') }];
+  if (inspection.extensionMismatch) checks.push({ key: 'extension', status: 'fail' });
+  if (w && h) {
+    const ratio = preset.ratioW && preset.ratioH ? preset.ratioW / preset.ratioH : null;
+    // A square must have equal sides. Other shapes may round to whole pixels.
+    const ratioOk = ratio === null || (ratio === 1 ? w === h : Math.abs(w - ratio * h) <= 0.5);
+    checks.push({ key: 'pixels', status: state('pixels') }, { key: 'ratio', status: ratioOk ? 'ok' : 'fail' });
+  }
+  checks.push({ key: 'bytes', status: state('bytes') });
+  if (visual) {
+    checks.push({ key: 'sharpness', status: visual.blurry ? 'warn' : 'ok' });
+    if (preset.kind === 'face') checks.push({ key: 'background', status: visual.bgOk ? 'ok' : 'warn' });
+  }
+  if (inspection.format === 'jpg' || inspection.suspicious) {
+    const flagged = inspection.exif || inspection.xmp || inspection.icc || inspection.suspicious;
+    checks.push({ key: 'metadata', status: flagged ? 'warn' : 'ok' });
+  }
+  return checks;
+}
+
+export function planPrintSheet(mmW: number, mmH: number, sheetWIn = 6, sheetHIn = 4, dpi = 300) {
+  if (![mmW, mmH, sheetWIn, sheetHIn, dpi].every((n) => Number.isFinite(n) && n > 0)) return null;
+  const w = Math.round(sheetWIn * dpi);
+  const h = Math.round(sheetHIn * dpi);
+  const photoW = Math.round(mmW * dpi / 25.4);
+  const photoH = Math.round(mmH * dpi / 25.4);
+  if (photoW < 1 || photoH < 1 || photoW > w || photoH > h) return null;
+  const cols = Math.floor(w / photoW);
+  const rows = Math.floor(h / photoH);
+  const x = Math.floor((w - cols * photoW) / 2);
+  const y = Math.floor((h - rows * photoH) / 2);
+  const lines = [];
+  for (let col = 0; col <= cols; col++) {
+    const left = x + col * photoW;
+    lines.push({ x1: left, y1: y, x2: left, y2: y + rows * photoH });
+  }
+  for (let row = 0; row <= rows; row++) {
+    const top = y + row * photoH;
+    lines.push({ x1: x, y1: top, x2: x + cols * photoW, y2: top });
+  }
+  return { w, h, dpi, photoW, photoH, cols, rows, x, y, lines };
 }

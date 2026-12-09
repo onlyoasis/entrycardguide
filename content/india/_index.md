@@ -23,6 +23,8 @@ Identity, visa or OCI details, travel, India address, contact information, and t
 Every international air arrival, Indian citizens included, also files this health declaration up to 72 hours before landing. Side-by-side table with the e-Arrival Card.
 → [Read the Air Suvidha 2.0 guide](/india/air-suvidha/)
 
+→ [India e-Visa photos and passport PDF](/india/photo/)
+
 ## Who has to file it
 
 - **Must file:** foreign nationals, and OCI or eOCI cardholders.

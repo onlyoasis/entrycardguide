@@ -2,7 +2,7 @@
 title: "越南 E-Visa 官方網站、費用和防中介加價指南"
 kicker: "關於越南 E-Visa 你需要知道的一切，不必給中介付 4 倍加價。"
 description: "越南 E-Visa 中文指南：官方網址 evisa.gov.vn、真實 $25 美元政府費用、每個欄位怎麼填。"
-lastmod: 2026-12-07
+lastmod: 2026-12-09
 ---
 
 越南 E-Visa 在 `evisa.gov.vn` 提交。和泰國 TDAC 或馬來西亞 MDAC 不同，越南 E-Visa **確實有政府收費**：單次入境 $25 美元，多次入境 $50 美元，這是付給越南政府的真實費用。
@@ -24,6 +24,8 @@ lastmod: 2026-12-07
 ### 3. 免費的入境前申報（Pre-Arrival）
 和電子簽是兩回事。哪些機場要填、兩天填寫窗口、QR 碼。
 → [閱讀入境前申報指南](/zh-hant/vietnam/pre-arrival/)
+
+→ [越南電子簽照片與上傳報錯](/zh-hant/vietnam/photo/)
 
 ## 誰要申請，誰不用申請
 

@@ -21,6 +21,8 @@ Who needs an e-visa, the real $25 fee, the official site, and how middlemen extr
 Separate from the e-visa. Which airports require it, the two-day window, and the QR code.
 → [Read the Pre-Arrival guide](/vietnam/pre-arrival/)
 
+→ [Vietnam e-Visa photo and upload errors](/vietnam/photo/)
+
 ## Who applies, and who does not
 
 - **Who applies:** the e-Visa is open to citizens of all countries and territories.

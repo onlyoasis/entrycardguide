@@ -8,19 +8,19 @@
     {{- $nameKey := "en" -}}
     {{- if eq $lang "zh" -}}{{- $nameKey = "zh" -}}
     {{- else if eq $lang "zh-hant" -}}{{- $nameKey = "zht" -}}{{- end -}}
-    <nav aria-label="{{ i18n "nav_main_label" }}" class="col-span-2 order-last md:order-none md:ml-auto flex flex-wrap gap-x-4 md:gap-x-6 gap-y-2 text-small items-baseline">
+    <nav aria-label="{{ i18n "nav_main_label" }}" class="relative col-span-2 order-last md:order-none md:ml-auto flex flex-wrap gap-x-4 md:gap-x-6 gap-y-2 text-small items-baseline">
       {{- /* Countries dropdown — collapses the whole roster into one nav item so
              the bar never overflows as we add countries. Built from the shared
              country-roster partial; native <details> keeps it zero-JS, matching
              the language switcher below. */ -}}
       {{- $countryNav := partial "country-roster.html" . -}}
-      <details data-nav-dropdown class="countries-nav relative" role="group" aria-label="{{ i18n "nav_countries" }}">
+      <details data-nav-dropdown class="md:relative" role="group" aria-label="{{ i18n "nav_countries" }}">
         <summary class="cursor-pointer list-none inline-flex items-baseline gap-1.5 text-ink hover:underline hover:underline-offset-4 [&::-webkit-details-marker]:hidden">
           <span>{{ i18n "nav_countries" }}</span>
           <span class="font-mono text-muted border border-rule rounded-sm" style="font-size: 10px; padding: 1px 5px; letter-spacing: 0.04em;">{{ len $countryNav }}</span>
           <span aria-hidden="true" class="text-muted text-xs">▾</span>
         </summary>
-        <div class="absolute left-0 top-full mt-2 bg-paper border border-rule py-1 min-w-[200px] max-h-[70vh] overflow-y-auto z-20 shadow-none">
+        <div class="header-dropdown-panel">
           {{- range $countryNav }}
           <a href="{{ printf "/%s/" .key | relLangURL }}" class="flex items-center gap-2.5 px-3 py-2 text-ink no-underline hover:bg-rule" style="font-size: 14px;">
             <span aria-hidden="true" style="font-size: 15px;">{{ .flag }}</span>
@@ -29,6 +29,36 @@
           {{- end }}
         </div>
       </details>
+      {{- $photoMenu := slice
+        (dict "label" "nav_photo_all" "path" "/photo-requirements/" "first" true)
+        (dict "label" "nav_photo_popular")
+        (dict "label" "nav_photo_india" "path" "/india/photo/")
+        (dict "label" "nav_photo_vietnam" "path" "/vietnam/photo/")
+        (dict "label" "nav_photo_usa" "path" "/usa/photo/")
+        (dict "label" "nav_photo_china" "path" "/china/photo/") }}
+      {{- $toolsMenu := slice
+        (dict "label" "nav_tools_decide" "path" "/decide/")
+        (dict "label" "nav_tools_ask" "path" "/ask/")
+        (dict "label" "nav_tools_entry" "path" "/entry-requirements/")
+        (dict "label" "nav_tools_library" "path" "/library/")
+        (dict "label" "nav_tools_mcp" "path" "/mcp/" "divider" true) }}
+      {{- range slice (dict "label" "nav_photo" "links" $photoMenu) (dict "label" "nav_tools" "links" $toolsMenu) }}
+      <details data-nav-dropdown class="md:relative" role="group" aria-label="{{ i18n .label }}">
+        <summary class="cursor-pointer list-none inline-flex items-baseline gap-1.5 text-ink hover:underline hover:underline-offset-4 [&::-webkit-details-marker]:hidden">
+          <span>{{ i18n .label }}</span>
+          <span aria-hidden="true" class="text-muted text-xs">▾</span>
+        </summary>
+        <div class="header-dropdown-panel">
+          {{- range .links }}
+          {{- if .path }}
+          <a href="{{ .path | relLangURL }}" class="block px-3 py-2 text-ink no-underline hover:bg-rule{{ if .first }} font-semibold{{ end }}{{ if .divider }} border-t border-rule{{ end }}">{{ i18n .label }}</a>
+          {{- else }}
+          <p class="m-0 px-3 pt-2 border-t border-rule text-xs font-mono text-muted">{{ i18n .label }}</p>
+          {{- end }}
+          {{- end }}
+        </div>
+      </details>
+      {{- end }}
       {{- range .Site.Menus.main }}
       <a href="{{ .URL }}" class="text-ink no-underline hover:underline hover:underline-offset-4">{{ .Name }}</a>
       {{- end }}
