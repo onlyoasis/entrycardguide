@@ -5,7 +5,7 @@ description: "泰國 TDAC、馬來西亞 MDAC、新加坡 SGAC、印尼 All Indo
 date: 2026-04-28
 layout: tool
 eyebrow: "參考頁 · 可直接轉發本連結"
-lastmod: 2026-08-10
+lastmod: 2026-12-09
 ---
 
 當別人問“哪個才是官方入境卡官網”時，可以直接引用這一頁。
