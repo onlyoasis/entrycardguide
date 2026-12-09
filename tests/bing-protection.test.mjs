@@ -52,10 +52,10 @@ test("public-release passes all Bing 155 protection and D1-D4 invariants", (t) =
   const { errors, summary } = checkBingProtection({ publicDir: PUBLIC_DIR, root: ROOT });
   assert.deepEqual(errors, []);
   assert.equal(summary.protectedChecked, 155);
-  // Four indexable photo guides per language.
-  assert.deepEqual(summary.sitemapCounts, { en: 207, zh: 207, "zh-hant": 207, total: 621 });
+  // Includes the scam-check hub and four country guides in every language.
+  assert.deepEqual(summary.sitemapCounts, { en: 212, zh: 212, "zh-hant": 212, total: 636 });
   assert.deepEqual(summary.library, { indexed: 84, noindex: 663, zhHantNoindex: 221 });
-  assert.equal(summary.nonProtectedEnFormsChecked, 36);
+  assert.equal(summary.nonProtectedEnFormsChecked, 40);
   assert.equal(summary.affiliateEnabled, false);
   assert.equal(summary.staticMode, true);
 });

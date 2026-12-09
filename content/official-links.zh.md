@@ -14,6 +14,8 @@ eyebrow: "参考页 · 可直接转发本链接"
 
 {{< official-directory >}}
 
+想核对免费表单的填报时间，或已经向第三方付款，可查[入境卡防骗核查](/zh/scam-check/)。
+
 ## 如何自己核实这些链接
 
 1. 先看政府域名后缀：`.go.th`、`.gov.my`、`.gov.sg`、`.go.id`、`.gob.mx`、`.gob.do`、`.gov.vn`、`.gov.ph`、`.gov.kh`、`.go.jp` 或 `.go.kr`。

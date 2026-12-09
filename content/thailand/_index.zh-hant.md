@@ -13,6 +13,8 @@ lastmod: 2026-12-07
 
 ## 從這裡開始
 
+→ [核對 TDAC 免費入口和已付款的處理步驟](/zh-hant/thailand/scam-check/)
+
 ### 1. 不收費的 TDAC 全解
 誰要填、什麼時候填、它到底是什麼、官方網址長什麼樣。如果你從未填過 TDAC，先看這篇。
 → [閱讀概覽](/zh-hant/thailand/tdac/)

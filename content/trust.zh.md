@@ -24,6 +24,8 @@ layout: trust
 
 如果三者对不上，页面就应该修。
 
+如果你正在填表，可先打开[入境卡防骗核查](/zh/scam-check/)，比对完整域名与官方收费口径。
+
 ## 路径 2：核实任何字段规则
 
 校验器由 [`data/rules/`](https://github.com/onlyoasis/entrycardguide/tree/main/data/rules) 里的 JSON 规则驱动，不靠隐藏的服务器逻辑。打开 [`data/rules/thailand.json`](https://github.com/onlyoasis/entrycardguide/blob/main/data/rules/thailand.json)，你会看到字段、必填规则、正则、长度限制和错误提示。

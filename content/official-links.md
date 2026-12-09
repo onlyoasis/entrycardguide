@@ -14,6 +14,8 @@ Every URL below comes from the country files in [`data/official_urls`](https://g
 
 {{< official-directory >}}
 
+Compare fees and filing windows, or check what to do after paying a third party, in the [arrival card scam check](/scam-check/).
+
 ## How to verify these links yourself
 
 1. Check the government domain suffix: `.go.th`, `.gov.my`, `.gov.sg`, `.go.id`, `.gob.mx`, `.gob.do`, `.gov.vn`, `.gov.ph`, `.gov.kh`, `.go.jp`, or `.go.kr`.

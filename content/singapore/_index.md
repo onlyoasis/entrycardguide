@@ -11,6 +11,8 @@ The Singapore Arrival Card is a free pre-arrival declaration. Use ICA's service 
 
 ## Start here
 
+→ [Check the free SGAC and your ICA acknowledgement](/singapore/scam-check/)
+
 - [Official service, submission window and exemptions](/singapore/sgac/).
 - [Name, dates, last port and confirmation help](/singapore/how-to-fill/).
 - [Full Name (In Passport): given names first, then surname](/singapore/how-to-fill/#passport-name).

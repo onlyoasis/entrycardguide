@@ -14,6 +14,8 @@ The current portal is `enterjamaica.gov.jm`. It displays PICA and Jamaica Custom
 
 ## Start here
 
+→ [Check the free C5 and PICA’s warning about third-party charges](/jamaica/scam-check/)
+
 ### 1. Confirm the official C5 route
 See why the current `.gov.jm` address replaces paid lookalikes and why C5 is separate from any visa or Tourist Card question.
 → [Read the Jamaica C5 overview](/jamaica/c5/)

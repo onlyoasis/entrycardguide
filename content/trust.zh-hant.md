@@ -24,6 +24,8 @@ lastmod: 2026-10-02
 
 如果三者對不上，頁面就應該修。
 
+如果你正在填表，可先打開[入境卡防騙核查](/zh-hant/scam-check/)，比對完整域名與官方收費口徑。
+
 ## 路徑 2：核實任何欄位規則
 
 校驗器由 [`data/rules/`](https://github.com/onlyoasis/entrycardguide/tree/main/data/rules) 裡的 JSON 規則驅動，不靠隱藏的伺服器邏輯。打開 [`data/rules/thailand.json`](https://github.com/onlyoasis/entrycardguide/blob/main/data/rules/thailand.json)，你會看到欄位、必填規則、正則、長度限制和錯誤提示。

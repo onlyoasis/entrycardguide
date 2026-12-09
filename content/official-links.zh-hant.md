@@ -14,6 +14,8 @@ lastmod: 2026-08-10
 
 {{< official-directory >}}
 
+想核對免費表單的填報時間，或已經向第三方付款，可查[入境卡防騙核查](/zh-hant/scam-check/)。
+
 ## 如何自己核實這些連結
 
 1. 先看政府域名後綴：`.go.th`、`.gov.my`、`.gov.sg`、`.go.id`、`.gob.mx`、`.gob.do`、`.gov.vn`、`.gov.ph`、`.gov.kh`、`.go.jp` 或 `.go.kr`。

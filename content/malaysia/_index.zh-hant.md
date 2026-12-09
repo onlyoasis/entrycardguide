@@ -11,6 +11,8 @@ lastmod: 2026-12-07
 
 ## 從這裡開始
 
+→ [核對 MDAC 免費入口和登記狀態](/zh-hant/malaysia/scam-check/)
+
 ### 1. 不收費的 MDAC 全解
 誰要填、誰可豁免、如何分辨馬來西亞移民局官方站和轉售騙局。
 → [閱讀概覽](/zh-hant/malaysia/mdac/)

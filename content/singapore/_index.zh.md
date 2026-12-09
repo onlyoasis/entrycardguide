@@ -11,6 +11,8 @@ lastmod: 2026-12-07
 
 ## 从这里开始
 
+→ [核对 SGAC 免费入口和 ICA 确认邮件](/zh/singapore/scam-check/)
+
 - [官方服务、提交时间与豁免条件](/zh/singapore/sgac/)。
 - [姓名、日期、最后出发地与确认信息](/zh/singapore/how-to-fill/)。
 - [Full Name (In Passport) 姓名顺序：名在前，姓在后](/zh/singapore/how-to-fill/#name-order)。

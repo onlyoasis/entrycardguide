@@ -14,6 +14,8 @@ lastmod: 2026-12-07
 
 ## 从这里开始
 
+→ [核对 C5 免费入口和 PICA 的防骗提醒](/zh/jamaica/scam-check/)
+
 ### 1. 先确认官方 C5 入口
 看清现行 `.gov.jm` 地址、付费仿冒入口，以及 C5 与签证或 Tourist Card 的区别。
 → [查看牙买加 C5 总览](/zh/jamaica/c5/)

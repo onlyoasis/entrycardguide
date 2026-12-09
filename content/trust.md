@@ -24,6 +24,8 @@ You can verify the claim three ways:
 
 If those three disagree, the site should be fixed.
 
+If you have a form open now, use the [arrival card scam check](/scam-check/) to compare the official address and filing fee.
+
 ## Path 2: Verify any field rule
 
 The validators are driven by JSON specs in [`data/rules/`](https://github.com/onlyoasis/entrycardguide/tree/main/data/rules), not by hidden server logic. Open [`data/rules/thailand.json`](https://github.com/onlyoasis/entrycardguide/blob/main/data/rules/thailand.json) and you will see fields, required flags, patterns, max lengths, and error messages.

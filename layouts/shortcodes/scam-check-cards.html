@@ -1,0 +1,10 @@
+<ul class="not-prose grid gap-3 list-none m-0 p-0 sm:grid-cols-2">
+  {{- range slice "thailand" "malaysia" "singapore" "jamaica" }}
+    {{- $route := printf "/%s/scam-check" . }}
+    {{- with $.Page.Site.GetPage $route }}
+      <li><a href="{{ .RelPermalink }}" class="block h-full border border-rule p-4 font-medium text-ink no-underline hover:border-ink hover:underline">{{ .Title }}</a></li>
+    {{- else }}
+      {{- errorf "scam-check-cards: %s is missing in %s" $route $.Page.Lang }}
+    {{- end }}
+  {{- end }}
+</ul>

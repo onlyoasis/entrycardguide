@@ -8,6 +8,7 @@
     "build": "hugo --gc --minify",
     "build:prod": "node scripts/build-public.mjs",
     "check:seo": "PUBLIC_DIR=public-release node scripts/check-seo-output.mjs && PUBLIC_DIR=public-release node scripts/check-bing-protection.mjs",
+    "check:bing": "npm run check:bing-protection",
     "check:bing-protection": "PUBLIC_DIR=public-release node scripts/check-bing-protection.mjs",
     "gen:mcp": "node scripts/gen-mcp-data.mjs",
     "check:mcp": "node scripts/gen-mcp-data.mjs --check",

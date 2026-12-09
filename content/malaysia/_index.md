@@ -11,6 +11,8 @@ The Malaysia Digital Arrival Card (MDAC) is a free digital form required for mos
 
 ## Start here
 
+→ [Check the free MDAC and look up a registration](/malaysia/scam-check/)
+
 ### 1. The MDAC, explained without a fee
 Who must file, who is exempt, and how to tell the official Immigration Department site from a reseller.
 → [Read the overview](/malaysia/mdac/)

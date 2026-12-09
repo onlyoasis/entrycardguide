@@ -13,6 +13,8 @@ In March 2026, the Royal Thai Immigration Bureau stated that about **10% of fore
 
 ## Start here
 
+→ [Check the official TDAC and what to do if you paid](/thailand/scam-check/)
+
 ### 1. The TDAC, explained without a fee
 Who must file, when, what it actually is, and how to tell the official site from a scam. Read this first if you have never filed a TDAC before.
 → [Read the overview](/thailand/tdac/)
