@@ -38,6 +38,9 @@
 <section class="photo-tool not-prose" id="photo-tool" aria-labelledby="photo-tool-title">
   <h2 id="photo-tool-title" class="font-serif font-medium text-h2 mb-1">{{ i18n "photo_tool_heading" }}</h2>
   <p class="text-small text-muted mb-4">{{ i18n "photo_tool_intro" }}</p>
+  {{- if in (slice "vietnam" "india" "usa") .Page.Section }}
+  <p class="text-small mb-4"><a class="underline underline-offset-4" href="{{ "/visa-photo-document-checker/" | relLangURL }}#{{ .Page.Section }}">{{ i18n "vc_more" }} →</a></p>
+  {{- end }}
   <noscript><p class="text-small">{{ i18n "photo_tool_noscript" }}</p></noscript>
   <div data-photo-tool hidden>
     {{- if and $country (gt (len $presets) 1) }}

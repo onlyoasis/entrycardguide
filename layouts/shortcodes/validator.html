@@ -47,6 +47,9 @@
   {{- if not (in $keys $name) }}{{ $keys = $keys | append $name }}{{ end }}
 {{- end }}
 
+{{- if and (eq $country "vietnam") (eq .Page.File.ContentBaseName "evisa") }}
+<p><a href="{{ "/visa-photo-document-checker/" | relLangURL }}#vietnam">{{ i18n "nav_visa_checker" }} →</a></p>
+{{- end }}
 <section class="validator not-prose" data-country="{{ $country }}" aria-labelledby="validator-title-{{ $country }}">
   <div class="text-meta text-muted mb-2 font-mono uppercase">{{ i18n "validator_eyebrow" }}</div>
   <h3 id="validator-title-{{ $country }}" class="font-serif font-medium text-h2 mb-1">{{ i18n "validator_heading" }}</h3>

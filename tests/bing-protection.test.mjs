@@ -7,7 +7,7 @@ import { checkBingProtection } from "../scripts/check-bing-protection.mjs";
 import { indexedLibraryIds } from "../scripts/library-index-policy.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const PUBLIC_DIR = path.join(ROOT, "public-release");
+const PUBLIC_DIR = process.env.PUBLIC_DIR || path.join(ROOT, "public-release");
 
 test("manifest contains all 155 active protected URLs (154 Bing + 1 Google survivor) and 1 retired URL", () => {
   const manifest = JSON.parse(readFileSync(path.join(ROOT, "data/seo/bing-protected-urls.json"), "utf8"));
@@ -52,8 +52,8 @@ test("public-release passes all Bing 155 protection and D1-D4 invariants", (t) =
   const { errors, summary } = checkBingProtection({ publicDir: PUBLIC_DIR, root: ROOT });
   assert.deepEqual(errors, []);
   assert.equal(summary.protectedChecked, 155);
-  // Includes the scam-check hub and four country guides in every language.
-  assert.deepEqual(summary.sitemapCounts, { en: 212, zh: 212, "zh-hant": 212, total: 636 });
+  // Includes one visa photo and document checker per language.
+  assert.deepEqual(summary.sitemapCounts, { en: 213, zh: 213, "zh-hant": 213, total: 639 });
   assert.deepEqual(summary.library, { indexed: 84, noindex: 663, zhHantNoindex: 221 });
   assert.equal(summary.nonProtectedEnFormsChecked, 40);
   assert.equal(summary.affiliateEnabled, false);

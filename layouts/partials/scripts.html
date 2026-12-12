@@ -1,5 +1,12 @@
 {{- /* JS pipeline — Hugo js.Build handles TS transpilation + bundling, zero npm for browser */ -}}
 
+{{- if eq .Layout "visa-checker" }}
+  {{- /* The document workspace loads only the local checker and navigation. */ -}}
+  {{- $js := resources.Get "js/visa-checker.ts" | js.Build (dict "targetPath" "js/visa-checker.js" "minify" hugo.IsProduction "target" "es2020" "format" "iife") }}
+  {{- if hugo.IsProduction }}{{ $js = $js | resources.Fingerprint "sha256" }}{{ end }}
+<script src="{{ $js.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $js.Data.Integrity }}"{{ end }} defer></script>
+  {{- partial "nav-script.html" . -}}
+{{- else }}
 {{- if .HasShortcode "official-directory" }}
   {{- $directoryOpts := dict "targetPath" "js/directory.js" "minify" hugo.IsProduction "target" "es2020" "format" "iife" }}
   {{- $directory := resources.Get "js/directory.ts" | js.Build $directoryOpts }}
@@ -85,4 +92,5 @@
   {{- $library := resources.Get "js/library.ts" | js.Build (dict "targetPath" "js/library.js" "minify" hugo.IsProduction "target" "es2020" "format" "iife") }}
   {{- if hugo.IsProduction }}{{ $library = $library | resources.Fingerprint "sha256" }}{{ end }}
 <script src="{{ $library.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $library.Data.Integrity }}"{{ end }} defer></script>
+{{- end }}
 {{- end }}

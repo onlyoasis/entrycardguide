@@ -879,3 +879,92 @@
     border-radius: 9999px;
   }
 }
+
+/* 签证资料工作区。左右两栏分别放原件和待下载文件。 */
+@layer components {
+  .vc { max-width: 1130px; margin: 0 auto; }
+  .vc [hidden] { display: none !important; }
+  .vc-head, .vc-row {
+    @apply flex items-center justify-between flex-wrap gap-3;
+  }
+  .vc-head { @apply pt-lg pb-md; align-items: end; }
+  .vc-head h1 { text-wrap: balance; }
+  .vc-actions { @apply flex items-center flex-wrap gap-4; }
+  #vc-jump { @apply text-verified; }
+  #vc-compare { scroll-margin-top: 1rem; }
+  #vc-notes li { @apply border-t border-rule py-2; }
+  #vc-notes li:last-child { padding-bottom: 0; }
+  .vc-kicker {
+    @apply flex items-center gap-2 font-mono text-xs text-verified mb-3 uppercase tracking-wide2;
+  }
+  .vc-link, .vc a { @apply underline underline-offset-4; }
+  .vc-link { @apply text-small; min-height: 36px; }
+  .vc a:hover, .vc-link:hover { @apply text-verified; }
+  .vc-tabs {
+    @apply grid grid-cols-3 border-y border-ink;
+    min-width: 0;
+  }
+  .vc-tabs span {
+    @apply flex items-center justify-center gap-3 text-body font-medium px-2 py-3 cursor-pointer;
+    height: 100%;
+  }
+  .vc-tabs b { @apply text-xs font-mono font-normal; }
+  .vc-tabs label { scroll-margin-top: 36rem; }
+  .vc-tabs label + label { @apply border-l border-rule; }
+  .vc-tabs input:checked + span { @apply bg-ink text-paper; }
+  .vc-tabs input:checked + span b { @apply text-mark; }
+  .vc-tabs input:focus-visible + span { outline: 2px solid theme('colors.verified'); outline-offset: 3px; }
+  .vc-grid { @apply grid items-start gap-4 mt-md; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .vc-panel { @apply p-md border border-rule rounded-md bg-white min-w-0; }
+  .vc-panel h2, .vc-panel summary { @apply text-h2 font-serif font-medium; }
+  .vc-panel button:disabled { @apply text-muted bg-rule cursor-not-allowed; }
+  #vc-drop { @apply mt-4; }
+  #vc-pick {
+    @apply flex flex-col items-center justify-center text-center p-md bg-paper gap-2;
+    min-height: 344px;
+    border: 1px dashed theme('colors.muted');
+  }
+  #vc-pick svg { margin-bottom: 12px; }
+  #vc-drop.is-over { outline: 2px solid theme('colors.verified'); outline-offset: 2px; }
+  .vc-canvases { @apply grid grid-cols-2 gap-3; }
+  .vc-canvases figure {
+    @apply grid bg-paper text-center p-2 text-xs text-muted gap-2 min-w-0;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+  }
+  .vc-canvases canvas { display: block; max-width: 100%; max-height: 310px; }
+  #vc-original { cursor: crosshair; }
+  .vc-slider { @apply grid gap-3 items-center text-small; grid-template-columns: 7em 1fr; min-height: 38px; }
+  .vc-slider input { @apply min-w-0 w-full; accent-color: theme('colors.verified'); }
+  .vc-status:not(:empty), #vc-message:not(:empty) { @apply mt-3 text-small; }
+  .vc-facts { @apply my-4 border-t border-rule text-small; }
+  .vc-facts div { @apply grid gap-3 py-3 border-b border-rule; grid-template-columns: minmax(4em,auto) 1fr; }
+  .vc-facts dt { @apply text-muted; }
+  .vc-facts dd { @apply text-right font-medium; }
+  .vc-file { @apply mt-3 pb-3 border-b border-rule; }
+  .vc-file strong { @apply font-mono text-small font-medium; }
+  .vc-pair { @apply grid gap-3 pt-1 mb-4 min-w-0; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .vc-pair legend { @apply font-medium; }
+  .vc-pair label, .vc-pair output { @apply text-small; }
+  .vc-pair input { @apply block min-w-0 w-full mt-1 bg-paper p-2 text-body border border-rule rounded-sm; }
+  .vc-pair output { @apply self-end py-3; }
+  .vc-pair[data-pair=trip] output { @apply col-span-full p-0; }
+  .vc-pair output:empty { display: none; }
+  @media (max-width: 820px) {
+    .vc-grid { grid-template-columns: minmax(0, 1fr); }
+    .vc-head { @apply pt-md pb-4; }
+    .vc-panel { @apply p-4; }
+    .vc-tabs span { @apply text-small flex-col gap-1 text-center px-1; }
+    .vc-pair { grid-template-columns: minmax(0,1fr); }
+    .vc-pair output { @apply py-0; }
+    #vc-pick { min-height: 260px; padding: 16px; }
+    #vc-pick svg { height: 104px; }
+  }
+  @media (max-width: 480px) {
+    .vc-head h1:lang(zh) { font-size: clamp(24px, 7.6vw, 32px); }
+    .vc-head p.mt-2 { @apply text-small; }
+    .vc-head { @apply gap-1; }
+    .vc-tabs span { @apply py-2; }
+    .vc-grid { @apply mt-4; }
+  }
+}

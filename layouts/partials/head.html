@@ -32,7 +32,7 @@
 {{- $fullTitle := cond (le (add $width $brandWidth) 65) (printf "%s · %s" $seoTitle $brand) $seoTitle -}}
 <title>{{ if .IsHome }}{{ if $isCn }}{{ .Title }} · {{ .Site.Title }}{{ else }}{{ .Params.seo_title | default .Site.Title }}{{ end }}{{ else }}{{ $fullTitle }}{{ end }}</title>
 
-{{- if hugo.IsProduction }}
+{{- if and hugo.IsProduction (ne .Layout "visa-checker") }}
 {{- with .Site.Params.analytics.ga4.measurement.id }}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ . }}"></script>
 {{- end }}

@@ -1,0 +1,161 @@
+{{ define "main" }}
+{{- $countries := slice "vietnam" "india" "usa" -}}
+{{- $rows := where (partialCached "photo-rows.html" . .Site.Language.Lang) "preset" true -}}
+{{- $presets := dict -}}
+{{- $strings := dict -}}
+{{- range slice "auto" "manual" "adjusted" "ratio" "over" "bad_frame" "estimate" "original_ok" "original_fix" "pdf_original" "pdf_image" "pdf_error" "too_large" "meta" "headroom" "pending" "incomplete" "cleared" "match" "different" "missing" "invalid" "inside" "outside" "review" "vn_note" "before" }}
+  {{- $strings = merge $strings (dict . (i18n (printf "vc_%s" .))) }}
+{{- end }}
+{{- range slice "check_extension" "check_pixels" "check_format" "check_bytes" "check_ratio" "working" "err_read" "err_encode" "err_small" "err_big" "upscaled" "check_sharpness_warn" "check_background_warn" }}
+  {{- $strings = merge $strings (dict . (i18n (printf "photo_tool_%s" .))) }}
+{{- end }}
+<div class="vc" data-visa-checker>
+  <header class="vc-head">
+    <div>
+      <p class="vc-kicker"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="7" width="12" height="8" rx="1"/><path d="M3.5 7V4.5a3.5 3.5 0 0 1 7 0V7M7 10v2.5"/></svg>{{ i18n "vc_local" }}</p>
+      <h1>{{ .Title }}</h1>
+      <p class="mt-2 text-muted">{{ .Params.kicker }}</p>
+    </div>
+    <div class="vc-actions" id="vc-tools" hidden>
+      <button type="button" class="vc-link" id="vc-jump">{{ i18n "vc_compare" }} ↓</button>
+      <button type="button" class="vc-link" id="vc-clear">{{ i18n "vc_clear" }}</button>
+    </div>
+  </header>
+  <noscript><p>{{ i18n "photo_tool_noscript" }}</p></noscript>
+  <div id="vc-workspace" hidden>
+    <fieldset class="vc-tabs">
+      <legend class="sr-only">{{ i18n "vc_destination" }}</legend>
+      {{- range $index, $country := $countries }}
+      <label id="{{ $country }}"><input type="radio" class="sr-only" name="destination" value="{{ $country }}" {{ if eq $index 0 }}checked{{ end }}>
+        <span><b aria-hidden="true">{{ index (slice "VN" "IN" "US") $index }}</b>{{ i18n (printf "vc_%s" $country) }}</span>
+      </label>
+      {{- end }}
+    </fieldset>
+    <p class="text-xs text-muted mt-2" id="vc-reset-note" hidden>{{ i18n "vc_reset_note" }}</p>
+    <div class="vc-grid">
+      <div>
+        <section class="vc-panel" aria-labelledby="vc-face-title">
+          <div class="vc-row">
+            <h2 id="vc-face-title">{{ i18n "vc_photo" }}</h2>
+            <div class="vc-row" id="vc-actions" hidden>
+              <button type="button" class="vc-link" id="vc-replace">{{ i18n "vc_change" }}</button>
+              <button type="button" class="vc-link" id="vc-remove">{{ i18n "vc_remove" }}</button>
+            </div>
+          </div>
+          <input type="file" hidden id="vc-face" accept="image/jpeg,image/png,image/webp,image/heic,image/heif">
+          <div id="vc-drop">
+            <div id="vc-pick">
+              <svg viewBox="0 0 124 140" width="124" height="140" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="14" y="8" width="96" height="124" fill="white" stroke="#E8E6DF"/>
+                <path d="M21 126c1-19 14-20 26-27l4-12m22 0 4 12c12 7 25 8 26 27M48 98l14 13 14-13"/>
+                <path d="M39 56q-6-1-2 10l4 4c1 10 14 23 21 23s20-13 21-23l4-4q4-11-2-10M39 57c-7-47 53-48 46 0l-6-14q-12 5-29-2zM48 57h7m14 0h7m-14 2-2 10h4m-8 7q6 3 12 0"/>
+                <path stroke="#0F7356" stroke-dasharray="4 3" d="M3 26h118M3 93h118M62 2v136"/>
+                <path stroke="#0F7356" stroke-width="2" d="M14 21V8h13m70 0h13v13m0 98v13H97m-70 0H14v-13"/>
+              </svg>
+              <button type="button" id="vc-choose" class="btn-ink">{{ i18n "vc_select" }}</button>
+              <p class="text-small text-muted">{{ i18n "vc_drop" }}</p>
+              <p class="text-xs text-muted mt-2">{{ i18n "vc_formats" }}</p>
+            </div>
+            <div id="vc-editor" hidden>
+              <div class="vc-canvases">
+                <figure><canvas id="vc-original" aria-label="{{ i18n "vc_original" }}"></canvas><figcaption>{{ i18n "vc_original" }}</figcaption></figure>
+                <figure><canvas id="vc-crop" aria-label="{{ i18n "vc_preview" }}"></canvas><figcaption>{{ i18n "vc_preview" }}</figcaption></figure>
+              </div>
+              <p class="text-small font-medium mt-4" id="vc-alignment"></p>
+              <p class="text-xs text-muted mt-1">{{ i18n "vc_guide" }}</p>
+              {{ range slice "crown" "chin" "center" }}
+              <label class="vc-slider">{{ i18n (printf "vc_%s" .) }}<input id="vc-{{ . }}" type="range" min="0" max="1000" step="1"></label>
+              {{ end }}
+              <p id="vc-height" class="text-small" role="status"></p>
+              <button type="button" id="vc-rotate" class="vc-link mt-2">{{ i18n "photo_tool_rotate" }}</button>
+              <ul id="vc-notes" class="text-small mt-3"></ul>
+            </div>
+          </div>
+          <p id="vc-face-status" class="vc-status" role="status"></p>
+        </section>
+        <section class="vc-panel mt-4" id="vc-passport-panel" hidden>
+          <div class="vc-row">
+            <h2>{{ i18n "vc_passport" }}</h2>
+            <button type="button" class="vc-link" id="vc-remove-pdf" hidden>{{ i18n "vc_remove" }}</button>
+          </div>
+          <p class="text-small my-2">{{ i18n "vc_pdf_tip" }}</p>
+          <p id="vc-pdf-rule" class="font-mono text-small mb-3"></p>
+          <button type="button" class="btn-ghost" id="vc-pick-passport">{{ i18n "vc_pick_passport" }}</button>
+          <input id="vc-passport" type="file" hidden accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf">
+          <p class="vc-status" role="status" id="vc-passport-status"></p>
+          <label id="vc-confirm-wrap" class="text-small mt-3" hidden><input type="checkbox" id="vc-confirm"> {{ i18n "vc_pdf_confirm" }}</label>
+        </section>
+      </div>
+      <aside class="vc-side">
+        <section class="vc-panel">
+          <h2>{{ i18n "vc_rule" }}</h2>
+          {{- range $country := $countries }}
+            {{- $form := cond (eq $country "usa") "ds160" "evisa" }}
+            {{- $items := where (where $rows "key" $country) "form" $form }}
+            {{- $preset := dict "label" (i18n (printf "vc_%s" $country)) }}
+            {{- range $items }}
+              {{- $preset = merge $preset (dict .kind .spec) }}
+              {{- if eq .kind "passport" }}{{ $preset = merge $preset (dict "pdfRule" .file) }}{{ end }}
+            {{- end }}
+            {{- if or (not $preset.face) (and (eq $country "india") (not $preset.passport)) }}{{ errorf "Missing visa checker specs for %s" $country }}{{ end }}
+            {{- $presets = merge $presets (dict $country $preset) }}
+            {{- with index (where $items "kind" "face") 0 }}
+          <div data-country-rule="{{ $country }}" hidden>
+            <dl class="vc-facts">
+              <div><dt>{{ i18n "photo_label_size" }}</dt><dd>{{ .size }}</dd></div>
+              <div><dt>{{ i18n "photo_label_file" }}</dt><dd>{{ .file }} · {{ .format }}</dd></div>
+            </dl>
+            <p class="text-small">{{ .note }}</p>
+            {{ if eq $country "vietnam" }}<p class="text-small mt-2">{{ i18n "vc_vn_note" }}</p>{{ end }}
+            <div class="vc-row mt-4 text-small">
+              <a href="{{ .source }}" target="_blank" rel="noopener noreferrer">{{ i18n "vc_source" }} ↗</a>
+              <a href="{{ printf "/%s/photo/" $country | relLangURL }}">{{ i18n "vc_guide_link" }} →</a>
+            </div>
+          </div>
+            {{- end }}
+          {{- end }}
+        </section>
+        <section class="vc-panel mt-4">
+          <h2>{{ i18n "vc_files" }}</h2>
+          {{ range slice "face" "passport" }}
+          <div class="vc-row vc-file" id="vc-file-{{ . }}">
+            <div><strong>{{ if eq . "face" }}JPEG{{ else }}PDF{{ end }}</strong>
+              <p class="text-muted text-small" id="vc-info-{{ . }}"></p>
+            </div>
+            <a hidden id="vc-save-{{ . }}" class="text-small" aria-label="{{ i18n "vc_download" }} {{ if eq . "face" }}JPEG{{ else }}PDF{{ end }}">{{ i18n "vc_download" }} ↓</a>
+          </div>
+          {{ end }}
+          <button type="button" class="btn-ink w-full mt-4" id="vc-zip" disabled>{{ i18n "vc_bundle" }}</button>
+          <p class="text-xs text-muted mt-2">{{ i18n "vc_storage" }}</p>
+          <p class="text-small mt-3">{{ i18n "vc_review" }}</p>
+        </section>
+      </aside>
+    </div>
+    <details class="vc-panel mt-4" id="vc-compare">
+      <summary class="cursor-pointer font-medium">{{ i18n "vc_compare" }}</summary>
+      <p class="text-small text-muted my-3">{{ i18n "vc_compare_hint" }}</p>
+      {{- range slice "name" "number" "dob" }}
+      <fieldset class="vc-pair" data-pair="{{ . }}">
+        <legend>{{ i18n (printf "vc_%s" .) }}</legend>
+        {{- $field := . }}
+        {{- range slice "from_passport" "from_visa" }}
+        <label>{{ i18n (printf "vc_%s" .) }}<input type="{{ cond (eq $field "dob") "date" "text" }}" autocomplete="off" maxlength="125" spellcheck="false"></label>
+        {{- end }}
+        <output aria-live="polite"></output>
+      </fieldset>
+      {{- end }}
+      <fieldset class="vc-pair" data-pair="trip">
+        <legend>{{ i18n "vc_trip" }}</legend>
+        {{ range slice "start" "end" "arrival" }}
+        <label>{{ i18n (printf "vc_%s" .) }}<input type="date" autocomplete="off"></label>
+        {{ end }}
+        <output aria-live="polite"></output>
+      </fieldset>
+      <p class="text-xs text-muted mt-2">{{ i18n "vc_validity" }}</p>
+    </details>
+    <p class="text-small text-verified" role="status" id="vc-message"></p>
+  </div>
+  <article class="prose mt-lg pb-xl">{{ .Content }}</article>
+  <script type="application/json" data-visa-config>{{ dict "presets" $presets "t" $strings | jsonify | safeJS }}</script>
+</div>
+{{ end }}
