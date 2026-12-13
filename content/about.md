@@ -2,7 +2,7 @@
 title: "About"
 description: "Who runs entrycardguide, why this site exists, how we make money, and what we promise we will never do."
 date: 2026-04-25
-lastmod: 2026-10-14
+lastmod: 2026-12-13
 url: "/about/"
 layout: about
 ---
@@ -49,10 +49,9 @@ Do not trust us because the site looks serious. Check the artifacts.
 
 ## How we make money
 
-Right now there are two affiliate partners. Their links appear on eligible guides and are labelled as affiliate links:
+Right now there is one affiliate partner. When affiliate cards are active on eligible guides, they are labelled as affiliate links:
 
-1. **Travel insurance through SafetyWing.** Shown only on guides for destinations whose entry rules ask for insurance: Cuba, Russia, Georgia and Oman. When you click through and buy a policy, we get a small commission from SafetyWing.
-2. **eSIM and airport transfers through Klook.** Shown on country guides for things people sort out in the days before landing. When you book through the link, we get a small commission from Klook.
+1. **eSIM and airport transfers through Klook.** Shown on country guides for things people sort out in the days before landing. When you book through the link, we get a small commission from Klook.
 
 The price you pay is the same as going direct. If we add a partner, it will be listed here first.
 

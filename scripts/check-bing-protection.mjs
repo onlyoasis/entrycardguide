@@ -187,8 +187,11 @@ export function checkBingProtection({
     }
     for (const aboutPath of ["/about/", "/zh/about/", "/zh-hant/about/"]) {
       const html = readFileSync(htmlPathFor(publicDir, aboutPath), "utf8");
-      if (!/Klook/i.test(html) || !/SafetyWing/i.test(html)) {
+      if (!/Klook/i.test(html)) {
         errors.push(`affiliate disclosure missing on ${aboutPath}`);
+      }
+      if (/SafetyWing/i.test(html)) {
+        errors.push(`retired SafetyWing disclosure still present on ${aboutPath}`);
       }
     }
   }

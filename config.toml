@@ -153,18 +153,6 @@ defaultContentLanguageInSubdir = false
   [params.affiliate]
     enabled = false
 
-  [[params.affiliate.cards]]
-    partner = "safetywing"
-    product = "insurance"
-    # Destinations whose own entry pages on this site list travel or medical
-    # insurance as a requirement. Saudi Arabia is left out: its insurance is
-    # sold inside the government eVisa checkout.
-    countries = ["cuba", "russia", "georgia", "oman"]
-    [params.affiliate.cards.urls]
-      en = "https://safetywing.com/?referenceID=26517368&utm_source=26517368&utm_medium=Ambassador"
-      zh = "https://safetywing.com/?referenceID=26517368&utm_source=26517368&utm_medium=Ambassador"
-      zh-hant = "https://safetywing.com/?referenceID=26517368&utm_source=26517368&utm_medium=Ambassador"
-
   # Klook links come from the affiliate portal's link tool (Entry Card Guide,
   # 2026-10-14), never hand-built. The only English eSIM target found was
   # Klook's Japan page, so the English eSIM card is limited to Japan.
