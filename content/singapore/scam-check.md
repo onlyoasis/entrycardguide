@@ -2,7 +2,7 @@
 title: "Is Singapore SGAC Free? Official Link"
 description: "Find Singapore ICA's free SG Arrival Card, check the three-day window, and verify your acknowledgement and D/E number if a website charged you."
 date: 2026-12-09
-lastmod: 2026-12-09
+lastmod: 2026-12-14
 country: singapore
 layout: tool
 faq:

@@ -2,7 +2,7 @@
 title: "Is Malaysia MDAC Free? Official Link"
 description: "Find Malaysia's free official MDAC, check the three-day filing window, and use Immigration's registration lookup if you paid a third party."
 date: 2026-12-09
-lastmod: 2026-12-09
+lastmod: 2026-12-14
 country: malaysia
 layout: tool
 faq:
