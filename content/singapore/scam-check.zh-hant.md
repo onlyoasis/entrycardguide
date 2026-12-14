@@ -11,7 +11,7 @@ faq:
     a: "使用 eservices.ica.gov.sg 上的 ICA 電子服務，也可通過 MyICA Mobile 免費提交。"
   - q: "已經為 SGAC 付費怎麼辦？"
     a: "查 ICA 確認郵件和 D/E 編號，核對護照與行程。若確認未提交，在規定時間內通過 ICA 自行填報。"
-lastmod: 2026-12-09
+lastmod: 2026-12-14
 ---
 
 ## 新加坡入境卡 SGAC 免費嗎？
