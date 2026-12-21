@@ -11,7 +11,7 @@ faq:
     a: "使用 imigresen-online.imi.gov.my/mdac/main。抵達須在 3 個日曆日內，提交當天算第 1 天。"
   - q: "已經為 MDAC 付費怎麼辦？"
     a: "用護照號碼、國籍和 PIN 碼在官方 Check Registration 頁面核對。若確認未登記，在窗口內自行到官網提交。"
-lastmod: 2026-12-14
+lastmod: 2026-12-21
 ---
 
 ## 馬來西亞 MDAC 免費嗎？
