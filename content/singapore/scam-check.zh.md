@@ -2,7 +2,7 @@
 title: "新加坡 SGAC 免费吗？ICA 官方入口与防骗核查"
 description: "前往新加坡前，核对电子入境卡 SGAC 的 ICA 官方地址、免费填报声明和包含抵达当天的三天窗口。查看 ICA 对收费代填服务的说明，以及已经在第三方网站付款后怎样查找官方确认邮件和 D/E 编号，再把提交过的资料与护照、航班和抵达日期逐项对照。"
 date: 2026-12-09
-lastmod: 2026-12-14
+lastmod: 2026-12-21
 country: singapore
 layout: tool
 faq:

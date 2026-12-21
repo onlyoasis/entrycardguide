@@ -2,7 +2,7 @@
 title: "Is Jamaica C5 Free? Official Link"
 description: "Use Jamaica's free official C5 declaration, check the current government address and PICA's warning, and find out what to do if you already paid."
 date: 2026-12-09
-lastmod: 2026-12-14
+lastmod: 2026-12-21
 country: jamaica
 layout: tool
 faq:

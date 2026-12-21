@@ -2,7 +2,7 @@
 title: "Is Thailand TDAC Free? Official Link"
 description: "Use Thailand's free official TDAC portal, check the three-day arrival window, and learn how to verify a confirmation if a third party charged you."
 date: 2026-12-09
-lastmod: 2026-12-14
+lastmod: 2026-12-21
 country: thailand
 layout: tool
 faq:
