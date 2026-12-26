@@ -21,7 +21,7 @@
       "errors": {
         "required": "請輸入全名",
         "tooShort": "請輸入護照上顯示的姓名",
-        "tooLong": "最多 80 個字元",
+        "tooLong": "請對照護照核對拼法",
         "invalidChars": "只能用字母和空格——表單會刪掉其他字元"
       }
     },
@@ -56,14 +56,14 @@
     },
     "arrival_date": {
       "label": "抵達印尼日期",
-      "help": "DD/MM/YYYY，按抵達口岸當地時間填落地日期（峇里島 WITA 不必換算成雅加達 WIB）。表單提供昨天、今天、明天、後天四個選項，所以最早在抵達前 2 天填寫。",
+      "help": "DD/MM/YYYY，按抵達口岸當地時間填落地日期（峇里島 WITA 不必換算成雅加達 WIB）。本站依照 2026 年 10 月的日曆檢查昨天至後天的日期，請以官網為準。",
       "errors": {
         "required": "請輸入抵達日期",
         "invalidFormat": "請使用 DD/MM/YYYY 格式",
         "invalidMonth": "月份必須是 01–12",
         "invalidDay": "日期不正確——請對照該月份天數檢查",
         "invalid": "不是真實存在的日期",
-        "tooLate": "還太早——表單只收 2 天內的抵達日期",
+        "tooLate": "超出舊版兩天的範圍，請核對官網日曆。",
         "tooEarly": "表單最早只能選昨天"
       }
     },
@@ -87,7 +87,7 @@
       "errors": {
         "required": "請輸入電子郵件",
         "invalidFormat": "格式必須類似 name@example.com",
-        "tooLong": "電子郵件太長——最多 80 個字元"
+        "tooLong": "超出本站檢查器的 80 字元限制，請在官網核對。"
       }
     }
   }

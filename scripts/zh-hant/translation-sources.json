@@ -710,7 +710,7 @@
     "help": "Exactly as shown on your passport. The All Indonesia form keeps letters and spaces only and turns them into capitals.",
     "errors": {
      "required": "Full name is required",
-     "tooLong": "Max 80 characters",
+     "tooLong": "Check the spelling against your passport",
      "invalidChars": "Letters and spaces only — the form drops anything else"
     },
     "type": "name",
@@ -758,12 +758,12 @@
    },
    "arrival_date": {
     "label": "Arrival date in Indonesia",
-    "help": "DD/MM/YYYY, local arrival date at your Indonesian port (do not convert Bali WITA to Jakarta WIB). The form offers yesterday, today, tomorrow and the day after, so fill it in within 2 days of arrival.",
+    "help": "DD/MM/YYYY, local arrival date at your Indonesian port (do not convert Bali WITA to Jakarta WIB). The checker uses the October 2026 calendar from yesterday to two days ahead. Check the live portal for changes.",
     "placeholder": "14/05/2026",
     "errors": {
      "required": "Arrival date is required",
      "invalidFormat": "Use DD/MM/YYYY",
-     "tooLate": "Too early — the form takes arrivals up to 2 days ahead",
+     "tooLate": "Outside the earlier two-day window. Check the live calendar.",
      "tooEarly": "The form goes back only to yesterday"
     },
     "type": "date",
@@ -799,7 +799,7 @@
     "errors": {
      "required": "Email is required",
      "invalidFormat": "Must look like name@example.com",
-     "tooLong": "Email too long — max 80 characters"
+     "tooLong": "Over 80 characters in this local checker. Verify on the portal."
     },
     "type": "email",
     "required": true,

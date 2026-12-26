@@ -34,3 +34,10 @@ summary = "Pre-Arrival Information guide added"
 summary_zh = "新增越南入境前申报（Pre-Arrival）指南"
 summary_zh_hant = "新增越南入境前申報（Pre-Arrival）指南"
 detail = "New page /vietnam/pre-arrival/: the free prearrival.immigration.gov.vn portal, an airport table with the source and date for each claim (SGN required from 15 April 2026; the U.S. Embassy's 17 June 2026 notice says all airports; Vietnamese and Singapore missions name HAN, SGN, DAD, CXR and PQC), the arrival-date window read from the portal's own messages, fields, a local checker and what to do after a wrong submission."
+
+[[entries]]
+date = "2026-12-26"
+summary = "Verified passport warning, portrait format and approved-gate wording"
+summary_zh = "复核护照号提示、照片格式与口岸说明"
+summary_zh_hant = "複核護照號提示、照片格式與口岸說明"
+detail = "We checked the public declaration notice, upload guide and step-1-82ea9716.js. No documents were uploaded and no application was submitted."

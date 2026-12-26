@@ -41,3 +41,10 @@ summary = "Removed Jakarta-time conversion for arrival date and corrected land b
 summary_zh = "更正抵达日期时区说法（不再要求换算成雅加达时间）与陆路入境渠道（改走独立海关 e-CD）"
 summary_zh_hant = "更正抵達日期時區說法（不再要求換算成雅加達時間）與陸路入境渠道（改走獨立海關 e-CD）"
 detail = "Checked official sources in a browser on 21 November 2026: the Bengkalis Immigration All Indonesia tutorial asks for the arrival date in Indonesia without requiring conversion to Jakarta time (WIB) and lists only two transport modes (Udara/Air and Laut/Sea); Indonesian Customs (beacukai.go.id/selamat-datang) and the live ecd.beacukai.go.id portal route air and sea arrivals to All Indonesia and land border (PLBN) arrivals to the standalone customs e-CD (/forms/bc22, listing 7 PLBN land border posts). Updated the how-to-fill guide, e-CD overview, field card, validator help text, FAQ and decision tree. Note: allindonesia.imigrasi.go.id returned HTTP 403 from CloudFront on 21 November 2026, so its live front-end script was not re-read today and its last_verified date stays 2026-10-15."
+
+[[entries]]
+date = "2026-12-26"
+summary = "Separated group and date guidance from earlier form checks"
+summary_zh = "区分团体及日期指南与早期表单记录"
+summary_zh_hant = "區分團體及日期指南與早期表單記錄"
+detail = "We checked the Immigration FAQ and Customs guidance. The live portal returned HTTP 403. Hotel and field checks are from October 2026."

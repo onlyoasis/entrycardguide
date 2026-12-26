@@ -76,9 +76,9 @@ mistake = "13/05/2026"
 mistake_why_en = "used departure date or converted to Jakarta time — use the local arrival date at your Indonesian port"
 mistake_why_zh = "用了起飞日期或换算成雅加达时间——应按抵达口岸当地时间填落地日期"
 mistake_why_zh_hant = "用了起飛日期或換算成雅加達時間——應按抵達口岸當地時間填落地日期"
-copy_en = "Local date you land at your Indonesian port of entry, as DD/MM/YYYY (WIB in Jakarta, WITA in Bali, WIT in Papua — do not convert Bali arrivals to Jakarta time). The form offers yesterday, today and the next 2 days, so fill it in within 2 days of arrival. Red-eyes landing after midnight count as the next day at that port."
-copy_zh = "按抵达口岸当地时间填写落地日期，格式 DD/MM/YYYY（雅加达用 WIB、巴厘岛用 WITA、巴布亚用 WIT，不要把巴厘岛抵达时间换算成雅加达时间）。表单提供昨天、今天和之后 2 天的选项，所以最早在抵达前 2 天填写。跨午夜落地的红眼航班按该口岸当地的第二天算。"
-copy_zh_hant = "按抵達口岸當地時間填寫落地日期，格式 DD/MM/YYYY（雅加達用 WIB、巴厘島用 WITA、巴布亞用 WIT，不要把巴厘島抵達時間換算成雅加達時間）。表單提供昨天、今天和之後 2 天的選項，所以最早在抵達前 2 天填寫。跨午夜落地的紅眼航班按該口岸當地的第二天算。"
+copy_en = "Local date you land at your Indonesian port of entry, as DD/MM/YYYY (WIB in Jakarta, WITA in Bali, WIT in Papua — do not convert Bali arrivals to Jakarta time). The October calendar reached two days ahead. Customs guidance says three days before arrival. Red-eyes landing after midnight count as the next day at that port."
+copy_zh = "按抵达口岸当地时间填写落地日期，格式 DD/MM/YYYY（雅加达用 WIB、巴厘岛用 WITA、巴布亚用 WIT，不要把巴厘岛抵达时间换算成雅加达时间）。10 月的日历只能选到后天，海关指南写抵达前三天。跨午夜落地的红眼航班按该口岸当地的第二天算。"
+copy_zh_hant = "按抵達口岸當地時間填寫落地日期，格式 DD/MM/YYYY（雅加達用 WIB、巴厘島用 WITA、巴布亞用 WIT，不要把巴厘島抵達時間換算成雅加達時間）。10 月的日曆只能選到後天，海關指南寫抵達前三天。跨午夜落地的紅眼航班按該口岸當地的第二天算。"
 
 [[fields]]
 n = "06"
@@ -96,31 +96,56 @@ copy_zh = "先选 Type of Accommodation。酒店：输入酒店名至少 4 个�
 copy_zh_hant = "先選 Type of Accommodation。酒店：輸入酒店名至少 4 個字符，再從結果裡點選；找不到就選未列出酒店的選項，手動輸入酒店名並選城市。別墅、Airbnb 或朋友家：先選 Province 和 City，再寫街道地址。地址欄沒有長度上限，只保留字母、數字、點、橫線和空格並轉成大寫，逗號和斜槓會被刪掉。多地行程填第一站住的地方。"
 
 [[errors]]
-code = "Invalid passport number"
-why_en = "Space, dash, or pasted from the MRZ. Use the short number above the MRZ."
-why_zh = "空格、短横，或从 MRZ 复制。用 MRZ 上方的短号。"
-why_zh_hant = "空格、短橫，或從 MRZ 複製。用 MRZ 上方的短號。"
+code = "Name of Hotel is required"
+why_en = "A typed search term is not a selection. Pick the matching hotel or use the unlisted option."
+why_zh = "输入搜索词后还要点选酒店，找不到时选未收录选项。"
+why_zh_hant = "輸入搜索詞後還要點選酒店，找不到時選未收錄選項。"
 
 [[errors]]
-code = "Invalid date of arrival"
-why_en = "Used MM/DD/YYYY or YYYY-MM-DD, or a date outside the offered range. Use the date picker; it fills DD/MM/YYYY."
-why_zh = "用了 MM/DD/YYYY 或 YYYY-MM-DD，或日期不在可选范围内。用日期选择器，它会填成 DD/MM/YYYY。"
-why_zh_hant = "用了 MM/DD/YYYY 或 YYYY-MM-DD，或日期不在可選範圍內。用日期選擇器，它會填成 DD/MM/YYYY。"
+code = "Land crossing missing"
+symptom = true
+why_en = "Use the customs e-CD route for a PLBN crossing. Do not choose an airport to continue."
+why_zh = "陆路 PLBN 走海关 e-CD，不要随意选机场。"
+why_zh_hant = "陸路 PLBN 走海關 e-CD，不要隨意選機場。"
 
 [[errors]]
-code = "Flight number not recognized"
-why_en = "Codeshare carrier mismatch. Check your boarding pass for the operating carrier. Small airlines sometimes drop from the dropdown — type manually."
-why_zh = "代码共享航司不匹配。看登机牌上的 operating carrier。小航司有时下拉里没有——手动键入。"
-why_zh_hant = "代碼共享航司不匹配。看登機牌上的 operating carrier。小航司有時下拉里沒有——手動鍵入。"
+code = "Arrival date disabled"
+symptom = true
+why_en = "Check the local date on your itinerary and the live calendar. Do not substitute an earlier date."
+why_zh = "对照行程单上的当地日期和实时日历，不要改填更早日期。"
+why_zh_hant = "對照行程單上的當地日期和實時日曆，不要改填更早日期。"
 
 [[errors]]
-code = "Email already submitted for this date"
-why_en = "You filed for the same arrival date. Open the existing record by passport number — update it instead of refiling."
-why_zh = "同一到达日期已经提交过。用护照号打开旧记录修改，别重新提交。"
-why_zh_hant = "同一到達日期已經提交過。用護照號打開舊記錄修改，別重新提交。"
+code = "Passport number does not match"
+symptom = true
+why_en = "Use each traveller’s own passport number. Leave out MRZ check digits."
+why_zh = "逐人填写本人的护照号码，不带机读区校验位。"
+why_zh_hant = "逐人填寫本人的護照號碼，不帶機讀區校驗位。"
 
 [[errors]]
-code = "No QR after 1 hour"
-why_en = "Check spam. Indonesian customs occasionally drops emails to Outlook.com — try refiling with a Gmail address as backup."
-why_zh = "查垃圾箱。印尼海关有时给 Outlook.com 邮箱送不到——用 Gmail 重提一次作备份。"
-why_zh_hant = "查垃圾箱。印尼海關有時給 Outlook.com 信箱送不到——用 Gmail 重提一次作備份。"
+code = "QR email missing"
+symptom = true
+why_en = "Check spam and any saved receipt before starting another declaration. Ask the official help desk if needed."
+why_zh = "先查垃圾邮件与已保存的回执，再决定是否重新申报。必要时咨询官方服务台。"
+why_zh_hant = "先查垃圾郵件與已保存的回執，再決定是否重新申報。必要時諮詢官方服務檯。"
+
+[figures.id-allindonesia-transport-port]
+source = "https://www.beacukai.go.id/selamat-datang"
+captured = "2026-12-26"
+caption_en = "Indonesian Customs guidance in Indonesian. Air and sea use All Indonesia, land crossings use e-CD."
+caption_zh = "印尼海关的印尼语指南。航空和海路用 All Indonesia，陆路用 e-CD。"
+caption_zh_hant = "印尼海關的印尼語指南。航空和海路用 All Indonesia，陸路用 e-CD。"
+
+[figures.id-allindonesia-arrival-window]
+source = "https://kemlu.go.id/files/publikasi/additional_file/175648407968b1d1ef0a46b_FAQ_All_Indonesia__Trilingual_.pdf#page=12"
+captured = "2026-12-26"
+caption_en = "Immigration FAQ 11 on timing. The calendar seen in October offered a shorter window."
+caption_zh = "移民局常见问题第 11 条说明申报时间。10 月看到的日历窗口更短。"
+caption_zh_hant = "移民局常見問題第 11 條說明申報時間。10 月看到的日曆窗口更短。"
+
+[figures.id-allindonesia-group-passport]
+source = "https://kemlu.go.id/files/publikasi/additional_file/175648407968b1d1ef0a46b_FAQ_All_Indonesia__Trilingual_.pdf#page=21"
+captured = "2026-12-26"
+caption_en = "Immigration FAQ 20 covers group passport details without specifying a group size."
+caption_zh = "移民局常见问题第 20 条说明团体护照资料，未写人数上限。"
+caption_zh_hant = "移民局常見問題第 20 條說明團體護照資料，未寫人數上限。"

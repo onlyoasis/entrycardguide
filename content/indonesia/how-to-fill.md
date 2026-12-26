@@ -3,16 +3,33 @@ title: "How to Fill the Indonesia e-CD Customs Declaration (2026)"
 kicker: "Field-by-field walkthrough of Indonesia's official All Indonesia / e-CD declaration with common errors and what they mean. About 7 minutes total."
 description: "Step-by-step 2026 guide to every field on Indonesia's official All Indonesia arrival declaration at allindonesia.imigrasi.go.id. Free, no fees, air and sea arrivals including Bali and Jakarta."
 date: 2026-04-26
-lastmod: 2026-11-21
+lastmod: 2026-12-26
 country: "indonesia"
 weight: 20
 keywords: ["indonesia e-cd how to fill", "all indonesia fields", "bali customs form fields", "indonesia customs declaration help", "allindonesia.imigrasi.go.id fields"]
 layout: how-to-fill
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "Why does Name of Hotel is required appear after I typed a name?"
+    a: "Type at least four characters and select a match. If absent, choose the unlisted hotel option and complete the name and city."
+  - q: "Why do commas and slashes disappear from the address?"
+    a: "The earlier residential field kept letters, digits, spaces, dots and hyphens. Separate RT and RW numbers with spaces and check the displayed address."
+  - q: "Do I convert the Bali landing date to Jakarta time?"
+    a: "Use the local arrival date on your itinerary. A Tuesday landing at 00:30 in Bali stays Tuesday even if it is Monday in Jakarta."
+  - q: "Why is a PLBN land crossing missing?"
+    a: "Customs directs land arrivals to ecd.beacukai.go.id. All Indonesia covers air and sea arrivals."
+  - q: "How many people can I add to one declaration?"
+    a: "Immigration confirms group filing and requires each traveller’s passport details. Its FAQ gives no maximum. Check the number of travellers the portal actually lets you add."
+  - q: "When can I start an All Indonesia declaration?"
+    a: "The official FAQ says three days before arrival. The older calendar showed only two days ahead. If your date is disabled, check again closer to departure and complete it before boarding when possible."
 ---
 
 {{< official-link site="indonesia.ecd" >}}
 
-This guide walks through every field the All Indonesia / e-CD declaration asks, in the order the form presents them. Pre-check your entries below before you paste them into the official site.
+We checked the Immigration FAQ and Customs guidance. The live portal returned HTTP 403. Hotel and field checks are from October 2026.
+
+The checker models an earlier form. Use the live portal for current date and email restrictions.
 
 The form is in Indonesian and English on the same page (toggle in the upper right). The English version uses the same field order.
 
@@ -44,6 +61,8 @@ Select from the dropdown. The list is in English alphabetical order.
 
 Format: `DD/MM/YYYY`, as the date picker shows it. The calendar runs from January 1920 to today.
 
+{{< annotated-figure "id-allindonesia-transport-port" >}}
+
 ## Section 2: Trip
 
 ### Flight number or vessel number
@@ -56,10 +75,12 @@ Airline 2-letter IATA code + flight number, no space.
 
 ### Arrival date
 
-Format: `DD/MM/YYYY`. Enter the local calendar date you arrive at your Indonesian port of entry, as shown on your ticket or boarding pass. The form offers yesterday, today and the next 2 days.
+Format: `DD/MM/YYYY`. Enter the local calendar date you arrive at your Indonesian port of entry, as shown on your ticket or boarding pass. In October 2026 the calendar ran from yesterday through two days ahead. Customs guidance says three days before arrival. Check the live calendar.
 
 - **Do not convert to Jakarta time (WIB).** Indonesia spans three time zones: WIB (Jakarta/Java/Sumatra), WITA (Bali/Lombok/Makassar, one hour ahead of Jakarta) and WIT (Papua/Maluku). A flight landing in Bali at 00:30 on Tuesday is Tuesday (WITA), even though Jakarta is still 23:30 on Monday. The {{< source-link site="indonesia.immigration_tutorial" text="Immigration tutorial" >}} asks for your arrival date in Indonesia and does not require converting to WIB.
 - Red-eye trap: if you depart Singapore at 11pm and land in Bali at 1am, your arrival date is the next day.
+
+{{< annotated-figure "id-allindonesia-arrival-window" >}}
 
 ### Port of entry
 
@@ -71,10 +92,9 @@ Picked from the **Port of Entry** dropdown, not typed. All Indonesia covers **ai
 
 ### Number of family members traveling together
 
-The e-CD supports family bundling. One adult fills the form for the whole family. Each additional person adds a section to the same submission.
+For group submissions, enter each traveller’s own passport details. The Immigration FAQ gives no maximum group size. Check the available places on the form.
 
-- Max 8 family members per form. For larger groups, file separate forms per family unit.
-- Each person gets listed by name and passport (or NIK for Indonesians).
+{{< annotated-figure "id-allindonesia-group-passport" >}}
 
 ## Section 3: Stay in Indonesia
 
@@ -97,7 +117,7 @@ Multi-city trips: the form takes one address. Use the first place you stay. No f
 
 Where the QR code is sent.
 
-- Max 80 characters.
+- The local checker flags addresses over 80 characters. The official FAQ gives no email limit. Check longer addresses on the portal.
 - Use a monitored inbox. The QR is the artifact you show at customs; losing the email is painful.
 
 ## Section 4: Customs declaration
@@ -136,26 +156,3 @@ This is yellow-fever screening. If yes, you may be asked to show a yellow-fever 
    - Most travelers go through a fast green-lane: scan QR at the customs gate, walk through.
    - If you answered "yes" to any customs question, the QR routes you to the red lane for the secondary check.
 4. The QR is single-use. If you re-enter Indonesia later, file a new declaration for that trip.
-
-## Common errors and what they mean
-
-**"Invalid passport number"**
-You included a space, a dash, or pasted from the MRZ. Use the short passport number from the photo page.
-
-**"Invalid date of arrival"**
-You used `MM/DD/YYYY` or `YYYY-MM-DD`, or a date outside the offered range. Use the date picker; it fills `DD/MM/YYYY`.
-
-**"Flight number not recognized"**
-Most often: codeshare carrier mismatch. Check your boarding pass for the operating carrier code. Sometimes the form rejects perfectly valid flights from smaller airlines; in that case, type the flight manually instead of selecting from the dropdown.
-
-**"Email already submitted for this date"**
-You filed for the same arrival date already and the system has a record. Open the existing record by passport number — you can update it instead of refiling.
-
-**No QR after 1 hour**
-Check spam first. The Indonesian customs server occasionally drops emails to certain domains (Outlook.com has reported issues). Try refiling with a Gmail address as backup.
-
-**QR scan fails at the airport**
-Rare. The customs gate has a manual lookup option; show the officer your passport and they can find your record. Also keep the email PDF as a fallback.
-
-**Family member added but their name shows as "TBD"**
-You skipped a required field for that person. Open their section, fill all required fields, save again. The form lets you partially save and return.

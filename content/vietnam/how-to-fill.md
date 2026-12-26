@@ -3,14 +3,33 @@ title: "How to Fill the Vietnam E-Visa Application Form (2026)"
 kicker: "Field-by-field walkthrough of the official Vietnam E-Visa form with common errors and what they actually mean. About 12 minutes total."
 description: "Step-by-step 2026 guide to Vietnam's official e-visa application form at evisa.gov.vn. Government fee is $25 single entry, $50 multiple. No middleman markup."
 date: 2026-04-26
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "vietnam"
 weight: 20
 keywords: ["vietnam e-visa how to fill", "vietnam evisa fields", "vietnam visa application help", "evisa.gov.vn fields", "vietnam e-visa photo upload"]
 layout: how-to-fill
+verification_method: script_and_manual_review
+checked_on: "2026-12-26"
+faq:
+  - q: "Why does the form say Only Latin characters allowed, no special characters?"
+    a: "Check the two name boxes against the machine-readable lines of your passport. Use Latin letters and spaces. Keep the surname separate from middle and given names."
+  - q: "Why can’t I paste into Confirm Email?"
+    a: "The form blocks paste in the confirmation box. Retype the same address and check both copies for spaces and missing characters."
+  - q: "Does Check passport number mean my number is invalid?"
+    a: "The script shows a reminder when a letters-and-digits number is not eight or nine characters long. Compare it with your passport. Never add zeros to silence the message."
+  - q: "Can I upload a PNG portrait?"
+    a: "The official guide asks for a recent 4 × 6 cm JPG or JPEG under 2 MB with a white background. Keep glasses and hats off."
+  - q: "Why does SGN return no border gate?"
+    a: "Try Tan Son for Ho Chi Minh City or Noi Bai for Hanoi. Select entry and exit separately from the approved list."
+  - q: "Is the e-Visa the same as the free pre-arrival declaration?"
+    a: "No. The paid application concerns permission to enter. The free declaration records arrival information. Check your airport and itinerary separately."
 ---
 
 {{< official-link site="vietnam.evisa" >}}
+
+We checked the public declaration notice, upload guide and step-1-82ea9716.js. No documents were uploaded and no application was submitted.
+
+[Check the portrait locally](/vietnam/photo/) or [review the separate pre-arrival declaration](/vietnam/pre-arrival/).
 
 This guide walks through every field the official Vietnam E-Visa form asks, in the order the form presents them. Pre-check your entries below before you paste them into the official site.
 
@@ -22,10 +41,12 @@ The form is in Vietnamese and English on the same page (toggle in the upper righ
 
 This is the one place an arrival document genuinely **does** ask for an upload. Two files:
 
-- **Passport-style portrait photo** — JPG or PNG, white background, head and shoulders, no glasses, no filter. The site enforces a 4×6 ratio. Max 2 MB.
-- **Passport photo-page scan** — JPG or PNG of the bio page. The text must be readable. Max 2 MB.
+- **Recent portrait** in formal clothing, facing forward against a white background, without glasses or a hat. Use a 4 × 6 cm JPG or JPEG under 2 MB.
+- **Passport data page** in one clear image. Check the extracted names, number and dates.
 
 The upload happens **only at `evisa.gov.vn`** and **only via HTTPS**. If a site asks for these files but the URL is not `.gov.vn`, you are not on the official site.
+
+{{< annotated-figure "vn-evisa-step1-photo-passport-upload" >}}
 
 ## Section 2: Personal information
 
@@ -67,6 +88,8 @@ Where the visa PDF and approval email arrive. Phone with country code (`+1 415 5
 
 Use a monitored inbox. Vietnamese Immigration sometimes sends supplementary requests during processing.
 
+{{< annotated-figure "vn-evisa-review-autofill" >}}
+
 ## Section 3: Passport
 
 ### Type of passport
@@ -79,7 +102,7 @@ Letters and digits, no spaces. The short number on the photo page, not the MRZ.
 
 ### Issuing date / Expiry date
 
-Format `DD/MM/YYYY`. The expiry date must be at least **6 months after your planned exit from Vietnam**, not just after entry.
+Use `DD/MM/YYYY`. The [Vietnamese consulate](https://vnconsulate-osaka.org/en/visa) specifies at least 30 days between the visa end date and passport expiry. Check any additional entry and airline conditions for your trip.
 
 ## Section 4: Visa requested
 
@@ -110,6 +133,8 @@ One gate, picked from a dropdown you can search. On 15 October 2026 the list hel
 - Land border gates: `Moc Bai Landport` (from Cambodia), `Lao Bao Landport` (from Laos), `Huu Nghi Landport` (from China).
 - Seaports: `Ho Chi Minh City Seaport`, `Da Nang Seaport`, etc.
 
+{{< annotated-figure "vn-evisa-border-gate-list" >}}
+
 ### Intended border gate of exit
 
 A second dropdown, also required. It does not copy your entry gate, so pick it yourself. The form accepts an exit gate different from the entry gate.
@@ -122,7 +147,7 @@ Your home address in your home country. Latin letters only.
 
 ### Contact address in Vietnam
 
-The first hotel or address where you will stay in Vietnam. Hotel name plus street plus city is enough.
+Use the accommodation name, street and locality on your first booking. Check the city or province separately.
 
 - `Hanoi La Siesta Hotel, 94 Ma May, Hoan Kiem, Hanoi`
 - For Airbnb, use the address the host provided.
@@ -148,43 +173,12 @@ The form ends at a payment screen. Government fee:
 - **Single-entry: $25 USD**
 - **Multi-entry: $50 USD**
 
-Pay with credit card (Visa/Mastercard accepted). The payment processor is Vietnam's official government merchant; the URL stays on `.gov.vn`.
-
-If a site asks you to pay through PayPal, Stripe, or any non-government processor, you are not on the official site.
-
-### Express processing (optional)
-
-The official site offers an express upgrade for an additional `$50 USD` government surcharge, processing in about 1 working day instead of 3. This is a real government option, not a middleman scam.
-
----
+Start payment from your application and check the amount and reference. If the payment status is unclear, check the record before paying again.
 
 ## What happens after you submit
 
-1. The site shows a confirmation with a registration number. **Screenshot it.**
-2. An email arrives from `evisa@immigration.gov.vn` confirming receipt.
-3. Within **3 working days** (1 day for express), a second email arrives with the e-visa PDF attached.
-4. **Print the PDF**. You are required to show a printed copy at the airport check-in counter (some airlines refuse boarding without a paper copy) and at Vietnamese immigration.
-5. At immigration in Vietnam: hand the printed e-visa with your passport. Officer scans, stamps the passport, and you are through.
+Save the registration code. Use Search on the official portal with the code, date of birth and email. A payment receipt does not prove approval. Once approved, download the PDF, check your name, passport number, dates and itinerary, and print a copy for travel.
 
 ## Common errors and what they mean
 
-**"Photo does not meet requirements"**
-Background is not white, you have a hat or glasses, the ratio is wrong, the file is too large (> 2 MB), or the head crop is off. Use a 4×6 ratio crop, white wall background, no accessories.
-
-**"Invalid passport scan"**
-The scan is too dark, too light, or part of the bio page is cut off. Re-scan with all four corners visible and good lighting.
-
-**"Date format error"**
-You used `YYYY-MM-DD` or US `MM/DD/YYYY`. Vietnam uses `DD/MM/YYYY`. Use the date picker.
-
-**"Invalid passport number"**
-You included a space, dash, or pasted from the MRZ. Use the short number on the photo page.
-
-**"Payment declined"**
-Most common cause: the card's bank flagged the international .gov.vn merchant. Call your bank's fraud line, mention the transaction is going to the Vietnamese Immigration Department, retry. Some prepaid debit cards are also rejected.
-
-**No e-visa email after 3 working days**
-Check spam first. If still missing, log back into the site with your registration number; you can re-download the PDF directly. If status shows "rejected", the rejection reason is in the page; the most common cause is photo or passport scan issues, which are correctable by uploading replacements and resubmitting.
-
-**Approved but unable to download the PDF**
-This is rare but reported. Retry the download from a different browser. If it persists, contact `vnimm@immigration.gov.vn` with your registration number.
+For a document review, follow the specific request on the portal. Check portrait background, size and sharpness, and look for glare or cut edges on the passport scan. If an email is missing, check spam and the application status before reapplying.

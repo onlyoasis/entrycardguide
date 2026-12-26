@@ -67,15 +67,14 @@ printout_body_zh = "部分航司（Vietjet、Bamboo）没有纸质电子签证�
 printout_body_zh_hant = "部分航司（Vietjet、Bamboo）沒有紙質電子簽證不讓登機。越南警官也默認要紙質件。手機截圖不夠。"
 
 # Override the generic "email arrives in a few minutes" step. Vietnam's e-visa
-# is human-reviewed: you get a receipt email immediately, but the approved
-# visa PDF only arrives 3 working days later (or 1 day for express).
+# is reviewed separately from the payment receipt.
 # Showing "a few minutes" would make the receipt look like approval.
-email_title_en = "Receipt now, visa in 3 working days"
-email_title_zh = "回执立刻到，签证 3 个工作日后下发"
-email_title_zh_hant = "回執立刻到，簽證 3 個工作日後下發"
-email_body_en = "Within minutes you get a receipt confirming submission. The approved e-visa PDF arrives by email 3 working days later (1 day for express). Don't book travel until you have the PDF — the receipt is not a visa."
-email_body_zh = "几分钟内会收到一封确认提交的回执邮件。审批后的电子签证 PDF 要 3 个工作日后才会发到邮箱（加急 1 个工作日）。拿到 PDF 之前不要订机票——回执不是签证。"
-email_body_zh_hant = "幾分鐘內會收到一封確認提交的回執郵件。審批後的電子簽證 PDF 要 3 個工作日後才會發到信箱（加急 1 個工作日）。拿到 PDF 之前不要訂機票——回執不是簽證。"
+email_title_en = "Check the application status"
+email_title_zh = "查询申请状态"
+email_title_zh_hant = "查詢申請狀態"
+email_body_en = "Keep your registration code. Use Search on the official portal to check the result. A receipt is not an approved visa."
+email_body_zh = "保存登记编号，通过官方门户的 Search 查询结果。回执不代表获批。"
+email_body_zh_hant = "保存登記編號，通過官方門戶的 Search 查詢結果。回執不代表獲批。"
 
 # Override the generic "officer looks you up by passport" step. Vietnam's
 # e-visa can fail BEFORE immigration — airlines check at the boarding gate,
@@ -84,9 +83,9 @@ email_body_zh_hant = "幾分鐘內會收到一封確認提交的回執郵件。�
 verification_title_en = "If verification fails — fix it before you fly"
 verification_title_zh = "万一被拒——出发前就要处理"
 verification_title_zh_hant = "萬一被拒——出發前就要處理"
-verification_body_en = "Airlines verify the e-visa at the boarding gate. If the gate rejects you (wrong port of entry, expired window, no approved PDF), there's no in-airport fallback in Vietnam — you'd need to apply again and re-book. Confirm the approved PDF matches your itinerary 24h before departure."
-verification_body_zh = "航司在登机口核验电子签证。被卡（口岸不对、过期、没有审批 PDF）就只能重新申请并重订机票——在越南机场没有补救通道。出发前 24 小时确认审批 PDF 和行程一致。"
-verification_body_zh_hant = "航司在登機口核驗電子簽證。被卡（口岸不對、過期、沒有審批 PDF）就只能重新申請並重訂機票——在越南機場沒有補救通道。出發前 24 小時確認審批 PDF 和行程一致。"
+verification_body_en = "Compare your approved visa with your passport and itinerary before departure. Contact Immigration if the details differ."
+verification_body_zh = "出发前核对已获批的签证、护照和行程。资料不符时联系移民部门。"
+verification_body_zh_hant = "出發前核對已獲批的簽證、護照和行程。資料不符時聯繫移民部門。"
 
 # Used by the is-ivisa layout. Names the headline middleman this page rebuts.
 # Vietnam's case is "overcharging for a real $25 fee", not "charging for a free service".
@@ -165,7 +164,7 @@ url = "https://evisa.gov.vn/e-visa/foreigners"
 name = "Vietnam e-Visa application form"
 agency = "Vietnam Immigration Department (Cục Quản lý xuất nhập cảnh)"
 last_verified = "2026-12-21"
-notes = "Read 2026-10-15 from the application scripts (step 1 and validation). All dates DD/MM/YYYY; date of birth up to today; passport expiry from today and at least 30 days after the e-Visa end date; e-Visa from today, at most 90 days. Surname and given names max 50 each, /^[A-Za-z\\s]+$/ ('Only Latin characters allowed, no special characters'), turned into capitals. Passport number /^[A-Z0-9]+$/, max 20. Email max 100 with the form's RFC-style pattern ('Email wrong format'). Address max 500."
+notes = "Rechecked 2026-12-26 in step-1-82ea9716.js, validation-a9df7e6e.js and the English message file. Check passport number is the reminder for alphanumeric numbers outside 8–9 characters. The public guide (https://evisa.gov.vn/instruction) specifies a JPG/JPEG portrait under 2 MB. Read 2026-10-15 from the application scripts (step 1 and validation). All dates DD/MM/YYYY; date of birth up to today; passport expiry from today and at least 30 days after the e-Visa end date; e-Visa from today, at most 90 days. Surname and given names max 50 each, /^[A-Za-z\\s]+$/ ('Only Latin characters allowed, no special characters'), turned into capitals. Passport number /^[A-Z0-9]+$/, max 20. Email max 100 with the form's RFC-style pattern ('Email wrong format'). Address max 500."
 
 [evisa_scope]
 url = "https://vietnamembassy-usa.org/vi/node/6887"

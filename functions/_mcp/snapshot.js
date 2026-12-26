@@ -27223,7 +27223,7 @@ export default {
           "url": "https://evisa.gov.vn/e-visa/foreigners",
           "agency": "Vietnam Immigration Department (Cục Quản lý xuất nhập cảnh)",
           "lastVerified": "2026-12-21",
-          "notes": "Read 2026-10-15 from the application scripts (step 1 and validation). All dates DD/MM/YYYY; date of birth up to today; passport expiry from today and at least 30 days after the e-Visa end date; e-Visa from today, at most 90 days. Surname and given names max 50 each, /^[A-Za-z\\s]+$/ ('Only Latin characters allowed, no special characters'), turned into capitals. Passport number /^[A-Z0-9]+$/, max 20. Email max 100 with the form's RFC-style pattern ('Email wrong format'). Address max 500."
+          "notes": "Rechecked 2026-12-26 in step-1-82ea9716.js, validation-a9df7e6e.js and the English message file. Check passport number is the reminder for alphanumeric numbers outside 8–9 characters. The public guide (https://evisa.gov.vn/instruction) specifies a JPG/JPEG portrait under 2 MB. Read 2026-10-15 from the application scripts (step 1 and validation). All dates DD/MM/YYYY; date of birth up to today; passport expiry from today and at least 30 days after the e-Visa end date; e-Visa from today, at most 90 days. Surname and given names max 50 each, /^[A-Za-z\\s]+$/ ('Only Latin characters allowed, no special characters'), turned into capitals. Passport number /^[A-Z0-9]+$/, max 20. Email max 100 with the form's RFC-style pattern ('Email wrong format'). Address max 500."
         },
         {
           "key": "evisa_scope",
@@ -30885,7 +30885,7 @@ export default {
           "help": "Exactly as shown on your passport. The All Indonesia form keeps letters and spaces only and turns them into capitals.",
           "errors": {
             "required": "Full name is required",
-            "tooLong": "Max 80 characters",
+            "tooLong": "Check the spelling against your passport",
             "invalidChars": "Letters and spaces only — the form drops anything else"
           },
           "pattern": "^[A-Za-z\\s]+$"
@@ -30933,11 +30933,11 @@ export default {
           "label": "Arrival date in Indonesia",
           "required": true,
           "placeholder": "14/05/2026",
-          "help": "DD/MM/YYYY, local arrival date at your Indonesian port (do not convert Bali WITA to Jakarta WIB). The form offers yesterday, today, tomorrow and the day after, so fill it in within 2 days of arrival.",
+          "help": "DD/MM/YYYY, local arrival date at your Indonesian port (do not convert Bali WITA to Jakarta WIB). The checker uses the October 2026 calendar from yesterday to two days ahead. Check the live portal for changes.",
           "errors": {
             "required": "Arrival date is required",
             "invalidFormat": "Use DD/MM/YYYY",
-            "tooLate": "Too early — the form takes arrivals up to 2 days ahead",
+            "tooLate": "Outside the earlier two-day window. Check the live calendar.",
             "tooEarly": "The form goes back only to yesterday"
           },
           "format": "DD/MM/YYYY",
@@ -30974,7 +30974,7 @@ export default {
           "errors": {
             "required": "Email is required",
             "invalidFormat": "Must look like name@example.com",
-            "tooLong": "Email too long — max 80 characters"
+            "tooLong": "Over 80 characters in this local checker. Verify on the portal."
           }
         }
       }
@@ -36524,9 +36524,9 @@ export default {
         "mistake_why_en": "used departure date or converted to Jakarta time — use the local arrival date at your Indonesian port",
         "mistake_why_zh": "用了起飞日期或换算成雅加达时间——应按抵达口岸当地时间填落地日期",
         "mistake_why_zh_hant": "用了起飛日期或換算成雅加達時間——應按抵達口岸當地時間填落地日期",
-        "copy_en": "Local date you land at your Indonesian port of entry, as DD/MM/YYYY (WIB in Jakarta, WITA in Bali, WIT in Papua — do not convert Bali arrivals to Jakarta time). The form offers yesterday, today and the next 2 days, so fill it in within 2 days of arrival. Red-eyes landing after midnight count as the next day at that port.",
-        "copy_zh": "按抵达口岸当地时间填写落地日期，格式 DD/MM/YYYY（雅加达用 WIB、巴厘岛用 WITA、巴布亚用 WIT，不要把巴厘岛抵达时间换算成雅加达时间）。表单提供昨天、今天和之后 2 天的选项，所以最早在抵达前 2 天填写。跨午夜落地的红眼航班按该口岸当地的第二天算。",
-        "copy_zh_hant": "按抵達口岸當地時間填寫落地日期，格式 DD/MM/YYYY（雅加達用 WIB、巴厘島用 WITA、巴布亞用 WIT，不要把巴厘島抵達時間換算成雅加達時間）。表單提供昨天、今天和之後 2 天的選項，所以最早在抵達前 2 天填寫。跨午夜落地的紅眼航班按該口岸當地的第二天算。"
+        "copy_en": "Local date you land at your Indonesian port of entry, as DD/MM/YYYY (WIB in Jakarta, WITA in Bali, WIT in Papua — do not convert Bali arrivals to Jakarta time). The October calendar reached two days ahead. Customs guidance says three days before arrival. Red-eyes landing after midnight count as the next day at that port.",
+        "copy_zh": "按抵达口岸当地时间填写落地日期，格式 DD/MM/YYYY（雅加达用 WIB、巴厘岛用 WITA、巴布亚用 WIT，不要把巴厘岛抵达时间换算成雅加达时间）。10 月的日历只能选到后天，海关指南写抵达前三天。跨午夜落地的红眼航班按该口岸当地的第二天算。",
+        "copy_zh_hant": "按抵達口岸當地時間填寫落地日期，格式 DD/MM/YYYY（雅加達用 WIB、巴厘島用 WITA、巴布亞用 WIT，不要把巴厘島抵達時間換算成雅加達時間）。10 月的日曆只能選到後天，海關指南寫抵達前三天。跨午夜落地的紅眼航班按該口岸當地的第二天算。"
       },
       {
         "n": "06",
@@ -36827,12 +36827,12 @@ export default {
         "section_zh_hant": "第 2 段 · 護照",
         "example": "22/08/2030",
         "mistake": "01/08/2026",
-        "mistake_why_en": "must be valid at least 6 months past entry — Vietnam strictly enforces this",
-        "mistake_why_zh": "必须比入境日期至少晚 6 个月有效——越南严格执行",
-        "mistake_why_zh_hant": "必須比入境日期至少晚 6 個月有效——越南嚴格執行",
-        "copy_en": "DD/MM/YYYY. Must be at least 6 months after your entry date. Vietnam rejects e-visa applications that don't meet this; airlines also block boarding. The form itself refuses an expired passport and one that runs out less than 30 days after the e-visa end date.",
-        "copy_zh": "DD/MM/YYYY。必须比入境日期至少晚 6 个月。不满足越南直接拒签；航司也会拦在登机前。表单本身不接受已过期的护照，也不接受比电子签结束日晚不到 30 天就到期的护照。",
-        "copy_zh_hant": "DD/MM/YYYY。必須比入境日期至少晚 6 個月。不滿足越南直接拒簽；航司也會攔在登機前。表單本身不接受已過期的護照，也不接受比電子簽結束日晚不到 30 天就到期的護照。"
+        "mistake_why_en": "For a visa ending 15/08/2026, this passport expires too early.",
+        "mistake_why_zh": "如果签证截止日为 15/08/2026，这本护照到期过早。",
+        "mistake_why_zh_hant": "如果簽證截止日為 15/08/2026，這本護照到期過早。",
+        "copy_en": "Use DD/MM/YYYY. The passport must remain valid for at least 30 days after the e-visa ends. Check additional requirements for your route.",
+        "copy_zh": "用 DD/MM/YYYY。护照应比电子签证至少晚 30 天到期。另行核对行程适用的要求。",
+        "copy_zh_hant": "用 DD/MM/YYYY。護照應比電子簽證至少晚 30 天到期。另行核對行程適用的要求。"
       },
       {
         "n": "05",
@@ -36860,9 +36860,9 @@ export default {
         "mistake_why_en": "the dropdown search matches gate names only — \"Saigon\" and \"SGN\" find nothing; type \"Tan Son\"",
         "mistake_why_zh": "下拉搜索只匹配口岸名——\"Saigon\" 和 \"SGN\" 都搜不到，要输入 \"Tan Son\"",
         "mistake_why_zh_hant": "下拉搜索只匹配口岸名——\"Saigon\" 和 \"SGN\" 都搜不到，要輸入 \"Tan Son\"",
-        "copy_en": "Pick one gate from the searchable dropdown: 79 airports, land border gates and seaports on 15 Oct 2026. Major airports: Tan Son Nhat (Ho Chi Minh City), Noi Bai (Hanoi), Da Nang, Cam Ranh (Nha Trang). The exit gate is a separate dropdown. You can only enter through the port you picked.",
-        "copy_zh": "从可搜索的下拉里选一个口岸：2026 年 10 月 15 日共 79 个机场、陆路口岸和海港。主要机场：新山一（胡志明）、内排（河内）、岘港、金兰（芽庄）。出境口岸是另一个下拉。只能从你选的口岸入境。",
-        "copy_zh_hant": "從可搜索的下拉里選一個口岸：2026 年 10 月 15 日共 79 個機場、陸路口岸和海港。主要機場：新山一（胡志明）、內排（河內）、峴港、金蘭（芽莊）。出境口岸是另一個下拉。只能從你選的口岸入境。"
+        "copy_en": "Pick one gate from the searchable dropdown: 79 airports, land border gates and seaports on 15 Oct 2026. Major airports: Tan Son Nhat (Ho Chi Minh City), Noi Bai (Hanoi), Da Nang, Cam Ranh (Nha Trang). The exit gate is a separate dropdown. Confirm itinerary changes with Immigration.",
+        "copy_zh": "从可搜索的下拉里选一个口岸：2026 年 10 月 15 日共 79 个机场、陆路口岸和海港。主要机场：新山一（胡志明）、内排（河内）、岘港、金兰（芽庄）。出境口岸是另一个下拉。行程变更请向移民部门确认。",
+        "copy_zh_hant": "從可搜索的下拉里選一個口岸：2026 年 10 月 15 日共 79 個機場、陸路口岸和海港。主要機場：新山一（胡志明）、內排（河內）、峴港、金蘭（芽莊）。出境口岸是另一個下拉。行程變更請向移民部門確認。"
       },
       {
         "n": "07",
@@ -36872,9 +36872,9 @@ export default {
         "section_zh_hant": "第 4 段 · 行程",
         "example": "Park Hyatt Saigon, 2 Lam Son Square, District 1, Ho Chi Minh City",
         "mistake": "Hotel",
-        "mistake_why_en": "name + district + city is the minimum — \"Hotel\" alone is rejected",
-        "mistake_why_zh": "至少名字 + 区 + 城市——只写 \"Hotel\" 会被退",
-        "mistake_why_zh_hant": "至少名字 + 區 + 城市——只寫 \"Hotel\" 會被退",
+        "mistake_why_en": "A generic word does not identify your accommodation. Add the name and address from the booking.",
+        "mistake_why_zh": "泛称无法定位住宿地点，按订单写明名称和地址。",
+        "mistake_why_zh_hant": "泛稱無法定位住宿地點，按訂單寫明名稱和地址。",
         "copy_en": "Hotel / homestay / address of your first night in Vietnam. Vietnamese addresses include district numbers (District 1, District 3) — include them. Names with Vietnamese diacritics are accepted in this field (unlike the passport name field).",
         "copy_zh": "酒店 / 民宿 / 在越南第一晚的地址。越南地址含郡数字（District 1、District 3）——要写上。这个字段允许越南语重音符（和护照名字段不同）。",
         "copy_zh_hant": "酒店 / 民宿 / 在越南第一晚的地址。越南地址含郡數字（District 1、District 3）——要寫上。這個欄位允許越南語重音符（和護照名欄位不同）。"
@@ -44208,6 +44208,13 @@ export default {
         "summary_zh": "更正抵达日期时区说法（不再要求换算成雅加达时间）与陆路入境渠道（改走独立海关 e-CD）",
         "summary_zh_hant": "更正抵達日期時區說法（不再要求換算成雅加達時間）與陸路入境渠道（改走獨立海關 e-CD）",
         "detail": "Checked official sources in a browser on 21 November 2026: the Bengkalis Immigration All Indonesia tutorial asks for the arrival date in Indonesia without requiring conversion to Jakarta time (WIB) and lists only two transport modes (Udara/Air and Laut/Sea); Indonesian Customs (beacukai.go.id/selamat-datang) and the live ecd.beacukai.go.id portal route air and sea arrivals to All Indonesia and land border (PLBN) arrivals to the standalone customs e-CD (/forms/bc22, listing 7 PLBN land border posts). Updated the how-to-fill guide, e-CD overview, field card, validator help text, FAQ and decision tree. Note: allindonesia.imigrasi.go.id returned HTTP 403 from CloudFront on 21 November 2026, so its live front-end script was not re-read today and its last_verified date stays 2026-10-15."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "Separated group and date guidance from earlier form checks",
+        "summary_zh": "区分团体及日期指南与早期表单记录",
+        "summary_zh_hant": "區分團體及日期指南與早期表單記錄",
+        "detail": "We checked the Immigration FAQ and Customs guidance. The live portal returned HTTP 403. Hotel and field checks are from October 2026."
       }
     ],
     "malaysia": [
@@ -44305,6 +44312,13 @@ export default {
         "summary_zh": "新增越南入境前申报（Pre-Arrival）指南",
         "summary_zh_hant": "新增越南入境前申報（Pre-Arrival）指南",
         "detail": "New page /vietnam/pre-arrival/: the free prearrival.immigration.gov.vn portal, an airport table with the source and date for each claim (SGN required from 15 April 2026; the U.S. Embassy's 17 June 2026 notice says all airports; Vietnamese and Singapore missions name HAN, SGN, DAD, CXR and PQC), the arrival-date window read from the portal's own messages, fields, a local checker and what to do after a wrong submission."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "Verified passport warning, portrait format and approved-gate wording",
+        "summary_zh": "复核护照号提示、照片格式与口岸说明",
+        "summary_zh_hant": "複核護照號提示、照片格式與口岸說明",
+        "detail": "We checked the public declaration notice, upload guide and step-1-82ea9716.js. No documents were uploaded and no application was submitted."
       }
     ],
     "thailand": [
