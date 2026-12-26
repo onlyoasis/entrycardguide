@@ -5,7 +5,7 @@ description: "entrycardguide.com 每一類說法背後的完整方法論。任�
 date: 2026-04-27
 url: "/zh-hant/trust/"
 layout: trust
-lastmod: 2026-12-09
+lastmod: 2026-12-26
 ---
 
 這是[關於頁方法論部分](/zh-hant/about/#methodology)的長版。短版是：不要相信文案，直接查文件。
@@ -56,3 +56,9 @@ hugo server --gc --disableFastRender
 ```
 
 本地網站應該和線上網站一致，頁腳顯示的部署提交除外。如果你發現舊資訊、失效的官方網址，或已經無法解析的假站警告，請帶著具體失敗的文件開 [issue](https://github.com/onlyoasis/entrycardguide/issues) 或 PR。
+
+## 路徑 5：核對截圖和讀者勘誤 {#path-5}
+
+點圖注裡的官方域名，對照截圖日期和欄位標籤。綠色框是編輯標註。手冊圖、入口頁和實際表單分別註明。遇到登入、證件或人機驗證就停止。只用空表或虛構示例，不提交申請，不展示個人資料。
+
+署名欄的日期指本次核對範圍。帶引號的提示來自界面、腳本或官方手冊，標為“現象”的條目是編輯歸納。請將網址、日期和脫敏提示發到[糾錯信箱](mailto:corrections@entrycardguide.com)或 [GitHub Issues](https://github.com/onlyoasis/entrycardguide/issues)。不要發送護照、QR Code 或申請編號。核對官方材料後，我們會更新指南和[各國變更日誌](https://github.com/onlyoasis/entrycardguide/tree/main/data/changelog)，不公開來信人資料。

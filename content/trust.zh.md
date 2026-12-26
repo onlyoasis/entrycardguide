@@ -56,3 +56,9 @@ hugo server --gc --disableFastRender
 ```
 
 本地站点应该和线上站点一致，页脚显示的部署提交除外。如果你发现旧信息、失效的官方网址，或已经无法解析的假站警告，请带着具体失败的文件开 [issue](https://github.com/onlyoasis/entrycardguide/issues) 或 PR。
+
+## 路径 5：核对截图和读者勘误 {#path-5}
+
+点图注里的官方域名，对照截图日期和字段标签。绿色框是编辑标注。手册图、入口页和实际表单分别注明。遇到登录、证件或人机验证就停止。只用空表或虚构示例，不提交申请，不展示个人资料。
+
+署名栏的日期指本次核对范围。带引号的提示来自界面、脚本或官方手册，标为“现象”的条目是编辑归纳。请将网址、日期和脱敏提示发到[纠错邮箱](mailto:corrections@entrycardguide.com)或 [GitHub Issues](https://github.com/onlyoasis/entrycardguide/issues)。不要发送护照、二维码或申请编号。核对官方材料后，我们会更新指南和[各国变更日志](https://github.com/onlyoasis/entrycardguide/tree/main/data/changelog)，不公开来信人资料。

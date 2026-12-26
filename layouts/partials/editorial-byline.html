@@ -1,0 +1,18 @@
+{{- $author := index hugo.Data.authors (.Params.author | default "max-lee") -}}
+{{- $repo := printf "%s/entrycardguide" $author.github -}}
+{{- $method := .Params.verification_method -}}
+{{- if not (in (slice "live_form_inspection" "script_and_manual_review" "official_guidance_only") $method) }}
+  {{- errorf "Unknown verification method on %s" .Path -}}
+{{- end }}
+<aside class="border-y border-rule bg-paper font-mono text-xs py-3 mb-lg">
+  <p class="m-0">{{ i18n "editor_by" }} <a href="{{ $author.profile | relLangURL }}">{{ $author.name }}</a>
+    · {{ index $author (printf "role_%s" (replace site.Language.Lang "-" "_")) }}</p>
+  <p class="my-2">{{ i18n "editor_checked" }} {{ .Params.checked_on }} · {{ i18n $method }}{{ with .Params.form_version_checked }} · {{ . }}{{ end }}</p>
+  <div class="flex flex-wrap gap-3">
+    <a href="{{ $repo }}/blob/main/data/rules/{{ .Section }}.json">{{ i18n "editor_rules" }}</a>
+    <a href="{{ $repo }}/blob/main/data/official_urls/{{ .Section }}.toml">{{ i18n "editor_sources" }}</a>
+    <a href="{{ "trust/#path-5" | relLangURL }}">{{ i18n "editor_method" }}</a>
+    <a href="mailto:corrections@entrycardguide.com?subject=%5BCorrection%5D%20{{ .Section }}%20how-to-fill">{{ i18n "editor_report" }}</a>
+    <a href="{{ $repo }}/issues/new">GitHub Issues</a>
+  </div>
+</aside>

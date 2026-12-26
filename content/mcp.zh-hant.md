@@ -3,7 +3,7 @@ title: "MCP：登入並授權你的 Agent"
 description: "通過 MCP 獲取官方入境表指南和全球目的地資料。驗證信箱並登入後，單獨授權可撤銷的只讀憑據。"
 date: 2026-09-26
 url: "/zh-hant/mcp/"
-lastmod: 2026-11-18
+lastmod: 2026-12-26
 ---
 
 ## 註冊、登入與授權
@@ -58,4 +58,4 @@ curl https://entrycardguide.com/api/mcp/whoami \
 
 ## 資料使用
 
-來源網址和已有指南資料繼續使用[CC BY-SA 4.0](https://github.com/onlyoasis/entrycardguide/blob/main/LICENSE-CC-BY-SA-4.0)。轉載須註明entrycardguide.com。商業授權請聯繫`licensing@entrycardguide.com`。服務不發佈點名中介名單或內部研究文件。
+來源網址和已有指南資料繼續使用[CC BY-SA 4.0](https://github.com/onlyoasis/entrycardguide/blob/main/LICENSE-CC-BY-SA-4.0)。轉載須註明entrycardguide.com。商業授權請聯繫`corrections@entrycardguide.com`。服務不發佈點名中介名單或內部研究文件。

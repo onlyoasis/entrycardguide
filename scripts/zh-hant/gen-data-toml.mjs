@@ -25,7 +25,7 @@
 // - --check reports ALL missing/stale/orphan findings together; unsupported
 //   syntax (multiline strings, non-string `_zh`) is a fatal early exit;
 // - in-sync input is left byte-identical (mtime untouched).
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import TOML from "@iarna/toml";
 import { zh2hant } from "./core.mjs";
@@ -192,7 +192,8 @@ function walkCoverage(node, rel, where) {
 }
 
 function discoverFiles() {
-  const files = [];
+  const authors = path.join(DATA_ROOT, "authors.toml");
+  const files = existsSync(authors) ? [authors] : [];
   for (const sub of SUBDIRS) {
     const dir = path.join(DATA_ROOT, sub);
     let names;

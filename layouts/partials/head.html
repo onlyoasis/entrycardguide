@@ -107,6 +107,13 @@
   "@type": "Organization",
   "name": "entrycardguide",
   "alternateName": "Entry Card Guide",
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "editorial corrections",
+    "email": "corrections@entrycardguide.com",
+    "url": "https://entrycardguide.com/trust/",
+    "availableLanguage": ["en", "zh-Hans", "zh-Hant"]
+  },
   "url": "https://entrycardguide.com/",
   "logo": "https://entrycardguide.com/apple-touch-icon.png",
   "description": "Free, independent, anti-scam digital arrival card guides for international travelers.",
@@ -157,11 +164,8 @@
   "datePublished": "{{ .PublishDate.Format "2006-01-02" }}",
   "dateModified": "{{ .Lastmod.Format "2006-01-02" }}",
   "inLanguage": "{{ index $langMap .Site.Language.Lang }}",
-  "author": {
-    "@type": "Organization",
-    "name": "{{ .Site.Title }}",
-    "url": "https://entrycardguide.com/"
-  },
+  {{- $author := index hugo.Data.authors (.Params.author | default "max-lee") }}
+  "author": {{ dict "@type" "Person" "name" $author.name "jobTitle" (strings.TrimSuffix ", entrycardguide" $author.role_en) "url" ($author.profile | absLangURL) "sameAs" (slice $author.github) "worksFor" (dict "@type" "Organization" "name" "entrycardguide" "url" "https://entrycardguide.com/") | jsonify | safeJS }},
   "publisher": {
     "@type": "Organization",
     "name": "{{ .Site.Title }}",

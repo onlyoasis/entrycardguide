@@ -3,16 +3,31 @@ title: "UK ETA Home Address: Address Line 1 Examples and Errors"
 kicker: "Understand the home-address question, split address lines, and find official help if the app will not continue."
 description: "What the UK ETA home-address question means, what to enter in address line 1, fictional examples, and official help for address errors."
 date: 2026-07-14
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "uk"
 weight: 20
 keywords: ["UK ETA home address", "UK ETA address line 1", "provide the address where you live most of the time", "how to fill UK ETA"]
 layout: how-to-fill
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
 guide_title: "UK ETA home address: address line 1 and errors"
 walkthrough_first: true
+faq:
+  - q: "Should line 1 contain my UK hotel?"
+    a: "Use the address where you normally live. A hotel for this trip belongs only in a question about your stay."
+  - q: "What if autofill leaves address line 1 empty?"
+    a: "Check line 2 and move the street and house number back to line 1. For a named building without a number, use its actual postal address."
+  - q: "My country has no postcode. Can I leave it blank?"
+    a: "Check whether the live page marks it as required. Ask UKVI if blocked. Never invent a code."
+  - q: "Should I remove punctuation from my address?"
+    a: "GOV.UK does not give a universal punctuation list. Follow any hint beside the box and keep the address accurate."
+  - q: "What if my passport chip cannot be read?"
+    a: "Check the details copied from the passport photo. If the app cannot continue, use the official online route. Check any earlier payment first."
 ---
 
 {{< official-link site="uk.eta" >}}
+
+We checked the public GOV.UK guides. The birth-date and email messages below come from the web script reviewed on 15 October 2026. We did not reach the address screen.
 
 When the UK ETA asks you to **provide the address where you live most of the time**, read this as your usual home address. Address line 1 starts that home address; it is separate from accommodation for your UK visit.
 
@@ -43,6 +58,8 @@ The first five rows are this guide's reading and basic input checks. The last tw
 It means the place you normally live now. For example, if you live in Canada and are visiting London for a week, use your home in Canada for this question, rather than the London hotel. Do not substitute a workplace or a relative's address simply because it is easier to enter.
 
 This is our plain-English reading of the question. The Home Office's {{< source-link site="uk.application_help" text="application guidance" >}} confirms that the ETA asks about your address, but does not explain how to choose between several homes. **Source checked: 17 October 2026.** If you split your time between homes or have no settled address, use the on-screen help or {{< source-link site="uk.eta_support" text="ask UKVI about your situation" >}} before guessing.
+
+{{< annotated-figure "uk-eta-address-check" >}}
 
 ## What goes in UK ETA address line 1? {#address-line-1}
 
@@ -76,6 +93,8 @@ These are basic input checks suggested by this guide, **not verified fixes for a
 3. Read the whole error message and any field-level hint. If the live form gives a length or format rule, follow that rule while keeping your address accurate. We have not verified a universal ETA rule requiring you to remove punctuation, accents or spaces.
 4. Check the country, town and postal-code boxes against your actual home address where those boxes are shown. Do not replace your home with a UK hotel or enter a made-up postal code to get past an error. If your address has no postal code and the form blocks you, ask UKVI what to enter.
 
+{{< annotated-figure "uk-eta-route-choice" >}}
+
 ### Official options if the app still will not continue {#official-options}
 
 The Home Office says you can {{< source-link site="uk.eta_online" text="apply online instead" >}} if you have problems using the app. That is an official alternative, not a guaranteed address-error fix. The guidance does not promise that an unfinished app application will transfer to the browser.
@@ -101,6 +120,8 @@ The checker below covers 9 text field groups. It runs in your browser and sends 
 The official process also requires a passport image and a face photo. The app may scan the passport chip. App applicants aged 10 or over complete a face scan. Those image and scan steps are not reproduced by this local checker.
 
 {{< validator country="uk" >}}
+
+{{< annotated-figure "uk-eta-chip-read" >}}
 
 ## Before payment {#before-payment}
 

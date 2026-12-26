@@ -3,10 +3,12 @@ title: "新加坡入境卡怎么填：姓名顺序、三天窗口与 SGAC 确认
 kicker: "先打开 ICA 官网，再核对姓名、抵达日期和确认信息。"
 description: "新加坡 SGAC 入境卡中文填写说明：名与姓的顺序、包含抵达当天的三天窗口、最后出发城市、中文界面及确认信息找回。"
 date: 2026-04-26
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: singapore
 weight: 20
 layout: how-to-fill
+verification_method: script_and_manual_review
+checked_on: "2026-12-26"
 walkthrough_first: true
 guide_title: "新加坡入境卡：姓名、日期和确认信息怎么填"
 faq:
@@ -25,24 +27,34 @@ faq:
   - q: "怎么知道新加坡入境卡提交成功了？"
     a: "页面会显示提交成功，ICA 也会给你填写的邮箱发确认邮件；收不到先查垃圾邮件。邮件里有 Disembarkation/Embarkation（DE）编号，之后修改要用到。"
   - q: "新版和旧版都要提交吗？"
-    a: "不需要。ICA 当前同时提供原版和增强版入口，明确说明每次行程只需提交一次。"
+    a: "不需要。每次行程提交一次。重新开始前先查确认邮件。"
+  - q: "航班号框直接填 SQ32 吗？"
+    a: "如果航空公司单独选择，在列表中选 SQ，数字框只填 32。"
+  - q: "识别不到护照机读区怎么办？"
+    a: "换一张底部两行清晰的照片，或在 I am a Visitor 下选 Fill in Manually。"
 ---
 
 {{< official-link site="singapore.sgac" >}}
 
+本次核对 ICA 公开入口、指南与英文提示文件。个人资料页未能加载。
+
 ## 先选官方服务与身份类别 {#official-service}
 
-SGAC 免费，不等于签证。ICA 提供网页服务和 MyICA App。网页首页目前还链接了{{< source-link site="singapore.sgac_enhanced" track="official" text="增强版" >}}；同一次行程选择其中一个版本提交即可。
+SGAC 免费，不等于签证。ICA 提供网页服务和 MyICA App。可打开{{< source-link site="singapore.sgac_enhanced" track="official" text="ICA 网页入口" >}}；同一次行程选择其中一个版本提交即可。
 
-点击 **Submit SGAC**，再按身份选择。普通外国旅客使用 **Foreign Visitor / In-Principle Approval Holder**；新加坡居民和长期准证持有人有各自入口。
+在 ICA 网页上，游客和原则批准信持有人选 **I am a Visitor**，再选 **Fill in Manually**。居民和长期准证持有人查看 **I am a Resident**。
 
 当前网页语言菜单包含**简体中文**，但页面说明仍要求**提交资料用英文**。界面翻译不改变实际填写语言。
+
+{{< annotated-figure "sg-sgac-foreign-visitor-entry" >}}
 
 ## 三天窗口怎么计算？ {#submission-window}
 
 **包含抵达当天。** ICA 的例子是6月30日抵达，可从6月28日提交。本站9月14日查看时，页面可选的抵达日期为14、15、16日。
 
 填写预计进入新加坡的日期，不是从上一个机场起飞的日期。参见 ICA {{< source-link site="singapore.arrival_date_help" text="抵达日期说明" >}}。不办理入境的空侧过境旅客，以及从陆路检查站入境的居民等有豁免，请按{{< source-link site="singapore.sgac_guidance" text="官方要求" >}}核对身份。
+
+{{< annotated-figure "sg-sgac-arrival-window" >}}
 
 ## Full Name：名在前，姓在后 {#passport-name}
 
@@ -76,6 +88,8 @@ SGAC 免费，不等于签证。ICA 提供网页服务和 MyICA App。网页首�
 它问的是进入新加坡这一段行程的出发地，不是国籍或常住地。转机时，核对你从哪里登上前往新加坡的航段。例如伦敦 → 多哈 → 新加坡，飞往新加坡的航段从多哈开始。这是帮助理解字段的行程示例，不是 ICA 原文。
 
 不要把这个字段与抵达日期混淆。路线特殊或下拉菜单没有匹配项时，使用 ICA {{< source-link site="singapore.contact" text="帮助入口" >}}咨询，不要随意编造地点或航班号。
+
+{{< annotated-figure "sg-sgac-update" >}}
 
 ## 提交前后要核对什么？ {#confirmation}
 

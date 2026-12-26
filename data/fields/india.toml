@@ -224,3 +224,48 @@ mistake_why_zh_hant = "沒有核對答案就確認真實性聲明"
 copy_en = "Confirm only after checking every answer. False information may lead to denial of entry or legal consequences."
 copy_zh = "核对全部答案后再确认。虚假信息可能导致拒绝入境或法律后果。"
 copy_zh_hant = "核對全部答案後再確認。虛假資訊可能導致拒絕入境或法律後果。"
+
+[[errors]]
+code = "Please provide ISD Code"
+why_en = "Type up to four digits in the code box. Example for a US number: 1 and 4155550100 in separate boxes."
+why_zh = "区号框最多四位数字。美国示例分两框填 1 和 4155550100。"
+why_zh_hant = "區號框最多四位數字。美國示例分兩框填 1 和 4155550100。"
+
+[[errors]]
+code = "Mobile number must be 5 to 15 digits."
+why_en = "Remove the calling code, plus sign and spaces from the number box."
+why_zh = "号码框去掉区号、加号和空格。"
+why_zh_hant = "號碼框去掉區號、加號和空格。"
+
+[[errors]]
+code = "Emergency contact number must be 5 to 15 digits."
+why_en = "Check the emergency contact’s own ISD box and use digits only for the number."
+why_zh = "核对紧急联系人自己的区号，号码只填数字。"
+why_zh_hant = "核對緊急聯繫人自己的區號，號碼只填數字。"
+
+[[errors]]
+code = "Passport number must be alphanumeric with 6 to 15 characters"
+why_en = "Copy the 6–15 letters and digits from the passport without spaces."
+why_zh = "照护照填 6 至 15 位字母和数字，不加空格。"
+why_zh_hant = "照護照填 6 至 15 位字母和數字，不加空格。"
+
+[figures.india-earrival-window]
+source = "https://www.eoibucharest.gov.in/visa-services.php"
+captured = "2026-12-26"
+caption_en = "Indian embassy advisory listing the filing channels and timing."
+caption_zh = "印度使馆公告列出申报渠道和时间。"
+caption_zh_hant = "印度使館公告列出申報渠道和時間。"
+
+[figures.india-earrival-checklist]
+source = "https://www.eoisaotome.gov.in/page/e-arrival-card-information/"
+captured = "2026-12-26"
+caption_en = "Embassy checklist for preparation. These are not screenshots of required web fields."
+caption_zh = "印度使馆的行前准备清单，未展示网页必填框。"
+caption_zh_hant = "印度使館的行前準備清單，未展示網頁必填框。"
+
+[figures.india-earrival-health]
+source = "https://indianvisaonline.gov.in/"
+captured = "2026-12-26"
+caption_en = "Bureau of Immigration advisory on the arrival card and separate health declaration."
+caption_zh = "印度移民局公告分列入境卡和健康申报。"
+caption_zh_hant = "印度移民局公告分列入境卡和健康申報。"

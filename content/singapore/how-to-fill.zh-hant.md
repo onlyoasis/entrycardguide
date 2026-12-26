@@ -6,6 +6,8 @@ date: 2026-04-26
 country: singapore
 weight: 20
 layout: how-to-fill
+verification_method: script_and_manual_review
+checked_on: "2026-12-26"
 walkthrough_first: true
 guide_title: "新加坡入境卡：姓名、日期和確認資訊怎麼填"
 faq:
@@ -24,25 +26,35 @@ faq:
   - q: "怎麼知道新加坡入境卡提交成功了？"
     a: "頁面會顯示提交成功，ICA 也會給你填寫的信箱發確認郵件；收不到先查垃圾郵件。郵件裡有 Disembarkation/Embarkation（DE）編號，之後修改要用到。"
   - q: "新版和舊版都要提交嗎？"
-    a: "不需要。ICA 當前同時提供原版和增強版入口，明確說明每次行程只需提交一次。"
-lastmod: 2026-12-21
+    a: "不需要。每次行程提交一次。重新開始前先查確認郵件。"
+  - q: "航班號框直接填 SQ32 嗎？"
+    a: "如果航空公司單獨選擇，在列表中選 SQ，數字框只填 32。"
+  - q: "識別不到護照機讀區怎麼辦？"
+    a: "換一張底部兩行清晰的照片，或在 I am a Visitor 下選 Fill in Manually。"
+lastmod: 2026-12-26
 ---
 
 {{< official-link site="singapore.sgac" >}}
 
+本次核對 ICA 公開入口、指南與英文提示文件。個人資料頁未能加載。
+
 ## 先選官方服務與身份類別 {#official-service}
 
-SGAC 免費，不等於簽證。ICA 提供網頁服務和 MyICA App。網頁首頁目前還連結了{{< source-link site="singapore.sgac_enhanced" track="official" text="增強版" >}}；同一次行程選擇其中一個版本提交即可。
+SGAC 免費，不等於簽證。ICA 提供網頁服務和 MyICA App。可打開{{< source-link site="singapore.sgac_enhanced" track="official" text="ICA 網頁入口" >}}；同一次行程選擇其中一個版本提交即可。
 
-點擊 **Submit SGAC**，再按身份選擇。普通外國旅客使用 **Foreign Visitor / In-Principle Approval Holder**；新加坡居民和長期準證持有人有各自入口。
+在 ICA 網頁上，遊客和原則批准信持有人選 **I am a Visitor**，再選 **Fill in Manually**。居民和長期準證持有人查看 **I am a Resident**。
 
 當前網頁語言菜單包含**簡體中文**，但頁面說明仍要求**提交資料用英文**。界面翻譯不改變實際填寫語言。
+
+{{< annotated-figure "sg-sgac-foreign-visitor-entry" >}}
 
 ## 三天窗口怎麼計算？ {#submission-window}
 
 **包含抵達當天。** ICA 的例子是6月30日抵達，可從6月28日提交。本站9月14日查看時，頁面可選的抵達日期為14、15、16日。
 
 填寫預計進入新加坡的日期，不是從上一個機場起飛的日期。參見 ICA {{< source-link site="singapore.arrival_date_help" text="抵達日期說明" >}}。不辦理入境的空側過境旅客，以及從陸路檢查站入境的居民等有豁免，請按{{< source-link site="singapore.sgac_guidance" text="官方要求" >}}核對身份。
+
+{{< annotated-figure "sg-sgac-arrival-window" >}}
 
 ## Full Name：名在前，姓在後 {#passport-name}
 
@@ -76,6 +88,8 @@ SGAC 免費，不等於簽證。ICA 提供網頁服務和 MyICA App。網頁首�
 它問的是進入新加坡這一段行程的出發地，不是國籍或常住地。轉機時，核對你從哪裡登上前往新加坡的航段。例如倫敦 → 多哈 → 新加坡，飛往新加坡的航段從多哈開始。這是幫助理解欄位的行程示例，不是 ICA 原文。
 
 不要把這個欄位與抵達日期混淆。路線特殊或下拉菜單沒有匹配項時，使用 ICA {{< source-link site="singapore.contact" text="幫助入口" >}}諮詢，不要隨意編造地點或航班號。
+
+{{< annotated-figure "sg-sgac-update" >}}
 
 ## 提交前後要核對什麼？ {#confirmation}
 

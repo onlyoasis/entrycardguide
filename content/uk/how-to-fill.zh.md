@@ -3,16 +3,35 @@ title: "UK ETA 怎么填：9 组字段逐项中文说明（2026）"
 kicker: "按 9 组文字字段核对，并留意本地检查器不包含的护照和人脸拍摄步骤。"
 description: "UK ETA 怎么填：护照、姓名、出生日期、邮箱、住址、职业、其他国籍、定罪记录和监护人联系方式。"
 date: 2026-07-14
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "uk"
 weight: 20
 keywords: ["UK ETA 怎么填", "英国 ETA 填写", "UK ETA 护照扫描", "UK ETA 人脸照片", "UK ETA 监护人"]
 layout: how-to-fill
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
 guide_title: "英国 ETA 填写：家庭地址及其他字段"
 walkthrough_first: true
+faq:
+  - q: "第一行要填英国酒店吗？"
+    a: "填平常居住的地址。只有询问本次住宿时才填酒店。"
+  - q: "自动填充漏掉第一行怎么办？"
+    a: "查看第二行，把街道和门牌移回第一行。没有门牌时按实际邮寄地址写楼名。"
+  - q: "当地没有邮编能留空吗？"
+    a: "看当前页面是否标为必填。无法继续就咨询 UKVI，不要编造邮编。"
+  - q: "要删掉地址里的标点吗？"
+    a: "官方指南未列出通用标点限制。按框旁提示填写，保持地址准确。"
+  - q: "芯片读不到怎么办？"
+    a: "核对从护照照片读取的资料。应用仍无法继续时可用官方网页，先确认是否已付款。"
 ---
 
 {{< official-link site="uk.eta" >}}
+
+本次查阅 GOV.UK 公开指南。生日和邮箱提示来自 2026 年 10 月 15 日核对的网页脚本。本次未进入地址页。
+
+{{< annotated-figure "uk-eta-chip-read" >}}
+
+{{< annotated-figure "uk-eta-address-check" >}}
 
 ## Home address 和 Address line 1 怎么填？ {#home-address}
 
@@ -29,6 +48,8 @@ walkthrough_first: true
 正式申请还要拍摄护照和人脸照片。App 可能扫描护照芯片；使用 App 且年满 10 岁的申请人还要做人脸扫描。这些图片和扫描步骤不在本地检查器中模拟。
 
 {{< validator country="uk" >}}
+
+{{< annotated-figure "uk-eta-route-choice" >}}
 
 ## 付款前再看一次入口
 

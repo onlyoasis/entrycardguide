@@ -4,7 +4,7 @@ description: "誰在營運 entrycardguide，為什麼有這個網站，我們怎
 date: 2026-04-25
 url: "/zh-hant/about/"
 layout: about
-lastmod: 2026-12-13
+lastmod: 2026-12-26
 ---
 
 ## 為什麼有這個網站
@@ -83,12 +83,12 @@ lastmod: 2026-12-13
 如果你發現錯誤：
 
 1. 在 [我們的 GitHub](https://github.com/onlyoasis/entrycardguide/issues) 上開一個 issue。
-2. 或發郵件到 `corrections@entrycardguide.com`，告訴我們你看到了什麼。
+2. 或發郵件到 [corrections@entrycardguide.com](mailto:corrections@entrycardguide.com)，告訴我們你看到了什麼。
 
 我們的目標是 48 小時內回覆，一週內修復，安全相關的會更快。
 
-## 誰做的
+## 誰在維護本站 {#editorial-team}
 
-一支小小的旅行者和開發者團隊。我們都至少付過一次中介，才搞清楚原來根本不需要付錢。這個網站是我們讓下一個人不再走同樣冤枉路的方式。
+Max Lee，entrycardguide 維護者與技術編輯，獨立開發者和旅行者。他對照政府表單、公開腳本與官方指南，維護[開源規則庫](https://github.com/onlyoasis/entrycardguide)。他不是律師或政府工作人員，不提供法律意見或簽證代辦服務。
 
-如果你覺得本站有用，並想支持它，等你真正需要合作方的產品時，從我們指南上的連結進去就好；或者把本站轉給正準備花錢找中介填免費表格的人。這就是我們全部的請求。
+我們不提交虛構申請。截圖只展示公開資料、空表或虛構示例。經複核的更正會寫入各國的[公開變更日誌](https://github.com/onlyoasis/entrycardguide/tree/main/data/changelog)。[查看核驗方法](/zh-hant/trust/#path-5)。

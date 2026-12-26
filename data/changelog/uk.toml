@@ -13,3 +13,10 @@ summary = "Date of birth and email follow the ETA form's shared checks"
 summary_zh = "出生日期和邮箱按 ETA 表单的通用校验更新"
 summary_zh_hant = "出生日期和信箱按 ETA 表單的通用校驗更新"
 detail = "Read the ETA web form script. Its date of birth check rejects a future date ('Date of birth must be in the past') and its email check is now the rule ('Enter a real email address'). Page-level rules are sent by the server per session and were not read, so passport and name checks stay as before."
+
+[[entries]]
+date = "2026-12-26"
+summary = "ETA address, passport scan and web application checks"
+summary_zh = "核对 ETA 地址、护照扫描和网页申请说明"
+summary_zh_hant = "核對 ETA 地址、護照掃描和網頁申請說明"
+detail = "We checked the public GOV.UK guides. The birth-date and email messages below come from the web script reviewed on 15 October 2026. We did not reach the address screen."

@@ -83,12 +83,12 @@ We will get things wrong. Government forms change. New scam sites appear. Old on
 If you spot something incorrect:
 
 1. Open an issue on [our GitHub](https://github.com/onlyoasis/entrycardguide/issues).
-2. Or email `corrections@entrycardguide.com` with what you found.
+2. Or email [corrections@entrycardguide.com](mailto:corrections@entrycardguide.com) with what you found.
 
 We aim to respond within 48 hours and ship a fix within a week, faster if it's safety-critical.
 
-## Who built this
+## Who maintains this site {#editorial-team}
 
-A small team of travelers and developers. We have all paid a middleman at least once before figuring out we did not have to. This site is our way of saving the next person from the same mistake.
+Max Lee is the Maintainer & Technical Editor, entrycardguide. An independent developer and traveller, Max checks government forms, public scripts and guidance against the [open rule library](https://github.com/onlyoasis/entrycardguide). He is neither a lawyer nor a government official. He offers no legal advice or visa agency services.
 
-If you find this useful and want to support it, use the partner link on one of our guides when you actually need that product. Or send this site to someone who is about to pay a middleman for a free form. That is the entire ask.
+We never submit fictitious applications. Screenshots show public material, empty fields or fictional examples. We publish verified corrections in the [country change logs](https://github.com/onlyoasis/entrycardguide/tree/main/data/changelog). [See how we check a field](/trust/#path-5).

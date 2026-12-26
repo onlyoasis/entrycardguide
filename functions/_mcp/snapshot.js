@@ -44254,6 +44254,13 @@ export default {
         "summary_zh": "本地检查器按在线 SG Arrival Card 字段规则更新",
         "summary_zh_hant": "本地檢查器按線上 SG Arrival Card 欄位規則更新",
         "detail": "Read the SG Arrival Card scripts. Dates DD/MM/YYYY; arrival today to 2 days ahead (Singapore time); full name max 66, starting with a letter; passport number up to 20; flight number digits only after the airline is picked; email max 100 with the form's pattern. The form splits the address into accommodation type, hotel, postal code, block and street, so the single address box here no longer carries a 200-character limit."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "ICA visitor route, flight number and update restrictions",
+        "summary_zh": "核对 ICA 访客入口、航班号与修改限制",
+        "summary_zh_hant": "核對 ICA 訪客入口、航班號與修改限制",
+        "detail": "We checked ICA’s public entry screen, guidance and English message file. The personal details screen did not load in this check."
       }
     ],
     "vietnam": [
@@ -44406,6 +44413,13 @@ export default {
         "summary_zh": "新增 Air Suvidha 2.0 指南：入境印度要填两张免费表",
         "summary_zh_hant": "新增 Air Suvidha 2.0 指南：入境印度要填兩張免費表",
         "detail": "New page /india/air-suvidha/ from the official portal, its FAQ and instructions read 2026-11-18: all international arrivals, Indian nationals and airline crew included, up to 72 hours before arrival, free, editable until arrival. Includes a side-by-side table with the e-Arrival Card and a local checker built from the form's own limits."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "ISD codes, arrival window and document checklist",
+        "summary_zh": "核对国际区号、申报窗口与材料清单",
+        "summary_zh_hant": "核對國際區號、申報窗口與材料清單",
+        "detail": "The government portal and embassy checklist were reviewed. Field messages below are from October and November 2026 script checks."
       }
     ],
     "korea": [
@@ -44500,6 +44514,13 @@ export default {
         "summary_zh": "出生日期和邮箱按 ETA 表单的通用校验更新",
         "summary_zh_hant": "出生日期和信箱按 ETA 表單的通用校驗更新",
         "detail": "Read the ETA web form script. Its date of birth check rejects a future date ('Date of birth must be in the past') and its email check is now the rule ('Enter a real email address'). Page-level rules are sent by the server per session and were not read, so passport and name checks stay as before."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "ETA address, passport scan and web application checks",
+        "summary_zh": "核对 ETA 地址、护照扫描和网页申请说明",
+        "summary_zh_hant": "核對 ETA 地址、護照掃描和網頁申請說明",
+        "detail": "We checked the public GOV.UK guides. The birth-date and email messages below come from the web script reviewed on 15 October 2026. We did not reach the address screen."
       }
     ],
     "canada": [

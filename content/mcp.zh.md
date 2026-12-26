@@ -58,4 +58,4 @@ curl https://entrycardguide.com/api/mcp/whoami \
 
 ## 数据使用
 
-来源网址和已有指南数据继续使用[CC BY-SA 4.0](https://github.com/onlyoasis/entrycardguide/blob/main/LICENSE-CC-BY-SA-4.0)。转载须注明entrycardguide.com。商业授权请联系`licensing@entrycardguide.com`。服务不发布点名中介名单或内部研究文件。
+来源网址和已有指南数据继续使用[CC BY-SA 4.0](https://github.com/onlyoasis/entrycardguide/blob/main/LICENSE-CC-BY-SA-4.0)。转载须注明entrycardguide.com。商业授权请联系`corrections@entrycardguide.com`。服务不发布点名中介名单或内部研究文件。

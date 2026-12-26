@@ -111,3 +111,55 @@ copy_zh = "使用能登录的邮箱并核对拼写（最多 100 个字符），�
 copy_zh_hant = "使用能登入的信箱並核對拼寫（最多 100 個字符），保存 SGAC 確認資訊及 D/E 編號。"
 
 # Removed unverified verbatim government errors; use the official help links in the guide.
+
+[[errors]]
+code = "Please enter a valid name."
+why_en = "This is the opening sentence of the name warning. Start with a letter and check the 66-character limit. Follow the passport name prompt."
+why_zh = "这是姓名提示的首句。用字母开头，检查是否超过 66 个字符，按护照姓名提示填写。"
+why_zh_hant = "這是姓名提示的首句。用字母開頭，檢查是否超過 66 個字符，按護照姓名提示填寫。"
+
+[[errors]]
+code = "Please enter only numeric digits"
+why_en = "In the separate flight number box use 32 after choosing SQ. This is a shared numeric check."
+why_zh = "这是通用数字提示。航司选 SQ 后，独立航班号框只填 32。"
+why_zh_hant = "這是通用數字提示。航司選 SQ 後，獨立航班號框只填 32。"
+
+[[errors]]
+code = "One or more travellers have invalid Date of Arrival window periods."
+why_en = "Check each arrival date. Count the day you arrive as day three of the window."
+why_zh = "逐人核对抵达日期，三天窗口含抵达日。"
+why_zh_hant = "逐人核對抵達日期，三天窗口含抵達日。"
+
+[[errors]]
+code = "Please check your junk or spam folder if you cannot find the email."
+why_en = "Look for the DE number in the acknowledgement. It identifies the submission when you update it."
+why_zh = "从确认邮件中找 DE 编号，修改申报时用它识别记录。"
+why_zh_hant = "從確認郵件中找 DE 編號，修改申報時用它識別記錄。"
+
+[[errors]]
+code = "Update SGAC locks my details"
+symptom = true
+why_en = "Foreign visitors need a new submission to change arrival date, full name, passport number, passport expiry, birth date or nationality."
+why_zh = "外国访客若需改抵达日、全名、护照号、护照有效期、生日或国籍，须重新申报。"
+why_zh_hant = "外國訪客若需改抵達日、全名、護照號、護照有效期、生日或國籍，須重新申報。"
+
+[figures.sg-sgac-foreign-visitor-entry]
+source = "https://eservices.ica.gov.sg/arrivalcard/sgac"
+captured = "2026-12-26"
+caption_en = "ICA entry screen with the manual option under I am a Visitor."
+caption_zh = "ICA 入口页的 I am a Visitor 下提供手动填写选项。"
+caption_zh_hant = "ICA 入口頁的 I am a Visitor 下提供手動填寫選項。"
+
+[figures.sg-sgac-arrival-window]
+source = "https://www.ica.gov.sg/information-and-e-services/entry-and-departure/entering-singapore/sg-arrival-card-with-electronic-health-declaration"
+captured = "2026-12-26"
+caption_en = "ICA guidance gives 28 June as the first submission date for a 30 June arrival."
+caption_zh = "ICA 指南举例，6 月 30 日抵达可从 28 日开始申报。"
+caption_zh_hant = "ICA 指南舉例，6 月 30 日抵達可從 28 日開始申報。"
+
+[figures.sg-sgac-update]
+source = "https://eservices.ica.gov.sg/arrivalcard/sgac"
+captured = "2026-12-26"
+caption_en = "ICA home screen showing separate Visitor and Resident update options."
+caption_zh = "ICA 首页的修改入口分访客和居民两类。"
+caption_zh_hant = "ICA 首頁的修改入口分訪客和居民兩類。"

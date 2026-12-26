@@ -56,3 +56,9 @@ hugo server --gc --disableFastRender
 ```
 
 The local site should match the deployed site except for the deploy commit shown in the footer. If you find a stale fact, a broken official URL, or a scam warning that no longer resolves, open an [issue](https://github.com/onlyoasis/entrycardguide/issues) or a pull request with the exact artifact that failed.
+
+## Path 5: Check screenshots and reader corrections {#path-5}
+
+Follow the domain in a caption and compare the field label and capture date. Green outlines are editorial annotations. Captions distinguish guidance, entry screens and form controls. We stop at sign-in, identity checks or human verification. We use empty fields or fictional examples and never submit test applications or publish personal data.
+
+The byline dates the review described there. Quoted messages come from the interface, public scripts or official manuals. A symptom is our summary. Send the URL, date and redacted wording by [email](mailto:corrections@entrycardguide.com) or [GitHub Issues](https://github.com/onlyoasis/entrycardguide/issues). Leave out passports, QR codes and application numbers. We verify reports against official material and update the guide and [country change log](https://github.com/onlyoasis/entrycardguide/tree/main/data/changelog) without naming the reader.

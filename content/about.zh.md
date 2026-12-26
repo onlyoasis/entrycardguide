@@ -83,12 +83,12 @@ layout: about
 如果你发现错误：
 
 1. 在 [我们的 GitHub](https://github.com/onlyoasis/entrycardguide/issues) 上开一个 issue。
-2. 或发邮件到 `corrections@entrycardguide.com`，告诉我们你看到了什么。
+2. 或发邮件到 [corrections@entrycardguide.com](mailto:corrections@entrycardguide.com)，告诉我们你看到了什么。
 
 我们的目标是 48 小时内回复，一周内修复，安全相关的会更快。
 
-## 谁做的
+## 谁在维护本站 {#editorial-team}
 
-一支小小的旅行者和开发者团队。我们都至少付过一次中介，才搞清楚原来根本不需要付钱。这个站点是我们让下一个人不再走同样冤枉路的方式。
+Max Lee，entrycardguide 维护者与技术编辑，独立开发者和旅行者。他对照政府表单、公开脚本与官方指南，维护[开源规则库](https://github.com/onlyoasis/entrycardguide)。他不是律师或政府工作人员，不提供法律意见或签证代办服务。
 
-如果你觉得本站有用，并想支持它，等你真正需要合作方的产品时，从我们指南上的链接进去就好；或者把本站转给正准备花钱找中介填免费表格的人。这就是我们全部的请求。
+我们不提交虚构申请。截图只展示公开资料、空表或虚构示例。经复核的更正会写入各国的[公开变更日志](https://github.com/onlyoasis/entrycardguide/tree/main/data/changelog)。[查看核验方法](/zh/trust/#path-5)。

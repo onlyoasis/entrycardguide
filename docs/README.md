@@ -91,7 +91,7 @@ content/thailand/
 
 数据选 CC BY-SA 4.0 是有目的的：假站名单和字段规则可以被自由引用，但转用的人必须署名并保持同样开放。中介想把这份数据吞进自己的付费页面而不说出处，这条许可证不允许。
 
-需要在闭源或专有产品里使用这些数据，无法接受 share-alike 的传染性？另有商业授权，联系 `licensing@entrycardguide.com`。
+需要在闭源或专有产品里使用这些数据，无法接受 share-alike 的传染性？另有商业授权，联系 `corrections@entrycardguide.com`。
 
 ---
 

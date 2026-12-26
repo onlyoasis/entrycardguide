@@ -20,3 +20,10 @@ summary = "Air Suvidha 2.0 guide added: India now has two free forms"
 summary_zh = "新增 Air Suvidha 2.0 指南：入境印度要填两张免费表"
 summary_zh_hant = "新增 Air Suvidha 2.0 指南：入境印度要填兩張免費表"
 detail = "New page /india/air-suvidha/ from the official portal, its FAQ and instructions read 2026-11-18: all international arrivals, Indian nationals and airline crew included, up to 72 hours before arrival, free, editable until arrival. Includes a side-by-side table with the e-Arrival Card and a local checker built from the form's own limits."
+
+[[entries]]
+date = "2026-12-26"
+summary = "ISD codes, arrival window and document checklist"
+summary_zh = "核对国际区号、申报窗口与材料清单"
+summary_zh_hant = "核對國際區號、申報窗口與材料清單"
+detail = "The government portal and embassy checklist were reviewed. Field messages below are from October and November 2026 script checks."

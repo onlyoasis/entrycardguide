@@ -92,6 +92,7 @@
     {{- partial "share-buttons.html" . -}}
   </div>
 </article>
+{{ if .Params.verification_method }}{{ partial "editorial-byline.html" . }}{{ end }}
 
 {{- if .Params.walkthrough_first }}
 <section class="prose prose-lg max-w-none pb-xl">{{ .Content }}</section>
@@ -200,7 +201,7 @@
   <div class="grid grid-cols-1 md:grid-cols-2 border border-rule bg-paper overflow-hidden">
     {{- range $i, $e := . }}
     <div class="p-5 grid grid-cols-1 gap-2 content-start {{ if eq (mod $i 2) 0 }}md:border-r border-rule{{ end }} {{ if lt (add $i 1) (len $errors) }}border-b border-rule{{ end }}">
-      <code class="font-mono text-scam font-medium" style="font-size: 13px;">"{{ $e.code }}"</code>
+      <code class="font-mono text-scam font-medium" style="font-size: 13px;">{{ if $e.symptom }}{{ i18n "editor_symptom" }} · {{ $e.code }}{{ else }}"{{ $e.code }}"{{ end }}</code>
       <p class="m-0" style="font-size: 15px; line-height: 1.5;">{{ index $e (printf "why_%s" $suffix) }}</p>
     </div>
     {{- end }}
@@ -330,6 +331,14 @@
 </section>
 {{- end }}
 
+{{ if .Params.verification_method }}
+<section class="border-t border-rule py-5">
+  <h2 class="text-small">{{ i18n "editor_updates" }}</h2>
+  {{ range first 2 (sort (index hugo.Data.changelog $country).entries "date" "desc") }}
+    <p class="text-small"><time>{{ .date }}</time> · {{ if eq $suffix "en" }}{{ .summary }}{{ else }}{{ index . (printf "summary_%s" $suffix) }}{{ end }}</p>
+  {{ end }}
+</section>
+{{ end }}
 {{- partial "related-guides.html" . -}}
 {{- partial "share-source.html" . -}}
 

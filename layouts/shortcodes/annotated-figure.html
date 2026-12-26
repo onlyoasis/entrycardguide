@@ -1,0 +1,13 @@
+{{- $slug := .Get 0 -}}
+{{- $country := .Page.Section -}}
+{{- $fig := index (index hugo.Data.fields $country).figures $slug -}}
+{{- $path := printf "/images/how-to-fill/%s/%s.webp" $country $slug -}}
+{{- $img := images.Config (printf "static%s" $path) -}}
+{{- $caption := index $fig (printf "caption_%s" (replace site.Language.Lang "-" "_")) -}}
+{{- if not $caption }}{{ errorf "Missing caption for %s" $path }}{{ end -}}
+<figure class="my-6 border border-rule bg-paper">
+  <a href="{{ $path }}"><img src="{{ $path }}" class="w-full h-auto m-0" width="{{ $img.Width }}" height="{{ $img.Height }}" alt="{{ $caption }}" loading="lazy" decoding="async"></a>
+  <figcaption class="p-3 text-small">{{ $caption }}
+    <a href="{{ $fig.source }}">{{ (urls.Parse $fig.source).Hostname }}</a> · {{ i18n "editor_capture" }} {{ $fig.captured }}
+  </figcaption>
+</figure>

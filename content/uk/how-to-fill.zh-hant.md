@@ -7,12 +7,31 @@ country: "uk"
 weight: 20
 keywords: ["UK ETA 怎麼填", "英國 ETA 填寫", "UK ETA 護照掃描", "UK ETA 人臉照片", "UK ETA 監護人"]
 layout: how-to-fill
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
 guide_title: "英國 ETA 填寫：家庭地址及其他欄位"
 walkthrough_first: true
-lastmod: 2026-12-21
+faq:
+  - q: "第一行要填英國酒店嗎？"
+    a: "填平常居住的地址。只有詢問本次住宿時才填酒店。"
+  - q: "自動填充漏掉第一行怎麼辦？"
+    a: "查看第二行，把街道和門牌移回第一行。沒有門牌時按實際郵寄地址寫樓名。"
+  - q: "當地沒有郵編能留空嗎？"
+    a: "看當前頁面是否標為必填。無法繼續就諮詢 UKVI，不要編造郵編。"
+  - q: "要刪掉地址裡的標點嗎？"
+    a: "官方指南未列出通用標點限制。按框旁提示填寫，保持地址準確。"
+  - q: "晶片讀不到怎麼辦？"
+    a: "核對從護照照片讀取的資料。應用仍無法繼續時可用官方網頁，先確認是否已付款。"
+lastmod: 2026-12-26
 ---
 
 {{< official-link site="uk.eta" >}}
+
+本次查閱 GOV.UK 公開指南。生日和信箱提示來自 2026 年 10 月 15 日核對的網頁腳本。本次未進入地址頁。
+
+{{< annotated-figure "uk-eta-chip-read" >}}
+
+{{< annotated-figure "uk-eta-address-check" >}}
 
 ## Home address 和 Address line 1 怎麼填？ {#home-address}
 
@@ -29,6 +48,8 @@ lastmod: 2026-12-21
 正式申請還要拍攝護照和人臉照片。App 可能掃描護照晶片；使用 App 且年滿 10 歲的申請人還要做人臉掃描。這些圖片和掃描步驟不在本地檢查器中模擬。
 
 {{< validator country="uk" >}}
+
+{{< annotated-figure "uk-eta-route-choice" >}}
 
 ## 付款前再看一次入口
 

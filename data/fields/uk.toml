@@ -134,3 +134,43 @@ mistake_why_zh_hant = "未滿 18 歲的申請人漏填了監護責任人聯繫�
 copy_en = "Complete this only for an applicant under 18. The applicant also needs a face photo; an app applicant aged 10 or over needs a face scan."
 copy_zh = "仅未满 18 岁的申请人填写。申请人还需要人脸照片；使用 App 且年满 10 岁时还要做人脸扫描。"
 copy_zh_hant = "僅未滿 18 歲的申請人填寫。申請人還需要人臉照片；使用 App 且年滿 10 歲時還要做人臉掃描。"
+
+[[errors]]
+code = "Date of birth must be in the past"
+why_en = "The web script checks for future dates. Read the boxes as day, month, year and check the year first."
+why_zh = "网页脚本会检查未来日期。按日、月、年读三个框，先核对年份。"
+why_zh_hant = "網頁腳本會檢查未來日期。按日、月、年讀三個框，先核對年份。"
+
+[[errors]]
+code = "Enter a real email address"
+why_en = "Recheck the domain after @ and remove any trailing space or pasted comma."
+why_zh = "检查 @ 后的域名，删除末尾空格或误粘贴的逗号。"
+why_zh_hant = "檢查 @ 後的域名，刪除末尾空格或誤貼上的逗號。"
+
+[[errors]]
+code = "Address line 1 appears empty"
+symptom = true
+why_en = "Check autofill and line 2. The exact address prompt has not been independently reproduced."
+why_zh = "检查自动填充及第二行。我们没有独立复现地址页提示原文。"
+why_zh_hant = "檢查自動填充及第二行。我們沒有獨立復現地址頁提示原文。"
+
+[figures.uk-eta-route-choice]
+source = "https://www.gov.uk/eta/apply"
+captured = "2026-12-26"
+caption_en = "GOV.UK application guide showing the online alternative and the two photos to prepare."
+caption_zh = "GOV.UK 申请指南列出网页入口和需准备的两张照片。"
+caption_zh_hant = "GOV.UK 申請指南列出網頁入口和需準備的兩張照片。"
+
+[figures.uk-eta-address-check]
+source = "https://www.gov.uk/guidance/using-the-uk-eta-app"
+captured = "2026-12-26"
+caption_en = "Home Office app guide listing the address question. It does not show the address fields."
+caption_zh = "英国内政部应用指南列出地址问题，未展示地址输入框。"
+caption_zh_hant = "英國內政部應用指南列出地址問題，未展示地址輸入框。"
+
+[figures.uk-eta-chip-read]
+source = "https://www.gov.uk/guidance/using-the-uk-eta-app"
+captured = "2026-12-26"
+caption_en = "Home Office guidance on reading passport details from the photo when the chip cannot be scanned."
+caption_zh = "英国内政部指南说明芯片无法扫描时会从照片读取资料。"
+caption_zh_hant = "英國內政部指南說明晶片無法掃描時會從照片讀取資料。"

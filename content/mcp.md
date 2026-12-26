@@ -58,4 +58,4 @@ curl https://entrycardguide.com/api/mcp/whoami \
 
 ## Data use
 
-Source URLs and existing guide data remain under [CC BY-SA 4.0](https://github.com/onlyoasis/entrycardguide/blob/main/LICENSE-CC-BY-SA-4.0). Credit entrycardguide.com when republishing. Commercial licensing questions: `licensing@entrycardguide.com`. The service does not publish named intermediary lists or private research files.
+Source URLs and existing guide data remain under [CC BY-SA 4.0](https://github.com/onlyoasis/entrycardguide/blob/main/LICENSE-CC-BY-SA-4.0). Credit entrycardguide.com when republishing. Commercial licensing questions: `corrections@entrycardguide.com`. The service does not publish named intermediary lists or private research files.

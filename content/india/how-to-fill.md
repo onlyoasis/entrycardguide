@@ -3,14 +3,33 @@ title: "How to Fill the India e-Arrival Card: All 15 Fields (2026)"
 kicker: "Five sections and 15 fields, from the passport name to the truth declaration."
 description: "How to fill the India e-Arrival Card: all 15 identity, travel, address, contact, and declaration fields explained in form order."
 date: 2026-07-14
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "india"
 weight: 20
 keywords: ["how to fill India e-Arrival Card", "India arrival card fields", "India e-Arrival Card official", "India arrival form", "India e-Arrival Card flight number"]
 layout: how-to-fill
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "What is the ISD code on the India e-Arrival Card?"
+    a: "It is the calling code for your number. Enter 1 for the US or Canada, 44 for the UK, 65 for Singapore, 86 for China or 91 for India, without a plus sign."
+  - q: "Why is my mobile number rejected?"
+    a: "Use the separate ISD box. Type 5 to 15 digits in the number box without spaces. The emergency contact has a separate code too."
+  - q: "Where do I enter a flight or OCI number?"
+    a: "The web form we checked had neither box. Keep both details ready for channels that ask. Do not use the passport box for them."
+  - q: "Why is my arrival date unavailable?"
+    a: "Use the local arrival date in India. The calendar window can vary. Follow the portal’s 72-hour submission window even if more dates appear."
+  - q: "Which district do I select?"
+    a: "Choose the State or Union Territory first, then the district of the first stay. Ask the host if the city and district names differ."
+  - q: "Does this replace Air Suvidha?"
+    a: "No. The arrival card records immigration information. Air Suvidha is a separate health declaration."
 ---
 
 {{< official-link site="india.earrival" >}}
+
+The government portal and embassy checklist were reviewed. Field messages below are from October and November 2026 script checks.
+
+**Quick answers** · For a US number, enter `1` and `4155550100` separately. Prepare flight and visa details even if no box appears. Check the separate [Air Suvidha declaration](/india/air-suvidha/).
 
 The e-Arrival Card is free. Foreign travellers, including OCI cardholders, submit it within 72 hours before arrival. Use the passport and visa, e-Visa, or OCI record that apply to this trip.
 
@@ -18,12 +37,16 @@ The checker reads the 15 rules in `data/rules/india.json`. It runs in your brows
 
 {{< validator country="india" >}}
 
+{{< annotated-figure "india-earrival-window" >}}
+
 ## Section 1: Identity
 
 1. **Full name as in passport:** copy the complete Latin-script name from the passport used for entry. Keep every middle given name.
 2. **Nationality or region:** select the nationality or region printed on that passport, not a transit country or place of residence.
 3. **Passport number:** copy only the number from the photo page. Remove spaces and machine-readable-zone `<` filler marks.
 4. **Visa, e-Visa, or OCI number:** use the travel permission for this trip. The crawlable official web page did not display this field on July 14, 2026, but Indian government mission guidance tells travellers to have visa or OCI details ready. The field may appear by route, channel, or prefilled record.
+
+{{< annotated-figure "india-earrival-checklist" >}}
 
 ## Section 2: Visit
 
@@ -47,6 +70,8 @@ The checker reads the 15 rules in `data/rules/india.json`. It runs in your brows
 ## Section 5: Declaration
 
 15. **Truth and accuracy declaration:** review every answer before confirming. The official warning says false information may lead to denial of entry or legal consequences.
+
+{{< annotated-figure "india-earrival-health" >}}
 
 ## After submission
 
