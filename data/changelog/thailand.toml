@@ -34,3 +34,10 @@ summary = "Name, passport, date, flight, email and health fields corrected again
 summary_zh = "对照在线 TDAC 更正姓名、护照、日期、航班、邮箱和健康声明说明"
 summary_zh_hant = "對照線上 TDAC 更正姓名、護照、日期、航班、信箱和健康聲明說明"
 detail = "First and family name take up to 60 characters, letters and spaces only, with a separate optional Middle Name; a hyphenated surname goes in with a space, and no surname is typed as -. Passport number is letters and digits up to 20. Date of birth is three boxes, year, month, day. Flight No./Vehicle No. accepts spaces, up to 20. The email is asked once after the preview, max 50. Health questions beyond the two-week country list appear only when the system flags the trip. Error messages are now the form's own: This field is required. and Invalid format."
+
+[[entries]]
+date = "2026-12-26"
+summary = "TDAC manual 1.21, dropdown search and update steps"
+summary_zh = "核对 TDAC 手册 1.21、下拉搜索与修改步骤"
+summary_zh_hant = "核對 TDAC 手冊 1.21、下拉搜索與修改步驟"
+detail = "We reviewed the TDAC manual and FAQ. The field checks below come from the October 2026 script, before this manual update."

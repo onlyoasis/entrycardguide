@@ -3,19 +3,38 @@ title: "How to Fill the Malaysia MDAC: Field Guide (2026)"
 kicker: "Field-by-field walkthrough of the official Immigration Department MDAC with common errors and what they mean. 7 minutes total."
 description: "Field guide to the Malaysia Digital Arrival Card (MDAC): passport, flight, arrival date and address fields, plus the errors that get it rejected. Free."
 date: 2026-04-24
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "malaysia"
 weight: 20
 layout: how-to-fill
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "Why can’t I paste my MDAC address?"
+    a: "The address boxes disabled paste in the checked form. Type the address. The key filter accepted spaces and @ / - ( ) , ' alongside letters and digits."
+  - q: "Why does MDAC ask me to enter my address properly?"
+    a: "Use at least three words on line one. Include the street and building details from your booking. Avoid NA and NIL."
+  - q: "Why is my email address rejected?"
+    a: "Use an inbox you control without a plus tag and type it again in Confirm Email Address."
+  - q: "What goes in Last Port of Embarkation?"
+    a: "Pick the country where you boarded the final leg to Malaysia. The list shows countries, so a Malaysian airport code will not match."
+  - q: "How many digits does Postcode need?"
+    a: "Enter all five digits for the accommodation, including any leading zero."
+  - q: "Where can I find my MDAC PIN?"
+    a: "Check the confirmation email and spam folder. Use Forgot your PIN? on the official portal if needed."
 ---
 
 {{< official-link site="malaysia.mdac" >}}
+
+We checked Malaysian government advisories. The registration page was unavailable. Field checks and messages are from October and November 2026.
 
 This guide walks through the MDAC registration form in the order it presents its fields: Personal Information, then Traveling Information. It has 21 fields, all marked required; only the second address line can stay empty. Pre-check your entries below before you type them into the official site.
 
 {{< validator country="malaysia" >}}
 
 Field rules below come from the live registration form at imigresen-online.imi.gov.my, read 2026-10-15.
+
+{{< annotated-figure "my-mdac-official-portal" >}}
 
 ## Section 1: Personal Information
 
@@ -71,6 +90,8 @@ Both are required.
 
 - **Country / Region Code** is a list shown as `( 86 ) CHINA`, `( 1 ) UNITED STATES`. Pick the country your phone number belongs to.
 - **Mobile No.** takes digits only, up to 12. No `+`, spaces or dashes: `+86 138 1234 5678` goes in as code `86` and number `13812345678`.
+
+{{< annotated-figure "my-mdac-arrival-window" >}}
 
 ## Section 2: Traveling Information
 

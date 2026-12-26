@@ -174,7 +174,36 @@ why_zh = "官方 FAQ 说先检查网络连接。"
 why_zh_hant = "官方 FAQ 說先檢查網路連接。"
 
 [[errors]]
+symptom = true
 code = "No confirmation email"
 why_en = "Check spam and download the card from the confirmation screen. The official FAQ says contact the Immigration Officer at the entry checkpoint. A new submission is allowed; the latest one counts."
 why_zh = "先查垃圾邮件，并从提交成功页下载入境卡。官方 FAQ 说可到入境口岸联系移民官。也可以重新提交，以最新一次为准。"
 why_zh_hant = "先查垃圾郵件，並從提交成功頁下載入境卡。官方 FAQ 說可到入境口岸聯繫移民官。也可以重新提交，以最新一次為準。"
+
+[[errors]]
+code = "Dropdown shows no matches"
+symptom = true
+why_en = "The official manual recommends typing three characters. Choose a result from the list."
+why_zh = "官方手册建议输入三个字符，再从结果中选择。"
+why_zh_hant = "官方手冊建議輸入三個字符，再從結果中選擇。"
+
+[figures.th-tdac-personal-trip]
+source = "https://tdac.immigration.go.th/manual/en/index.html"
+captured = "2026-12-26"
+caption_en = "TDAC manual showing the passport and travel steps. No live form was opened."
+caption_zh = "TDAC 手册列出护照和行程步骤。本次未打开在线表单。"
+caption_zh_hant = "TDAC 手冊列出護照和行程步驟。本次未打開線上表單。"
+
+[figures.th-tdac-dropdown]
+source = "https://tdac.immigration.go.th/manual/en/index.html"
+captured = "2026-12-26"
+caption_en = "TDAC manual note on English input, dropdowns and checking scanned data."
+caption_zh = "TDAC 手册说明英文填写、下拉搜索和扫描后复核。"
+caption_zh_hant = "TDAC 手冊說明英文填寫、下拉搜索和掃描後複核。"
+
+[figures.th-tdac-update-card-entry]
+source = "https://tdac.immigration.go.th/manual/en/index.html"
+captured = "2026-12-26"
+caption_en = "TDAC manual showing Update Arrival Card and the three search details."
+caption_zh = "TDAC 手册展示修改入口及查找申报所需的三项资料。"
+caption_zh_hant = "TDAC 手冊展示修改入口及查找申報所需的三項資料。"

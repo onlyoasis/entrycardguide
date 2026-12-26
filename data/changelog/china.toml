@@ -13,3 +13,10 @@ summary = "China Arrival Card guide prepared and corrected after review"
 summary_zh = "中国入境卡指南完成本地初稿与复核修订"
 summary_zh_hant = "中國入境卡指南完成本地初稿與複核修訂"
 detail = "Local guide for the NIA Arrival Card Filling service. Review corrections distinguish JPEG/PNG passport uploads from supporting-material PDFs, image compression from the size check, and conditional inviter details from accommodation. Eight selected items in four guide groups replace an unverified full-form count. The incompatible pre-check was removed. Full declaration submission and publication have not been verified."
+
+[[entries]]
+date = "2026-12-26"
+summary = "Rechecked NIA upload, invitation and receipt controls"
+summary_zh = "复核移民局上传、邀请方及回执控件"
+summary_zh_hant = "複核移民局上傳、邀請方及回執控件"
+detail = "We checked the NIA entry instructions and public script app.b4c1e332.js against the mobile guide. No document was uploaded."

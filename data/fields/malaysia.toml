@@ -133,6 +133,7 @@ copy_zh_hant = "Address (In Malaysia)：兩行，每行最多 100 字符，只�
 # describe situations rather than quote a message.
 
 [[errors]]
+symptom = true
 code = "Please enter … / Please choose …"
 why_en = "A required box is empty; the message names it, e.g. Please enter Mobile No. Every box on the form is required."
 why_zh = "有必填框没填，提示会写明是哪一项，例如 Please enter Mobile No.。表单上每一项都必填。"
@@ -169,19 +170,48 @@ why_zh = "提交前先拖动表单下方的滑块拼图。"
 why_zh_hant = "提交前先拖動表單下方的滑塊拼圖。"
 
 [[errors]]
+symptom = true
 code = "Arrival date greyed out"
 why_en = "The calendar only offers today and the next two days. Come back when your arrival is inside that window."
 why_zh = "日历只开放今天和之后两天。等抵达日进入这个范围再来填。"
 why_zh_hant = "日曆只開放今天和之後兩天。等抵達日進入這個範圍再來填。"
 
 [[errors]]
+symptom = true
 code = "Site times out / hangs"
 why_en = "MDAC server struggles at peak travel periods. Wait 10–15 minutes, try a different browser or network."
 why_zh = "MDAC 服务器在旅游高峰易卡。等 10–15 分钟，换浏览器或网络试试。"
 why_zh_hant = "MDAC 伺服器在旅遊高峰易卡。等 10–15 分鐘，換瀏覽器或網路試試。"
 
 [[errors]]
+symptom = true
 code = "No confirmation email after 1 hour"
 why_en = "Check spam. The email carries the PIN for Check Registration; Forgot your PIN? sends a new one, once a day. Wrong address typed: ask Immigration at eapp.imi.gov.my/spo."
 why_zh = "先看垃圾箱。邮件里有查询登记要用的 PIN；Forgot your PIN? 可补发新 PIN，每天一次。邮箱填错了，通过 eapp.imi.gov.my/spo 联系移民局。"
 why_zh_hant = "先看垃圾箱。郵件裡有查詢登記要用的 PIN；Forgot your PIN? 可補發新 PIN，每天一次。信箱填錯了，通過 eapp.imi.gov.my/spo 聯繫移民局。"
+
+[[errors]]
+code = "Please key-in alphanumeric only"
+why_en = "This hint appears above Address (In Malaysia). Type the address manually. The keyboard filter also allows spaces and selected punctuation."
+why_zh = "这是马来西亚地址框上方的提示。手动输入地址，按键过滤器也允许空格和部分标点。"
+why_zh_hant = "這是馬來西亞地址框上方的提示。手動輸入地址，按鍵過濾器也允許空格和部分標點。"
+
+[[errors]]
+code = "NA, N/A, NULL, NIL is not allowed for Address (In Malaysia)"
+why_en = "Use the actual first accommodation address, including street details. Placeholder words are blocked."
+why_zh = "填写第一处住宿的实际地址和街道信息，不能用占位词。"
+why_zh_hant = "填寫第一處住宿的實際地址和街道資訊，不能用佔位詞。"
+
+[figures.my-mdac-arrival-window]
+source = "https://www.kln.gov.my/web/can_vancouver/travel_advisory"
+captured = "2026-12-26"
+caption_en = "Malaysian consulate advisory on the three-day window and MDAC portal."
+caption_zh = "马来西亚领事馆公告列出三天申报窗口与 MDAC 入口。"
+caption_zh_hant = "馬來西亞領事館公告列出三天申報窗口與 MDAC 入口。"
+
+[figures.my-mdac-official-portal]
+source = "https://www.kln.gov.my/web/srb_belgrade/post/-13"
+captured = "2026-12-26"
+caption_en = "Malaysian embassy notice showing the official MDAC address and free submission."
+caption_zh = "马来西亚使馆公告列出 MDAC 官方网址和免费申报提示。"
+caption_zh_hant = "馬來西亞使館公告列出 MDAC 官方網址和免費申報提示。"

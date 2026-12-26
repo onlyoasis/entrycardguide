@@ -3,17 +3,37 @@ title: "How to Fill Thailand's Free TDAC Form (2026)"
 kicker: "Field-by-field walkthrough of the official TDAC form with common errors and what they mean. 8 minutes total."
 description: "Field guide to the Thailand Digital Arrival Card (TDAC): passport, flight, arrival date and contact fields, plus the errors that get it rejected. Free."
 date: 2026-04-22
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "thailand"
 weight: 20
 layout: how-to-fill
+form_version_checked: "TDAC 2026.12.00 · Guide 1.21"
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "How do I enter a passport with no family name?"
+    a: "The earlier field hint says to enter a single hyphen in Family Name. Put your only name in First Name."
+  - q: "Why does a hyphenated surname trigger Invalid format.?"
+    a: "For two surname parts use a space, as in SMITH JONES. A single hyphen is the special case for no surname."
+  - q: "Why did my phone number disappear?"
+    a: "Changing Country/Territory of Residence can reset the city and phone fields. Reselect the city and recheck both phone boxes."
+  - q: "Why is the TDAC dropdown empty?"
+    a: "Type three characters in English and select the matching result from the list."
+  - q: "What does 429 OK mean after submission?"
+    a: "The official FAQ recommends refreshing and retrying. First check for a receipt. The word OK alone does not confirm submission."
+  - q: "What should I do after 0 Unknown Error?"
+    a: "Check the internet connection and look for the confirmation email before trying again."
 ---
 
 {{< official-link site="thailand.tdac" >}}
 
+We reviewed the TDAC manual and FAQ. The field checks below come from the October 2026 script, before this manual update.
+
 This guide covers the TDAC fields people get wrong most often. The official form runs in three steps, Personal Information, Trip & Accommodation Information and Health Declaration, then a preview where you enter your email and submit. Field rules below were checked against the live form (version 2026.09.00) and the official user guide on 2026-10-15. Pre-check your entries with the tool below before you type them into the official site.
 
 {{< validator country="thailand" >}}
+
+{{< annotated-figure "th-tdac-personal-trip" >}}
 
 ## Section 1: Passport
 
@@ -102,6 +122,8 @@ It may then tell you to go to the Department of Disease Control counter before t
 
 *Last checked against the official user guide and the live TDAC form: 2026-10-15. If the form has changed when you read this, trust the live site, not this page, and email us so we can update.*
 
+{{< annotated-figure "th-tdac-dropdown" >}}
+
 ## Occupation, residence, purpose and transport
 
 Checked against the field rules in the live TDAC form (version 2026.09.00) on 2026-10-15. The option lists for Purpose of Travel and Mode of Transport load only after the site's human check, so this page does not copy them. The official user guide asks for every detail in English.
@@ -141,6 +163,8 @@ A required dropdown on the Trip & Accommodation page.
 - **Mode of Transport** opens after it, and its list changes with the Mode of Travel you picked. Some choices open a text box for details.
 - **Flight No./Vehicle No.** comes next, max 20 characters.
 
+{{< annotated-figure "th-tdac-update-card-entry" >}}
+
 ## Fixing a mistake after you submit
 
 From the official user guide and FAQ, read 2026-10-15.
@@ -169,6 +193,15 @@ The official FAQ does not single out the phone number. It does say a submission 
 If the QR will not scan (rare, usually a glare issue), the officer can look up your record by passport number. The form is already in their system the moment you hit submit.
 
 ## Common errors and what they mean
+
+| Check | For Invalid format. |
+|---|---|
+| Two-part surname | Replace the hyphen with a space |
+| Accents | Follow the passport MRZ spelling |
+| Passport number | Remove spaces |
+| Phone | Use digits in both boxes |
+| Email | Remove surrounding spaces |
+| Arrival | Check the available calendar dates |
 
 The TDAC shows the same few messages under every box. These are the ones in the live form's code, plus two connection errors the official FAQ names.
 

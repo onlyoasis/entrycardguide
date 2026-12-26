@@ -7,16 +7,35 @@ country: "malaysia"
 weight: 20
 keywords: ["MDAC 怎麼填", "馬來西亞入境卡欄位", "MDAC 欄位填寫", "馬來西亞移民局表單幫助"]
 layout: how-to-fill
-lastmod: 2026-12-21
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "為什麼不能貼上地址？"
+    a: "此前核對的地址框禁用貼上。手動輸入，除字母和數字外，按鍵過濾器還允許空格和 @ / - ( ) , '。"
+  - q: "為什麼提示地址填寫不正確？"
+    a: "第一行至少三個詞，按訂單填街道和樓號。不要用 NA 或 NIL。"
+  - q: "為什麼信箱被拒？"
+    a: "使用自己能收信且不帶加號標籤的信箱，在確認欄重輸一遍。"
+  - q: "最後登乘地填哪裡？"
+    a: "選前往馬來西亞最後一程的出發國家。該列表按國家列出，搜馬來西亞機場代碼找不到。"
+  - q: "郵編要幾位？"
+    a: "填住宿地點的完整五位郵編，保留開頭的零。"
+  - q: "在哪裡找 PIN？"
+    a: "查看確認郵件及垃圾郵件，必要時使用官方門戶的 Forgot your PIN?。"
+lastmod: 2026-12-26
 ---
 
 {{< official-link site="malaysia.mdac" >}}
+
+本次核對馬來西亞官方公告，登記入口未能打開。欄位與提示來自 2026 年 10 月和 11 月的核對記錄。
 
 本指南按官方 MDAC 登記表的實際順序講解：先個人資訊（Personal Information），再行程資訊（Traveling Information）。表單共 21 個欄位，全部標為必填，只有地址第二行可以空著。填到官方網站之前，先在下面預校驗。
 
 {{< validator country="malaysia" >}}
 
 以下欄位規則來自 imigresen-online.imi.gov.my 上的線上登記表，2026-10-15 讀取。
+
+{{< annotated-figure "my-mdac-official-portal" >}}
 
 ## 第 1 部分：個人資訊（Personal Information）
 
@@ -72,6 +91,8 @@ lastmod: 2026-12-21
 
 - **Country / Region Code** 是下拉列表，顯示為 `( 86 ) CHINA`、`( 1 ) UNITED STATES`。選你手機號所屬的國家。
 - **Mobile No.** 只能填數字，最多 12 位，不加 `+`、空格和短橫：`+86 138 1234 5678` 就是區號選 `86`，號碼填 `13812345678`。
+
+{{< annotated-figure "my-mdac-arrival-window" >}}
 
 ## 第 2 部分：行程資訊（Traveling Information）
 

@@ -3,20 +3,39 @@ title: "马来西亚 MDAC 怎么填 2026：官方免费入口和易错字段"
 kicker: "马来西亚官方移民局 MDAC 表单字段逐项讲解，常见错误及含义。约 7 分钟看完。"
 description: "马来西亚 MDAC 怎么填：按官方表单顺序讲解护照、行程、住宿和邮箱字段，附常见错误和免费官网入口。"
 date: 2026-04-24
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "malaysia"
 weight: 20
 keywords: ["MDAC 怎么填", "马来西亚入境卡字段", "MDAC 字段填写", "马来西亚移民局表单帮助"]
 layout: how-to-fill
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "为什么不能粘贴地址？"
+    a: "此前核对的地址框禁用粘贴。手动输入，除字母和数字外，按键过滤器还允许空格和 @ / - ( ) , '。"
+  - q: "为什么提示地址填写不正确？"
+    a: "第一行至少三个词，按订单填街道和楼号。不要用 NA 或 NIL。"
+  - q: "为什么邮箱被拒？"
+    a: "使用自己能收信且不带加号标签的邮箱，在确认栏重输一遍。"
+  - q: "最后登乘地填哪里？"
+    a: "选前往马来西亚最后一程的出发国家。该列表按国家列出，搜马来西亚机场代码找不到。"
+  - q: "邮编要几位？"
+    a: "填住宿地点的完整五位邮编，保留开头的零。"
+  - q: "在哪里找 PIN？"
+    a: "查看确认邮件及垃圾邮件，必要时使用官方门户的 Forgot your PIN?。"
 ---
 
 {{< official-link site="malaysia.mdac" >}}
+
+本次核对马来西亚官方公告，登记入口未能打开。字段与提示来自 2026 年 10 月和 11 月的核对记录。
 
 本指南按官方 MDAC 登记表的实际顺序讲解：先个人信息（Personal Information），再行程信息（Traveling Information）。表单共 21 个字段，全部标为必填，只有地址第二行可以空着。填到官方站点之前，先在下面预校验。
 
 {{< validator country="malaysia" >}}
 
 以下字段规则来自 imigresen-online.imi.gov.my 上的在线登记表，2026-10-15 读取。
+
+{{< annotated-figure "my-mdac-official-portal" >}}
 
 ## 第 1 部分：个人信息（Personal Information）
 
@@ -72,6 +91,8 @@ layout: how-to-fill
 
 - **Country / Region Code** 是下拉列表，显示为 `( 86 ) CHINA`、`( 1 ) UNITED STATES`。选你手机号所属的国家。
 - **Mobile No.** 只能填数字，最多 12 位，不加 `+`、空格和短横：`+86 138 1234 5678` 就是区号选 `86`，号码填 `13812345678`。
+
+{{< annotated-figure "my-mdac-arrival-window" >}}
 
 ## 第 2 部分：行程信息（Traveling Information）
 

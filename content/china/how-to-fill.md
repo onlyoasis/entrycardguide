@@ -1,9 +1,12 @@
 ---
+layout: how-to-fill
+verification_method: script_and_manual_review
+checked_on: "2026-12-26"
 title: "How to Fill the China Arrival Card (2026): Upload, Dates and Entity Contact"
 kicker: "Passport image uploads, date fields, the address in China and conditional inviter details in the ordinary filing flow."
 description: "China Arrival Card filling guide: JPEG/PNG passport uploads, date format, address limits, when Entity Contact Information is required, and saving the receipt."
 date: 2026-09-05
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "china"
 weight: 20
 keywords: ["how to fill china arrival card", "china arrival card date format", "china arrival card entity contact information", "china arrival card step by step", "china arrival card when to fill"]
@@ -20,10 +23,15 @@ faq:
     a: "The personal Contact Number input keeps + and digits and has a 30-character limit. The inviter's contact input is different: digits only, up to 12 characters. Check the value after pasting."
   - q: "Can I upload a PDF of my passport?"
     a: "No. The passport upload accepts JPEG or PNG. The image is compressed before a 102400-byte size check. PDF is accepted by a separate supporting-material upload, not the passport upload. Being below the size limit does not guarantee acceptance."
-layout: how-to-fill
+  - q: "How do I save the China arrival card QR code?"
+    a: "Choose Download to Local before leaving the receipt page. Send to Email is another option. Keep an offline copy. We could not confirm that a kiosk can reprint a lost receipt."
+  - q: "What if the passport image is still too large?"
+    a: "Reduce the pixel dimensions locally and check that every character is readable. Upload a JPEG or PNG. The limit applies after the site compresses it."
 ---
 
 {{< official-link site="china.arrivalcard" >}}
+
+We checked the NIA entry instructions and public script app.b4c1e332.js against the mobile guide. No document was uploaded.
 
 This guide selects eight items for the ordinary filing flow. It does not count every question or cover every conditional branch. The screen and its public script were checked on 2026-09-05; no personal information was submitted. Use the official form for validation.
 
@@ -45,6 +53,10 @@ The system converts and compresses the image, then checks whether the result exc
 
 A separate **supporting-material upload** accepts JPEG, PNG and PDF. Its PDF path checks the original file against 102400 bytes. That does not enable PDFs in the passport control.
 
+{{< annotated-figure "china-nia-step1-passport-upload" >}}
+
+If the compressed file is still too large, use the [local passport photo tool](/china/photo/) to reduce the dimensions. Keep all four corners and legible text.
+
 ### 2. Basic Information Filling
 
 Review the details read from the document image, including date of birth and passport number. Compare them with the document you will use for the trip. The system warns that these details came from photographing the document and should be changed with care.
@@ -56,6 +68,8 @@ Complete the personal questions that appear for your situation. The ordinary com
 The contact input keeps `+` and digits, up to 30 characters. Spaces, brackets and hyphens are removed during input. After pasting, check the visible value. Do not apply this rule to the inviter's contact field, which has a separate digits-only limit.
 
 ### 4. Travel Information Filling
+
+**Select Date of Entry and City of Entry before opening the dependent lists.**
 
 Enter your arrival details, destination and address in China. Departure questions and other follow-up questions depend on the choices shown. Set the entry date and city before the fields that depend on them. The form displays prompts if a required earlier selection is missing.
 
@@ -83,6 +97,8 @@ When you answer yes, the invitation group appears:
 - For an **individual inviter**, choose that type and enter the person's name. The name is required for this type; its input has a **32-byte** limit.
 - Enter that entity's or person's **contact number**. This is required within the invitation group. The input removes non-digits and allows up to **12 characters**. Use the contact supplied by your inviter and check it after pasting.
 
+{{< annotated-figure "china-nia-step4-inviter-toggle" >}}
+
 ### The two cases, with the form's own labels {#inviter-cases}
 
 The labels below are copied from the English interface of the official form. The values are **made up** to show the shape of an answer. Do not copy them.
@@ -108,6 +124,8 @@ These name limits are bytes, not character counts. The placeholder “Please ent
 The receipt screen provides **Download to Local** and **Send to Email**. Save a copy before closing it and keep it accessible while travelling. This guide has not submitted a declaration or tested delivery of a receipt email.
 
 The official material reviewed does not establish a post-submission correction procedure. If a submitted detail is wrong, check the official system's instructions or seek guidance from the NIA. The option to fill a card at the port does not guarantee that an earlier incorrect submission will be corrected automatically.
+
+{{< annotated-figure "china-nia-save-receipt" >}}
 
 ## Other official filing channels
 

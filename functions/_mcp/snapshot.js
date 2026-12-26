@@ -30577,7 +30577,7 @@ export default {
           "url": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
           "agency": "National Immigration Administration (国家移民管理局)",
           "lastVerified": "2026-12-21",
-          "notes": "The online arrival card for foreign nationals, run by the NIA on the .gov.cn domain. Interface offers 13 languages including English. Free. The filing notice on the site lists 8 exemption categories, says transit travellers leaving the port (24-hour and 240-hour stays) may also file here, and the implementing notice confirms the card can be completed at the port. Selected controls and conditional branches were checked in the saved official bundle js/app.bc4b0fcf.js on 2026-09-05. On 2026-11-02 the public entry page was reachable as a JavaScript application shell and the NIA English notice confirmed its URL and free filing. This is not a completed end-to-end filing or a verification of every branch. Re-read 2026-11-06 from the same bundle: the invitation question reads \"Do you have any inviting entities or inviters in China?\" (您是否有中方邀请单位或邀请人), with the types \"Inviting entity in China\" (中方邀请单位) and \"Inviter in China\" (中方邀请人) and the fields Entity Name, Inviter's Name, Entity Contact Information and Inviter's Contact Information; the receipt screen is headed National Immigration Administration / Entry Declaration Receipt for Foreigner (国家移民管理局 / 外国人入境填报回执), with buttons Download to Local and Send to Email and the message \"The entry declaration receipt has been sent to your email.\""
+          "notes": "On 2026-12-26 the NIA portal loaded js/app.b4c1e332.js. Rechecked upload limits, contact and invitation branches, date, address and receipt labels without submitting. The online arrival card for foreign nationals, run by the NIA on the .gov.cn domain. Interface offers 13 languages including English. Free. The filing notice on the site lists 8 exemption categories, says transit travellers leaving the port (24-hour and 240-hour stays) may also file here, and the implementing notice confirms the card can be completed at the port. Selected controls and conditional branches were checked in the saved official bundle js/app.bc4b0fcf.js on 2026-09-05. On 2026-11-02 the public entry page was reachable as a JavaScript application shell and the NIA English notice confirmed its URL and free filing. This is not a completed end-to-end filing or a verification of every branch. Re-read 2026-11-06 from the same bundle: the invitation question reads \"Do you have any inviting entities or inviters in China?\" (您是否有中方邀请单位或邀请人), with the types \"Inviting entity in China\" (中方邀请单位) and \"Inviter in China\" (中方邀请人) and the fields Entity Name, Inviter's Name, Entity Contact Information and Inviter's Contact Information; the receipt screen is headed National Immigration Administration / Entry Declaration Receipt for Foreigner (国家移民管理局 / 外国人入境填报回执), with buttons Download to Local and Send to Email and the message \"The entry declaration receipt has been sent to your email.\""
         },
         {
           "key": "consulate_notice",
@@ -36219,8 +36219,8 @@ export default {
     "china": {
       "country": "china",
       "officialUrl": "https://s.nia.gov.cn/ArrivalCardFillingPC/",
-      "lastVerified": "2026-09-05",
-      "source": "2026-09-05 核查同日保存的官方 js/app.bc4b0fcf.js 控件、绑定与条件分支；供字段卡说明使用，中国页面不接入公共 validator。详见本批事实表。",
+      "lastVerified": "2026-12-26",
+      "source": "2026-12-26 复核公开脚本 js/app.b4c1e332.js 的 控件、绑定与条件分支；供字段卡说明使用，中国页面不接入公共 validator。详见本批事实表。",
       "fields": {
         "passport_upload": {
           "type": "file",
@@ -44231,6 +44231,13 @@ export default {
         "summary_zh": "按在线 MDAC 登记表重写字段指南",
         "summary_zh_hant": "按線上 MDAC 登記表重寫欄位指南",
         "detail": "Fields now follow the form's two sections. Corrections: dates are calendar picks shown as DD/MM/YYYY, not typed YYYY-MM-DD; Name max 60, letters and spaces only; Email max 100 with no + allowed; Country / Region Code and Mobile No. are required; there is no port-of-entry field, it is Last Port of Embarkation before Malaysia (a country list); the address is two lines of 100 with State, City and Postcode; Date of Departure is required. Error messages are now the form's own pop-ups."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "MDAC address warnings and official registration guidance",
+        "summary_zh": "核对 MDAC 地址提示和官方登记说明",
+        "summary_zh_hant": "核對 MDAC 地址提示和官方登記說明",
+        "detail": "We checked Malaysian government advisories. The registration page was unavailable. Field checks and messages are from October and November 2026."
       }
     ],
     "singapore": [
@@ -44335,6 +44342,13 @@ export default {
         "summary_zh": "对照在线 TDAC 更正姓名、护照、日期、航班、邮箱和健康声明说明",
         "summary_zh_hant": "對照線上 TDAC 更正姓名、護照、日期、航班、信箱和健康聲明說明",
         "detail": "First and family name take up to 60 characters, letters and spaces only, with a separate optional Middle Name; a hyphenated surname goes in with a space, and no surname is typed as -. Passport number is letters and digits up to 20. Date of birth is three boxes, year, month, day. Flight No./Vehicle No. accepts spaces, up to 20. The email is asked once after the preview, max 50. Health questions beyond the two-week country list appear only when the system flags the trip. Error messages are now the form's own: This field is required. and Invalid format."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "TDAC manual 1.21, dropdown search and update steps",
+        "summary_zh": "核对 TDAC 手册 1.21、下拉搜索与修改步骤",
+        "summary_zh_hant": "核對 TDAC 手冊 1.21、下拉搜索與修改步驟",
+        "detail": "We reviewed the TDAC manual and FAQ. The field checks below come from the October 2026 script, before this manual update."
       }
     ],
     "dominican": [
@@ -44889,6 +44903,13 @@ export default {
         "summary_zh": "中国入境卡指南完成本地初稿与复核修订",
         "summary_zh_hant": "中國入境卡指南完成本地初稿與複核修訂",
         "detail": "Local guide for the NIA Arrival Card Filling service. Review corrections distinguish JPEG/PNG passport uploads from supporting-material PDFs, image compression from the size check, and conditional inviter details from accommodation. Eight selected items in four guide groups replace an unverified full-form count. The incompatible pre-check was removed. Full declaration submission and publication have not been verified."
+      },
+      {
+        "date": "2026-12-26",
+        "summary": "Rechecked NIA upload, invitation and receipt controls",
+        "summary_zh": "复核移民局上传、邀请方及回执控件",
+        "summary_zh_hant": "複核移民局上傳、邀請方及回執控件",
+        "detail": "We checked the NIA entry instructions and public script app.b4c1e332.js against the mobile guide. No document was uploaded."
       }
     ],
     "south-africa": [

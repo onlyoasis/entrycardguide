@@ -157,3 +157,31 @@ code = "Please select 'City of Entry' first"
 why_en = "Complete the entry-city selection before a field that depends on it."
 why_zh = "先选择入境城市，再填依赖这一城市的字段。"
 why_zh_hant = "先選擇入境城市，再填依賴這一城市的欄位。"
+
+[[errors]]
+code = "Passport scan leaves details blank"
+symptom = true
+why_en = "Compare each field with the data page. Retake a sharp, glare-free image if needed. We have no verified OCR error wording."
+why_zh = "逐项对照资料页，必要时重拍清晰、无反光的图片。未核实识别失败的弹窗原文。"
+why_zh_hant = "逐項對照資料頁，必要時重拍清晰、無反光的圖片。未核實識別失敗的彈窗原文。"
+
+[figures.china-nia-step1-passport-upload]
+source = "https://english.beijing.gov.cn/mostrequested/list/202603/t20260318_4560102.html"
+captured = "2026-12-26"
+caption_en = "NIA mobile guide, document upload. The desktop script checks JPEG or PNG after compression."
+caption_zh = "移民局移动端指南中的证件上传区。电脑端脚本对 JPEG 或 PNG 压缩后检查大小。"
+caption_zh_hant = "移民局行動裝置指南中的證件上傳區。電腦端腳本對 JPEG 或 PNG 壓縮後檢查大小。"
+
+[figures.china-nia-step4-inviter-toggle]
+source = "https://english.beijing.gov.cn/mostrequested/list/202603/t20260318_4560102.html"
+captured = "2026-12-26"
+caption_en = "NIA mobile guide with No selected below the address. No inviter contact is shown. Red boxes are in the original."
+caption_zh = "移民局移动端指南在住址下选择无邀请方，未显示邀请方电话。红框来自原图。"
+caption_zh_hant = "移民局行動裝置指南在住址下選擇無邀請方，未顯示邀請方電話。紅框來自原圖。"
+
+[figures.china-nia-save-receipt]
+source = "https://english.beijing.gov.cn/mostrequested/list/202603/t20260318_4560102.html"
+captured = "2026-12-26"
+caption_en = "NIA mobile guide showing the download and email options. The sample QR code is excluded."
+caption_zh = "移民局移动端指南展示下载与邮件选项，已裁去示例二维码。"
+caption_zh_hant = "移民局行動裝置指南展示下載與郵件選項，已裁去示例 QR Code。"

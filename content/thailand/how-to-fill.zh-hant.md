@@ -7,14 +7,34 @@ country: "thailand"
 weight: 20
 keywords: ["TDAC 怎麼填", "泰國入境卡欄位", "TDAC 欄位填寫", "泰國 TDAC 幫助"]
 layout: how-to-fill
-lastmod: 2026-12-21
+form_version_checked: "TDAC 2026.12.00 · Guide 1.21"
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "護照沒有姓怎麼辦？"
+    a: "按此前欄位提示，Family Name 只填一個短橫線，唯一的名字填在 First Name。"
+  - q: "雙姓中的連字符為什麼報錯？"
+    a: "兩段姓之間用空格，如 SMITH JONES。單獨一個短橫線用於無姓的情況。"
+  - q: "電話號碼為何消失？"
+    a: "更改居住國家或地區後，城市和電話可能清空。重選城市，核對區號和號碼兩欄。"
+  - q: "下拉菜單為什麼沒有選項？"
+    a: "用英文輸入三個字符，從列表裡選中匹配項。"
+  - q: "提交後出現 429 OK 怎麼辦？"
+    a: "先查回執。官方常見問題建議刷新後重試，單憑 OK 無法確認提交成功。"
+  - q: "出現 0 Unknown Error 怎麼辦？"
+    a: "檢查網路連接，重試前先找確認郵件。"
+lastmod: 2026-12-26
 ---
 
 {{< official-link site="thailand.tdac" >}}
 
+本次核對 TDAC 手冊和常見問題。下方欄位校驗來自手冊更新前的 2026 年 10 月腳本。
+
 本指南講 TDAC 上最容易填錯的欄位。官方表單分三步：個人資訊（Personal Information）、行程與住宿（Trip & Accommodation Information）、健康聲明（Health Declaration），最後在預覽頁填信箱並提交。下面的欄位規則於 2026-10-15 對照線上表單（版本 2026.09.00）和官方用戶指南核對。填到官方網站之前，先在下面預校驗。
 
 {{< validator country="thailand" >}}
+
+{{< annotated-figure "th-tdac-personal-trip" >}}
 
 ## 第 1 部分：護照
 
@@ -105,6 +125,8 @@ lastmod: 2026-12-21
 
 如果你不想只相信這篇指南，可以直接查文件。[這裡是核查我們的方法](/zh-hant/about/#methodology)：官方網址、欄位規則和原始碼都能自己看。
 
+{{< annotated-figure "th-tdac-dropdown" >}}
+
 ## 職業、居住國、旅行目的和交通方式
 
 2026-10-15 對照官方 TDAC 表單（版本 2026.09.00）的欄位規則核對。“旅行目的”和“交通方式”的選項要先通過網站的人機驗證才會加載，所以本頁不照抄選項。官方用戶指南要求所有內容用英文填寫。
@@ -144,6 +166,8 @@ lastmod: 2026-12-21
 - 選完才會出現 **Mode of Transport**，選項隨 Mode of Travel 變化。部分選項會多出一個文本框讓你補充說明。
 - 接下來是 **Flight No./Vehicle No.**（航班號/車輛號），最多 20 個字符。
 
+{{< annotated-figure "th-tdac-update-card-entry" >}}
+
 ## 提交後填錯了怎麼改
 
 以下來自官方用戶指南和 FAQ，2026-10-15 讀取。
@@ -172,6 +196,15 @@ lastmod: 2026-12-21
 如果 QR Code 掃不出來（罕見，通常是反光問題），官員可以按護照號查詢。你按提交的那一刻，記錄就已經在他們系統裡了。
 
 ## 常見錯誤及含義
+
+| 檢查項 | 排查 Invalid format. |
+|---|---|
+| 雙姓 | 連字符改為空格 |
+| 重音字母 | 對照機讀區拼寫 |
+| 護照號碼 | 刪除空格 |
+| 電話 | 區號和號碼只填數字 |
+| 信箱 | 刪除首尾空格 |
+| 抵達日期 | 查看日曆可選範圍 |
 
 TDAC 每個框下面出現的提示就這麼幾種。下面是線上表單代碼裡的提示，加上官方 FAQ 點名的兩個連接錯誤。
 

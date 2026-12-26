@@ -20,3 +20,10 @@ summary = "Field guide rebuilt from the live MDAC registration form"
 summary_zh = "按在线 MDAC 登记表重写字段指南"
 summary_zh_hant = "按線上 MDAC 登記表重寫欄位指南"
 detail = "Fields now follow the form's two sections. Corrections: dates are calendar picks shown as DD/MM/YYYY, not typed YYYY-MM-DD; Name max 60, letters and spaces only; Email max 100 with no + allowed; Country / Region Code and Mobile No. are required; there is no port-of-entry field, it is Last Port of Embarkation before Malaysia (a country list); the address is two lines of 100 with State, City and Postcode; Date of Departure is required. Error messages are now the form's own pop-ups."
+
+[[entries]]
+date = "2026-12-26"
+summary = "MDAC address warnings and official registration guidance"
+summary_zh = "核对 MDAC 地址提示和官方登记说明"
+summary_zh_hant = "核對 MDAC 地址提示和官方登記說明"
+detail = "We checked Malaysian government advisories. The registration page was unavailable. Field checks and messages are from October and November 2026."

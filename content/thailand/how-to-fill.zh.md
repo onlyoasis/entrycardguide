@@ -3,18 +3,38 @@ title: "泰国 TDAC 怎么填 2026：官方免费入口和易错字段"
 kicker: "泰国官方 TDAC 表单字段逐项讲解，常见错误与真实原因。约 8 分钟看完。"
 description: "泰国 TDAC 怎么填：按官方表单顺序讲解护照、航班、抵达日期、邮箱等字段，附常见错误和免费官网入口。"
 date: 2026-04-22
-lastmod: 2026-12-21
+lastmod: 2026-12-26
 country: "thailand"
 weight: 20
 keywords: ["TDAC 怎么填", "泰国入境卡字段", "TDAC 字段填写", "泰国 TDAC 帮助"]
 layout: how-to-fill
+form_version_checked: "TDAC 2026.12.00 · Guide 1.21"
+verification_method: official_guidance_only
+checked_on: "2026-12-26"
+faq:
+  - q: "护照没有姓怎么办？"
+    a: "按此前字段提示，Family Name 只填一个短横线，唯一的名字填在 First Name。"
+  - q: "双姓中的连字符为什么报错？"
+    a: "两段姓之间用空格，如 SMITH JONES。单独一个短横线用于无姓的情况。"
+  - q: "电话号码为何消失？"
+    a: "更改居住国家或地区后，城市和电话可能清空。重选城市，核对区号和号码两栏。"
+  - q: "下拉菜单为什么没有选项？"
+    a: "用英文输入三个字符，从列表里选中匹配项。"
+  - q: "提交后出现 429 OK 怎么办？"
+    a: "先查回执。官方常见问题建议刷新后重试，单凭 OK 无法确认提交成功。"
+  - q: "出现 0 Unknown Error 怎么办？"
+    a: "检查网络连接，重试前先找确认邮件。"
 ---
 
 {{< official-link site="thailand.tdac" >}}
 
+本次核对 TDAC 手册和常见问题。下方字段校验来自手册更新前的 2026 年 10 月脚本。
+
 本指南讲 TDAC 上最容易填错的字段。官方表单分三步：个人信息（Personal Information）、行程与住宿（Trip & Accommodation Information）、健康声明（Health Declaration），最后在预览页填邮箱并提交。下面的字段规则于 2026-10-15 对照在线表单（版本 2026.09.00）和官方用户指南核对。填到官方站点之前，先在下面预校验。
 
 {{< validator country="thailand" >}}
+
+{{< annotated-figure "th-tdac-personal-trip" >}}
 
 ## 第 1 部分：护照
 
@@ -105,6 +125,8 @@ layout: how-to-fill
 
 如果你不想只相信这篇指南，可以直接查文件。[这里是核查我们的方法](/zh/about/#methodology)：官方网址、字段规则和源码都能自己看。
 
+{{< annotated-figure "th-tdac-dropdown" >}}
+
 ## 职业、居住国、旅行目的和交通方式
 
 2026-10-15 对照官方 TDAC 表单（版本 2026.09.00）的字段规则核对。“旅行目的”和“交通方式”的选项要先通过网站的人机验证才会加载，所以本页不照抄选项。官方用户指南要求所有内容用英文填写。
@@ -144,6 +166,8 @@ layout: how-to-fill
 - 选完才会出现 **Mode of Transport**，选项随 Mode of Travel 变化。部分选项会多出一个文本框让你补充说明。
 - 接下来是 **Flight No./Vehicle No.**（航班号/车辆号），最多 20 个字符。
 
+{{< annotated-figure "th-tdac-update-card-entry" >}}
+
 ## 提交后填错了怎么改
 
 以下来自官方用户指南和 FAQ，2026-10-15 读取。
@@ -172,6 +196,15 @@ layout: how-to-fill
 如果二维码扫不出来（罕见，通常是反光问题），官员可以按护照号查询。你按提交的那一刻，记录就已经在他们系统里了。
 
 ## 常见错误及含义
+
+| 检查项 | 排查 Invalid format. |
+|---|---|
+| 双姓 | 连字符改为空格 |
+| 重音字母 | 对照机读区拼写 |
+| 护照号码 | 删除空格 |
+| 电话 | 区号和号码只填数字 |
+| 邮箱 | 删除首尾空格 |
+| 抵达日期 | 查看日历可选范围 |
 
 TDAC 每个框下面出现的提示就这么几种。下面是在线表单代码里的提示，加上官方 FAQ 点名的两个连接错误。
 
